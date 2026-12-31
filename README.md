@@ -8,6 +8,7 @@ Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok
 - `films/serie.mjs`: nine early sketches in the style of bloei: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet.
 - `films/film.sh bloei`: renders a film with its music into `films/out/`. `films/channel.sh`: the nine works side by side.
 - `music/bloei.flac`: the finished music under bloei, without loss.
+- `films/show.mjs`: the page with the finished films, to watch and to download; the preview of a thread opens it (`.wubbo/project.toml`).
 - `AGENTS.md`: how a film is made, step by step.
 - `docs/choices.md`: what the user chose. Read it before you make a film.
 - `docs/guides/shorts.md`: what makes a film hold people, step by step, and how sure we are of it. `docs/video-evidence.md`: the findings and sources under it, and the channels' own rules.

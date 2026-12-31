@@ -9,8 +9,10 @@ for k in 0 1 2 3 4 5; do nice -n 8 node $n.mjs $o-$k.mp4 $w $((k*t/6)) $(((k+1)*
 for p in "${pids[@]}"; do wait $p; done; fi
 for k in $parts; do echo "file '$n-$k.mp4'"; done > $o.txt
 sound=(); [ -f ../music/$n.flac ] && sound=(-i ../music/$n.flac -map 0:v -map 1:a -c:a aac -shortest)
+[ -f ../music/$n.flac ] || echo "no music/$n.flac: this film is silent" >&2
 colour=(-vf setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart)
-nice $FFMPEG -y -v error -f concat -i $o.txt "${sound[@]}" -b:a 320k -c:v libx264 -crf 14 -maxrate 20M -bufsize 40M -aq-mode 3 -preset medium -threads 3 "${colour[@]}" $o.upload.mp4 & a=$!
-nice $FFMPEG -y -v error -f concat -i $o.txt "${sound[@]}" -b:a 192k -c:v libx264 -crf 18 -maxrate 2650k -bufsize 5M -aq-mode 3 -preset fast -threads 3 "${colour[@]}" $o.small.mp4 & b=$!
+nice $FFMPEG -y -v error -f concat -i $o.txt "${sound[@]}" -b:a 320k -c:v libx264 -crf 14 -maxrate 20M -bufsize 40M -aq-mode 3 -preset medium -threads 3 "${colour[@]}" $o.upload.part.mp4 & a=$!
+nice $FFMPEG -y -v error -f concat -i $o.txt "${sound[@]}" -b:a 192k -c:v libx264 -crf 18 -maxrate 2650k -bufsize 5M -aq-mode 3 -preset fast -threads 3 "${colour[@]}" $o.small.part.mp4 & b=$!
 wait $a; wait $b
+for f in upload small; do mv $o.$f.part.mp4 $o.$f.mp4; done # only whole films get the name the page shows
 rm $o-?.mp4 $o.txt
