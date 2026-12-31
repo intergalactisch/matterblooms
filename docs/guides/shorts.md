@@ -16,6 +16,11 @@ Every lesson below is an assumption unless it says otherwise. The numbers at the
 
 ## Idea
 
+### one-thing-grows
+**One thing grows from the first second to its completion, and everything in the film serves it.**
+State: chosen, 31 December 2026. It leads over every other lesson here: an opening, a surprise or a new picture that doesn't grow out of the film is left out.
+Check: tell the film in sentences joined by "therefore" or "but". Where only "and then" fits, the film falls apart. Tell also what is still missing at every moment, until the last piece comes.
+
 ### worth-sending
 **Make the film about one feeling someone would want to give to another person.**
 Why: a film that is sent on reaches people who don't follow the maker yet, on Instagram most of all.
@@ -38,14 +43,14 @@ Refuted when: of two films with the same body, the one with the still or empty o
 
 ### ask-then-answer-late
 **The opening asks a question, and the great image that answers it comes later.**
-The opening has a beauty of its own (birds that open like a flower) and leaves the answer unseen (the whale).
+The opening is the first part of the growing itself, beautiful in its own right (a ribbon of birds that rises from a tree), and it leaves unseen what it will become (a whale).
 Why: a maker with millions of views per Short warns that giving the ending away costs viewers; opening with the end itself was never tested in what we read.
 Refuted when: of two films with the same body, the one that opens with its end keeps more viewers to the last third. (12, 24)
 
 ## Middle
 
 ### a-new-picture-in-time
-**Give a new picture before the last one is used up: about every five to ten seconds in the first half, and let the main figure be recognised by about second fifteen.**
+**Let the growing reach something new before the last thing is used up: about every five to ten seconds in the first half, with the first part people can name by about second ten.**
 Why: of the strangers still there after three seconds, more than half leave before the tenth.
 Refuted when: the viewers' curve falls as fast at a new picture as in the stretch before it. (20, 22)
 
@@ -118,7 +123,7 @@ The film goes to the user once each of these is true, or once you have written i
 1. The stills of 0, 1, 2 and 3 seconds pass the check of `open-on-motion`.
 2. The command names no still stretch in the first half. A still stretch later on is a chosen silence: before the high point, or the rest at the end.
 3. The strongest change lies in the last third.
-4. A still every two seconds shows a shape you can name in each.
+4. A still every two seconds shows a shape you can name in each, and each is one step further than the one before (`one-thing-grows`).
 5. The heart of the work stays between the two lines.
 
 Tell the user which of these are weak, with the seconds.

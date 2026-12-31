@@ -9,6 +9,7 @@
 - **Every film teaches the next.** What we learn is written down in this project (`docs/film-log.md`, `docs/guides/shorts.md`, `AGENTS.md`).
 - The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start.
 - The work builds up from nothing, part by part, in an order that makes sense, if possible in one smooth movement or line, and the whole build-up can be followed. Calm: a pace that was too quick was sent back.
+- **Above all a film is beautiful and logical:** every part follows from the one before, and all of it works toward one thing. A version with a stronger opening but without that was sent back (whale, second version).
 - No needle and thread in view: no needle, no yarn, no stitches.
 - Everything is drawn by our own code; no AI pictures.
 - Light and dark grounds may alternate, each film with its own colours, and all films on the channel together form one whole.
