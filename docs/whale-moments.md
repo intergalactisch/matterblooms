@@ -4,11 +4,11 @@ What the music follows. Seconds in the film; the picture is fixed, `films/whale.
 | Second | What happens |
 |---|---|
 | 0.0 | Close by: a bare tree at dusk, some birds on its branches, the golden one on top, a small figure looking up |
-| 0.5-1.4 | The golden bird opens its wings and leaves; the first ones follow |
+| 0.3-1.6 | The golden bird opens its wings and leaves; the bare tree buds with birds, and the first ones follow |
 | 0.1-4.8 | The view draws back and the light comes up while the line rises |
-| 5.0 | The line is drawn, from the tree to high in the sky |
-| 4.6-8 | The tail unfolds in two halves |
-| 8-15 | The slender part of the body grows upward along the line |
+| 4.75 | The line is drawn, from the tree to high in the sky |
+| 4-7.4 | The tail unfolds in two halves |
+| 7.4-15 | The slender part of the body grows upward along the line |
 | 15-22 | The body widens; the growing gathers speed |
 | 20.5-25.5 | The first fin opens |
 | 23.5-28.5 | The second fin opens |

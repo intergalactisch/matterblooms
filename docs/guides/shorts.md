@@ -43,7 +43,7 @@ Check: name the seed in two or three words. In the still of second 0 everything 
 
 ### open-on-motion
 **In the very first frame the seed is large, beautiful and already stirring.**
-Show it from close by, so it fills the picture; its first step comes within a second. Draw back as the work grows. A lone small thing in a still, wide picture isn't seen in time.
+Compose the first picture around it; its first step comes within a second. A lone small thing in a still, wide picture isn't seen in time.
 Check: the stills of 0, 1, 2 and 3 seconds at the size of a thumb. Each is worth a look by itself and differs clearly from the one before.
 Refuted when: of two films with the same body, the one with the still or empty opening keeps at least as many viewers past three seconds. (1, 2, 20, 22, 25)
 
