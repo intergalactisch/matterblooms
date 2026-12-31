@@ -12,12 +12,13 @@ Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok
 - `docs/choices.md`: what the user chose. Read it before you make a film.
 - `docs/guides/shorts.md`: what makes a film hold people, step by step, and how sure we are of it. `docs/video-evidence.md`: the findings and sources under it, and the channels' own rules.
 - `docs/guides/delivery.md`: what a finished film is handed in with, and what goes in the public repo.
-- `films/check.mjs`: looks at a film the way a stranger does, its opening and its still stretches.
+- `films/check.mjs`: looks at a film the way a stranger does, its opening, its height, its end and its still stretches.
 - `docs/film-log.md`: every film and round of proposals, and what it taught.
 - `docs/research/`: the notes on channels, art, movement, sound and AI labels.
+- `docs/whale-moments.md`: the moments the music of the whale follows.
 - `docs/bloei-moments.md`, `docs/bloei-music-measured.txt`: the moments the music follows, and how close it is.
 
-Needs Node 20 and an ffmpeg with libx264 and libwebp; `FFMPEG=/path/to/ffmpeg` points to another one.
+Needs Node 20.15 or later and an ffmpeg with libx264 and libwebp; `FFMPEG=/path/to/ffmpeg` points to another one.
 
 A picture of one moment: `STILL=1 node films/bloei.mjs out.png 1080 58` (second 58).
 

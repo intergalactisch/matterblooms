@@ -2,9 +2,9 @@
 // One thing is missing at last, and the golden bird becomes it: the eye. The whale wakes, leaps, and gives its birds back; at night they come home.
 // node films/whale.mjs <out.png | out.mp4> [wide] [fine: not used] [second]
 import { TAU, mix, clamp, smooth, lin, ramp, random, noise, fbm, hypot, run, blur } from "../concepts/lib.mjs";
-const { sin, cos, exp, sqrt, atan2, abs, PI, max, min, floor, ceil } = Math, rnd = random(41), SHORE = 1490, SUN = [742, 1448];
+const { sin, cos, exp, atan2, abs, PI, max, min, floor, ceil } = Math, rnd = random(41), SHORE = 1490, SUN = [742, 1448];
 // The moments: the line is drawn, the last of the body is there, the golden bird lands, the head meets the water, the end.
-const DRAWN = 3.2, FULL = 31, EYE = 36.6, HIT = 46.8, END = 61, BODY = 880, AIR = 9.6;
+const DRAWN = 3.2, FULL = 31, EYE = 36.6, HIT = 46.8, END = 61, BODY = 880;
 let W, H, S, pic, day, dark, hills, now = 0, night = 0;
 const lerp = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 // ---- The sky.
@@ -22,7 +22,7 @@ const table = (list, t) => { t = clamp(t, 0, 0.99999); let i = 0; while (T[i + 1
 const B = [[555, 385, 40], [420, 620, 10], [290, 865, 0], [355, 1180, 30]], BEAT = TAU / 3.6;
 // Its way, in even steps of 4: from the tail through the head of the place where it is built, then over in one leap that comes toward us, and down.
 const WAY = []; let HEAD0 = 0, LEAP = 0, HITX = 0; { const fine = []; for (let i = 1200; i >= 0; i--) { const t = i / 1200, q = 1 - t; fine.push([0, 1, 2].map((k) => q ** 3 * B[0][k] + 3 * q * q * t * B[1][k] + 3 * q * t * t * B[2][k] + t ** 3 * B[3][k])); }
-  let [x, y, z] = B[0], a = atan2(B[0][1] - B[1][1], B[0][0] - B[1][0]); for (let i = 0; i < 2600; i++) { a = min(1.5, a + 1 / 345); const aside = 1.21 * smooth(0, 400, i); x += cos(a) * cos(aside); y += sin(a); z += cos(a) * sin(aside); fine.push([x, y, z]); }
+  let [x, y, z] = B[0], a = atan2(B[0][1] - B[1][1], B[0][0] - B[1][0]); for (let i = 0; i < 2600; i++) { a = min(1.5, a + 1 / 262); const aside = 1.05 * smooth(0, 300, i); x += cos(a) * cos(aside); y += sin(a); z += cos(a) * sin(aside); fine.push([x, y, z]); }
   WAY.push(fine[0]); let left = 4; for (let i = 1; i < fine.length; i++) { left -= hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1], fine[i][2] - fine[i - 1][2]); if (left <= 0) { WAY.push(fine[i]); left += 4; if (!LEAP && i > 1200 && fine[i][1] > SHORE) { LEAP = WAY.length * 4 - HEAD0; HITX = fine[i][0]; } } if (i === 1200) HEAD0 = WAY.length * 4; } }
 const way_ = (d) => { const x = clamp(d / 4, 0, WAY.length - 1.001), i = floor(x), f = x - i, p = WAY[i], q = WAY[i + 1], under = min(0, d); return [mix(p[0], q[0], f) - under * 0.1, mix(p[1], q[1], f) - under, mix(p[2], q[2], f)]; };
 // It swims: a slow wave runs from the head to the tail and grows on its way. It hardly breathes until it can see.
@@ -48,7 +48,8 @@ for (let i = 0; i < 64000; i++) { const t = rnd() ** 1.15, wide = (table(TOP, t)
 // Tail, fins and the small fin on the back: flat, so both faces show.
 const plate = (many, spot, order, dens, reach) => { for (let i = 0; i < many; i++) { const a = rnd(), b = rnd(), edge = min(b, 1 - b); member(order, () => { const p = spot(a, b), u = spot(min(1, a + 0.01), b).map((v, k) => v - p[k]), v = spot(a, b + 0.01).map((q, k) => q - p[k]); let n = unit(cross(u, v)); if (n[2] < 0) n = n.map((q) => -q); return [p, n, unit(v)]; }, (0.72 + 0.9 * smooth(0.10, 0.0, edge) + 0.5 * smooth(0.9, 1, a)) * dens, reach + 0.12 * a); } };
 for (const s of [1, -1]) plate(5200, (a, b) => { const end = FR[398], chord = 0.112 * (1 - a) ** 0.70 * (0.50 + 0.95 * a) + 0.003, sweep = -0.004 + 0.115 * a ** 1.35; return sum(end.p, [end.beside, s * a * 0.190 * LONG], [end.along, (sweep - 0.03 + chord * b + 0.004 * sin(b * 9 + a * 30)) * LONG], [end.back, (0.035 * sin(a * 2.4) + 0.05 * a * cos(beat() - 3.6) * alive()) * LONG]); }, 1, 1, 0);
-const fin = (phi, dir, order, many, late) => plate(many, (a, b) => { const r = at(0.30, phi), f = r.f, row = 0.26 * alive() * sin(beat() - 1.0 - 1.1 * a - late), d = unit(sum([0, 0, 0], [f.beside, dir[0]], [f.back, dir[1] - row * 0.7], [f.along, dir[2] + row])), e = unit(sum(f.along, [d, -(d[0] * f.along[0] + d[1] * f.along[1] + d[2] * f.along[2])])), chord = 0.088 * mix(0.35, 1, smooth(0, 0.32, a)) * (0.50 + 0.62 * sin(PI * min(1, a * 0.95 + 0.10))) * (1 - a ** 3.5) + 0.003, knob = 0.006 * abs(sin(a * 17)) * (1 - b); return sum(r.p, [d, (a * 0.34 - 0.035) * LONG], [e, (chord * (b - 0.4) - knob + 0.12 * a * a) * LONG], [f.back, 0.02 * sin(a * 3) * LONG]); }, order, 1, 0.72);
+// In the leap the fins lie back along the body.
+const fin = (phi, dir, order, many, late) => plate(many, (a, b) => { const r = at(0.30, phi), f = r.f, back = 1.5 * smooth(HIT - 6.2, HIT - 3.8, now) * (1 - 0.5 * smooth(HIT - 1.6, HIT, now)), row = 0.26 * alive() * sin(beat() - 1.0 - 1.1 * a - late), d = unit(sum([0, 0, 0], [f.beside, dir[0]], [f.back, dir[1] - row * 0.7], [f.along, dir[2] + row + back])), e = unit(sum(f.along, [d, -(d[0] * f.along[0] + d[1] * f.along[1] + d[2] * f.along[2])])), chord = 0.088 * mix(0.35, 1, smooth(0, 0.32, a)) * (0.50 + 0.62 * sin(PI * min(1, a * 0.95 + 0.10))) * (1 - a ** 3.5) + 0.003, knob = 0.006 * abs(sin(a * 17)) * (1 - b); return sum(r.p, [d, (a * 0.34 - 0.035) * LONG], [e, (chord * (b - 0.4) - knob + 0.12 * a * a) * LONG], [f.back, 0.02 * sin(a * 3) * LONG]); }, order, 1, 0.72);
 fin(PI - 1.12, [0.42, -0.62, 0.80], 3, 7600, 0); fin(PI + 0.5, [-0.30, -0.90, -0.10], 0, 5600, 0.5);
 plate(900, (a, b) => { const g = FR[Math.round((0.64 + 0.07 * b) * 400)], f = FR[256]; return sum(g.p, [g.back, table(TOP, 0.64 + 0.07 * b) + a * 0.034 * LONG * sin(PI * clamp(b * 0.8 + 0.2)) ** 1.5], [f.along, a * 0.03 * LONG]); }, 2, 1, 0.38);
 // Strays, always a little beside it; and the first few, who go alone.

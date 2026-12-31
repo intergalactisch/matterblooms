@@ -5,7 +5,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** third version, small and silent. The user hasn't judged it yet.
+**State:** third version, chosen by the user on 31 December 2026. Music and full size are being made.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
@@ -22,7 +22,11 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 
 **Checked** with `films/check.mjs`: still only in the last five seconds, strongest change at 49 of 61 s. The tail can be named at about 6 s, the whale at about 24 s, the eye lands at 36.6 s.
 
-**To watch:** the turn of the leap, 43 to 45 s, where body and fins lie over each other; the last five seconds, which are meant to rest.
+**The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
+
+**Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is smaller than an ad's. Look at it on a phone in each app before placing; a next film gets its horizon higher.
+
+**To watch:** the last five seconds, which are meant to rest.
 
 **Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
 
