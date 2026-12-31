@@ -1,4 +1,4 @@
-# Evidence for the first video lessons
+# Evidence for the lessons in `docs/guides/shorts.md`
 
 Read on 31 December 2026 by four research agents, mostly in the source itself; "press", "abstract" or "excerpt" says where not. Strength: **platform** (its own statement), **data** (a dataset; all but the academic ones are from companies that sell tools to makers, and all show correlation, not cause), **research**, **maker**, **own** (measured on our own film before it was placed; no viewers yet).
 
@@ -28,7 +28,8 @@ Read on 31 December 2026 by four research agents, mostly in the source itself; "
 22. In a lab 50 people watched 100 YouTube Shorts; about 70% of the viewings ended before a fifth of the video. 2026. Research. https://arxiv.org/abs/2603.22663
 23. 92,654 YouTube Shorts from Europe and North America, January 2025-April 2026: features of the picture, those of the first three seconds among them, have only weak links with views; the strongest named is text on the picture, slightly negative (r = -0.08). Research; no watch time, no sound. https://arxiv.org/abs/2611.13002
 24. A maker with about 10M views per Short says there is one second to win somebody, from the first frame on: something striking, a promise, a reason to wait; and warns against giving the ending away. Maker, excerpt. https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/ . No test was found of opening with the end.
-25. Our whale film, its first version: for eight seconds one small bird moved in a still sky, and the whale could be recognised only after some thirty seconds. December 2026. Own.
+25. Our whale film, its first version: for eight seconds one small bird moved in a still sky, and the whale could be recognised only after some thirty seconds. December 2026. Own. In the second version the flock was a dark patch without a shape from second 6 to 11, where the measured change stayed high: change alone doesn't make a shape.
+26. YouTube counts replays as views (below, "Facts per channel"); whether a loop itself weighs in ranking no channel says.
 
 ## Facts per channel (checked 31 December 2026)
 
@@ -37,16 +38,20 @@ Read on 31 December 2026 by four research agents, mostly in the source itself; "
 - AI-made music that is the main focus must be declared; "AI generated music" is among the examples. The declaration alone limits neither audience nor earnings. https://support.google.com/youtube/answer/14328491
 - Every start and every replay counts as a view; earnings use engaged views. https://support.google.com/youtube/answer/10059070
 - Advice for uploading 1080p: 8 Mbit/s at 30 frames, 12 at 60. https://support.google.com/youtube/answer/1722171
+- Up to three hashtags show by the title. https://support.google.com/youtube/answer/6390658
 
 **Instagram Reels**
 - An AI-generated song needs the AI label; drawn or animated pictures do not. A reel that needed the label and lacks it is not eligible for recommendations. Read in Dutch. https://help.instagram.com/761121959519495
 - Only reels of 3 minutes or less are recommended to people who don't follow you. https://creators.instagram.com/faq
 - Reels that are muted or mostly text are shown less (2023). https://about.instagram.com/blog/announcements/instagram-ranking-explained/
 - At most 5 hashtags. https://help.instagram.com/351460621611097
+- A file has 23 to 60 frames a second, at most 25 Mbit/s and 300 MB. https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- A reel with another channel's watermark is not recommended. https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators
 
 **TikTok**
 - The AI label is required for realistic pictures, sound and video and encouraged for anything made wholly by AI; instrumental music is not mentioned. Switching it on does not affect distribution. https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
 - Rewards for videos of at least 1 minute need a personal account, 10,000 followers and 100,000 views in 30 days; the Netherlands is not among the countries whose terms are linked. https://www.tiktok.com/support/faq_detail?id=7581821550694013452
+- A business account may place its own sound when it declares that it holds all rights. https://www.tiktok.com/legal/page/global/music-terms-eea/en
 
 **Where buttons and captions cover the picture**, in a frame of 1080 x 1920. These sizes are given for ads only: Instagram top 269, bottom 672, sides 65; YouTube top 192-288, bottom 480-672, left 48, right 108-192; TikTok top 240, bottom 660, sides 120, right 300 in the lower half. https://www.facebook.com/business/ads-guide/update/video/instagram-reels · https://business.google.com/us/ad-solutions/youtube-ads/shorts-ads/ · https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads
 

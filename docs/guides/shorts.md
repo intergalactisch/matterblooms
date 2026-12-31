@@ -1,0 +1,135 @@
+# Films that hold people
+
+What makes a vertical film of a minute or more worth staying for, in the order you need it. `docs/choices.md` holds the user's own choices and leads. Read the section of the step you are in, and follow it unless this film deliberately tests another way.
+
+Each rule is a **lesson** with a state, so you know how far to trust it:
+
+| State | Means |
+|---|---|
+| assumption | sources or a good reason say so; no film of ours has shown it |
+| tested | one film of ours came out for it, with the expectation written down before it was placed |
+| proven | two different films did, and none against |
+| refuted | two came out against it and none for |
+| chosen | the user's own taste |
+
+Every lesson below is an assumption unless it says otherwise. The numbers at the end of a lesson point to `docs/video-evidence.md`.
+
+## Idea
+
+### worth-sending
+**Make the film about one feeling someone would want to give to another person.**
+Why: a film that is sent on reaches people who don't follow the maker yet, on Instagram most of all.
+Refuted when: films with many sends for their reach get no larger share of viewers who don't follow us. (8, 9)
+
+### each-one-its-own
+**Keep a recognisable hand, and let every film differ in subject, shape, pace and sound, not only in colour.**
+Why: the hand makes people recognise a maker; films that could stand in for each other tire viewers and can lose the right to earn on YouTube.
+Refuted when: films that repeat the shape of the one before hold viewers as well as films that break it, over several films. (10)
+
+## Opening
+
+Of strangers about half are gone after two seconds, six in ten after three and more than eight in ten after ten, whatever the length of the film (20). So the first three seconds are designed first, as a work of their own.
+
+### open-on-motion
+**In the very first frame something large, beautiful and unfinished is already moving.**
+Start where the growing is already under way. "Built up from nothing" stays true: the first frame holds the seed, visibly opening. A lone small thing in a still picture isn't seen in time.
+Check: the stills of 0, 1, 2 and 3 seconds at the size of a thumb. Each is worth a look by itself and differs clearly from the one before.
+Refuted when: of two films with the same body, the one with the still or empty opening keeps at least as many viewers past three seconds. (1, 2, 20, 22, 25)
+
+### ask-then-answer-late
+**The opening asks a question, and the great image that answers it comes later.**
+The opening has a beauty of its own (birds that open like a flower) and leaves the answer unseen (the whale).
+Why: a maker with millions of views per Short warns that giving the ending away costs viewers; opening with the end itself was never tested in what we read.
+Refuted when: of two films with the same body, the one that opens with its end keeps more viewers to the last third. (12, 24)
+
+## Middle
+
+### a-new-picture-in-time
+**Give a new picture before the last one is used up: about every five to ten seconds in the first half, and let the main figure be recognised by about second fifteen.**
+Why: of the strangers still there after three seconds, more than half leave before the tenth.
+Refuted when: the viewers' curve falls as fast at a new picture as in the stretch before it. (20, 22)
+
+### earn-the-length
+**Length costs nothing by itself; a stretch in which nothing new happens does.**
+Why: the channels weigh both how long and how much of a film people watch.
+Refuted when: the viewers' curve falls no faster in a repeating stretch than in a changing one. (3, 4, 5)
+
+### readable-at-a-thumb
+**Every moment has a shape you can name at the size of a thumb, also halfway between two forms.**
+Many small parts on one spot become a blot: order them, keep ground between them and put light on some.
+Refuted when: viewers stay as well through a shapeless stretch as through the shaped ones around it. (25)
+
+### break-the-metronome
+**Parts that look alike take different times: let them gather speed, and give each its own gesture.**
+Why: an even beat tells viewers what comes next, and a change of speed is what makes a moving thing seem alive.
+Refuted when: an evenly timed version holds its middle as well as one that gathers. (5, 14)
+
+### let-it-carry-weight
+**Living things lean, sway and settle; start slowly, move fast, take long to come to rest.**
+Why: plants open that way, and a form that only grows and then stands still looks like a machine.
+Refuted when: viewers shown both versions side by side don't prefer the one that carries weight. (15)
+
+## High point and end
+
+### hesitate-before-the-peak
+**Shortly before the high point the work falters for a second or two, with something visibly unfinished, and then goes on.**
+Why: until something can fail there is nothing to hope for; interest rises before the answer, liking after it.
+Refuted when: viewers leave during the hesitation faster than in the seconds before it. (12, 13)
+
+### one-peak-then-rest
+**Build to one clear high point late in the film, then let it end calmly, once.**
+Why: what people remember leans on the strongest moment and the last one, and a second ending weakens both.
+Refuted when: a film of even strength is shared, saved or watched again as much as one with a clear high point. (6, 7)
+
+### end-where-it-begins
+**The last picture leads back to the first, so the film can start again as part of the story.**
+Why: YouTube counts every replay as a view, and an ending that answers the beginning closes the story as well.
+Refuted when: films that return to their beginning are watched again no more than films that don't. (26)
+
+## Sound
+
+### sound-turns-with-the-picture
+**The music changes where the picture changes, is there from the first second, and is fullest where the picture is fullest.**
+Why: without words the sound is the only voice that says what matters; a peak in silence passes unseen.
+Refuted when: a version with calm music that ignores the picture holds and is shared as well. (17, 18)
+
+### own-music-over-a-minute
+**A film of more than a minute carries only music nobody else can claim.**
+Why: on YouTube a single claim above one minute takes the whole film away everywhere. This is the channel's own rule. (11)
+
+## Words
+
+### no-words-on-the-picture
+**Leave the picture without words, and give it a short, plain, true title beside it.**
+Why: a fitting title helps people understand, a wrong one harms, and words on the picture draw the eye away from the work.
+Refuted when: the same film with a short line on the picture is finished or shared more. (16, 23)
+
+### show-how-it-is-made
+**Now and then, show the making: it tells people that somebody chose this.**
+Why: people judge a work as less meaningful when they think nobody made an effort; seeing the process repairs that best.
+Refuted when: a film with its making-of beside it gets no more follows or kinder comments than one without. (19)
+
+## Check before you show it
+
+Run `node films/check.mjs <film.mp4> <sheet.png>` on the first small moving version and on every later one. It draws the opening at the size of a thumb, with the lines between which buttons and captions leave the picture free, and prints how much the picture changes in every second.
+
+The film goes to the user once each of these is true, or once you have written in `docs/film-log.md` why this film departs from it:
+
+1. The stills of 0, 1, 2 and 3 seconds pass the check of `open-on-motion`.
+2. The command names no still stretch in the first half. A still stretch later on is a chosen silence: before the high point, or the rest at the end.
+3. The strongest change lies in the last third.
+4. A still every two seconds shows a shape you can name in each.
+5. The heart of the work stays between the two lines.
+
+Tell the user which of these are weak, with the seconds.
+
+## Measure and learn
+
+A film can only teach when its expectation is there first.
+
+1. **Before placing,** fill in the line **Bet** in `films/<name>.md`: one lesson this film tests, and the number you expect to see.
+2. **After 3 and after 28 days,** read the numbers `docs/video-evidence.md` names for the channel, under "What to read per film", and put them in the same sheet. On YouTube the share that stayed past the first seconds judges the opening, the curve of viewers judges each stretch.
+3. **Compare with our own films of about the same length.** Percentages called good or weak on blogs have no source that can be traced.
+4. **Change the state** of the lesson the film tested, here. Other lessons it speaks for or against get a line in `docs/film-log.md`. With few films much of a difference is chance: one film makes a lesson tested at most.
+5. **A new finding** goes into `docs/video-evidence.md` with its source, date and strength; a new lesson goes here in the form above, with what would refute it.
+6. **A lesson that may hold beyond art films** is proposed for the suite's guide `lessons-video` with `guide_propose`, once `guide_list` shows that guide.

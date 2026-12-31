@@ -14,4 +14,8 @@ The code behind this film: (link follows with the public repo)
 
 **Code:** not public yet
 
+**Bet:** `open-on-motion`: at second 3 more than half of the viewers are still watching (of strangers elsewhere: 37%)
+
 **Placed:** not yet
+
+**Numbers:** none yet

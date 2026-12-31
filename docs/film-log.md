@@ -14,9 +14,11 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Many birds on one spot are a blot. Keep sky between them, and light on some.
 - Show something as soon as there is something to show. The user asked "how do I know it will be beautiful?" after half an hour of only text; stills of the real film come before any long render.
 
-**Measured:** how much the picture above the shore changes between frames 0.2 s apart (mean, 0-255), in seconds 0 to 8: 0.1 in the first version, 4 to 12 in the second. The tail is there at 14 s, the whole whale at 26 s.
-
 **To watch:** seconds 6 to 11, where the flower lets go and the flock is a dark patch without a shape; seconds 45 to 47, the empty sky before the dive; and whether people who came for the flower stay for the whale.
+
+**Departs from the guide:** shown with the dark patch still in it (6 to 11 s) and the whole whale late (26 s), because the user first had to see whether the new opening is the film; the patch is repaired next. On purpose: the flower starts below the free part of the screen, since it comes out of the tree, and is inside it by second 1; the sky is empty from 45 to 47 s, a silence before the dive; the last birds come home to the tree, low in the picture.
+
+**Checked** with `films/check.mjs`: no still stretch in the first half (the first version stood still from 0 to 13 s), strongest change at 52 of 62 s. The tail is there at 14 s, the whole whale at 26 s.
 
 **Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
 
