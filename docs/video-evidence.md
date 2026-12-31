@@ -23,6 +23,12 @@ Read on 31 December 2026 by four research agents, mostly in the source itself; "
 17. "Over 75%" of Reels views have the sound on. 7 November 2024. Platform, in a post that sells ads, without a method. https://developers.facebook.com/blog/post/2024/11/07/unlock-the-power-of-reel-ads/ . YouTube Shorts: no figure found.
 18. In 988 pieces that give people chills the music was sadder, slower, less intense and more often instrumental than in matched pieces. 2021. Research, abstract. https://doi.org/10.1177/20416695211024680
 19. Process videos and time spent signalled effort best, visible flaws did little; 70 students. 2026. Research, abstract. https://arxiv.org/abs/2604.15324 . An AI label lowers judged meaning and skill moderately, beauty slightly. 2025. Research, abstract. https://doi.org/10.31234/osf.io/n4jdy_v3
+20. Kuaishou, a Chinese short-video app, April-May 2022, counted by us in the public data (plays with a play time above zero). Videos picked at random for the viewer, the nearest thing to a new channel shown to strangers, 1,141,427 plays: 91% still watch after 1 s, 53% after 2 s, 37% after 3 s, 13% after 10 s; for videos of 60-90 s (196,345 plays) 38% after 3 s, 14.5% after 10 s, 6.8% after 30 s, 3.7% after 60 s. Videos picked by the app for that viewer, 60-90 s (32,267 plays): 71%, 50%, 35% and 22%. Length hardly changes the first three seconds. Data, another app and four years old: the shape counts, not the exact number. https://zenodo.org/records/10439422
+21. YouTube's "stayed to watch" is the share that stays "past the initial seconds"; it doesn't say how many seconds. Undated. Platform. https://support.google.com/youtube/answer/12220281 . Percentages called good or weak for it on blogs have no source that can be traced.
+22. In a lab 50 people watched 100 YouTube Shorts; about 70% of the viewings ended before a fifth of the video. 2026. Research. https://arxiv.org/abs/2603.22663
+23. 92,654 YouTube Shorts from Europe and North America, January 2025-April 2026: features of the picture, those of the first three seconds among them, have only weak links with views; the strongest named is text on the picture, slightly negative (r = -0.08). Research; no watch time, no sound. https://arxiv.org/abs/2611.13002
+24. A maker with about 10M views per Short says there is one second to win somebody, from the first frame on: something striking, a promise, a reason to wait; and warns against giving the ending away. Maker, excerpt. https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/ . No test was found of opening with the end.
+25. Our whale film, its first version: for eight seconds one small bird moved in a still sky, and the whale could be recognised only after some thirty seconds. December 2026. Own.
 
 ## Facts per channel (checked 31 December 2026)
 
@@ -51,4 +57,4 @@ Read on 31 December 2026 by four research agents, mostly in the source itself; "
 - Compare films of about the same length only.
 
 ## Not found
-A finish rate for 60-90 s on any channel; any data on abstract or code-made art; whether awe makes people share video.
+A finish rate for 60-90 s on YouTube, Instagram or TikTok; any data on abstract or code-made art; whether awe makes people share video.

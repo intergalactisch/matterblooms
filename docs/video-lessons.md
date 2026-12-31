@@ -5,11 +5,19 @@ Drawn from one round of research and from making one wordless art film. Nothing 
 ## Every video
 
 ### open-on-motion
-**Something is already moving, and worth looking at, in the very first frame.**
+**In the very first frame something large, beautiful and unfinished is already moving, and it asks a question it doesn't answer yet.**
 State: assumption · Holds for: every video
-Why: most people who leave do so in the first seconds, before a slow start has shown what it is going to be.
+Why: of strangers about half are gone after two seconds and six in ten after three, whatever the length. One small thing in a still picture isn't seen in that time. "Built up from nothing" stays: the film starts where the growing is already under way.
+Test before showing it: look at the stills of 0, 1, 2 and 3 seconds at the size of a thumb. Each must be worth a look by itself and differ clearly from the one before.
 Refuted when: of two films with the same body, the one with the still or empty opening keeps at least as many viewers past three seconds.
-Evidence: "video-evidence.md", 1, 2
+Evidence: "video-evidence.md", 1, 2, 20-25
+
+### a-new-picture-in-time
+**Give a new picture before the last one is used up: about every five to ten seconds in the first half.**
+State: assumption · Holds for: every video
+Why: of the strangers who are still there after three seconds, more than half leave before the tenth.
+Refuted when: the viewers' curve falls as fast at a new picture as in the stretch before it.
+Evidence: "video-evidence.md", 20, 22
 
 ### earn-the-length
 **Length costs nothing by itself; a stretch in which nothing new happens does.**
