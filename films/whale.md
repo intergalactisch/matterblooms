@@ -2,7 +2,7 @@
 **Title:** Alone, a speck. Together, this.
 
 **Description:**
-One golden bird leaves a bare tree, and thousands follow.
+One golden bird draws a line above a bare tree, and thousands find their place along it.
 
 Every bird is drawn by code and finds its own place; no image generator was used. The music is made with AI.
 
@@ -10,7 +10,7 @@ The code behind this film: (link follows with the public repo)
 
 **Hashtags:** #generativeart #creativecoding #whale #murmuration
 
-**Cover:** second 34, the whale whole and awake
+**Cover:** second 26, the whale almost whole, its head still open
 
 **Code:** not public yet
 

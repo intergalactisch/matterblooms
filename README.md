@@ -4,7 +4,7 @@ Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok
 
 - `films/bloei.mjs`: the first film, a flower grown from one line (66 seconds).
 - `concepts/<round>/`: the three proposals of each round, one script a work. `node concepts/01/whale.mjs out.png 1080` draws its telling moment, a fourth argument another second (`out.png 1080 2 3.6`), and `out.mp4 540` all ten seconds. `concepts/lib.mjs` is what they share.
-- `films/whale.mjs`: the second film, birds that open like a flower and become a whale (62 seconds). `films/whale.md`: what it is delivered with.
+- `films/whale.mjs`: the second film, birds that build a whale, from its tail to its eye (61 seconds). `films/whale.md`: what it is delivered with.
 - `films/serie.mjs`: nine early sketches in the style of bloei: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet.
 - `films/film.sh bloei`: renders a film with its music into `films/out/`. `films/channel.sh`: the nine works side by side.
 - `music/bloei.flac`: the finished music under bloei, without loss.

@@ -3,22 +3,26 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## whale, December 2026
-**What:** birds burst from a bare tree and open like a flower around one golden bird; they become a whale, which wakes when that bird becomes its eye; it dives and bursts into birds, which come home to the tree at night. 62 seconds, `films/whale.mjs`.
+**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** second version, small and silent. The first (70 seconds, commit `0aabbde`) began with eight seconds of one small bird. The user asked whether that is enough to win people on Shorts; the research said no (`docs/video-evidence.md`, 20-25). The user hasn't judged the second yet.
+**State:** third version, small and silent. The user hasn't judged it yet.
+
+**The versions, and what the user said**
+1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
+2. The birds first opened like a flower, became a flock, then a whale. "Not logical: nothing is built up or worked toward." The opening was stronger and the story was gone: a flower, a swarm and a whale that had nothing to do with each other.
+3. One growing thing, from the first second to the last piece.
 
 **Learned while making it**
-- Follow one figure from the first second to the last. The golden bird gives thirty thousand others a reason.
-- Let the end answer the beginning: the birds leave the tree in the first second and are home in the last, so the film can start again.
-- Look for the blooming in the opening itself. The birds bursting from the tree were first a dark swarm, like bees; ordered in petals, with light from the heart, the same birds became the strongest picture of the film.
-- Many birds on one spot are a blot. Keep sky between them, and light on some.
-- Show something as soon as there is something to show. The user asked "how do I know it will be beautiful?" after half an hour of only text; stills of the real film come before any long render.
+- A stronger opening is found inside the story, never put in front of it. The numbers about Shorts say when people leave; they don't say what the film is.
+- Give every bird a reason: it leaves the tree when its place on the whale is due, and flies there along what is already built.
+- Keep one piece open until the end. The missing eye makes people wait, and gives the golden bird its part.
+- Let the end answer the beginning: the tree gives its birds away and gets them back.
+- Many birds on one spot are a blot. Ordered as a ribbon, with sky between them, the same birds are silk.
+- Show something as soon as there is something to show. Stills of the real film come before any long render.
 
-**To watch:** seconds 6 to 11, where the flower lets go and the flock is a dark patch without a shape; seconds 45 to 47, the empty sky before the dive; and whether people who came for the flower stay for the whale.
+**Checked** with `films/check.mjs`: still only in the last five seconds, strongest change at 49 of 61 s. The tail can be named at about 6 s, the whale at about 24 s, the eye lands at 36.6 s.
 
-**Departs from the guide:** shown with the dark patch still in it (6 to 11 s) and the whole whale late (26 s), because the user first had to see whether the new opening is the film; the patch is repaired next. On purpose: the flower starts below the free part of the screen, since it comes out of the tree, and is inside it by second 1; the sky is empty from 45 to 47 s, a silence before the dive; the last birds come home to the tree, low in the picture.
-
-**Checked** with `films/check.mjs`: no still stretch in the first half (the first version stood still from 0 to 13 s), strongest change at 52 of 62 s. The tail is there at 14 s, the whole whale at 26 s.
+**To watch:** the turn of the leap, 43 to 45 s, where body and fins lie over each other; the last five seconds, which are meant to rest.
 
 **Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
 
