@@ -4,14 +4,16 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 
 | Part | What it must be |
 |---|---|
-| Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, at most 300 MB, with its music and without any channel's watermark. In Project Files. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and listen to it before you hand it in. |
-| Cover | One moment of the film that holds up at the size of a thumb, its heart between 288 and 1248 from the top, where buttons and captions leave it free. No words on it. |
+| Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, at most 300 MB, with its music and without any channel's watermark. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and ask the user to listen to it: no measurement hears whether it is beautiful. |
+| Cover | One moment of the film that holds up at the size of a thumb, its heart between 288 and 1248 from the top, where buttons and captions leave it free. No words on it. `films/out/<name>.cover.png`, 1080 x 1920. |
 | Title | One plain, true line, at most 60 characters. It fits the feeling and leaves the ending unsaid. |
 | Description | First line: one true sentence that adds something to the picture. Then how it was made, in a line or two. Then the link to the code. Then the hashtags. |
 | Link to the code | The film's own folder in the public GitHub repo, opened once without being signed in. |
 | Hashtags | Three to five, the best three first: YouTube shows three, Instagram takes five. |
 | Bet | One lesson from `docs/guides/shorts.md` this film tests, and the number that would speak for it. Written before the film is placed. |
 | Label for AI | On, for the music, on every channel. The description says the music was made with AI and the pictures were drawn by code. |
+
+**How the user gets it:** start the preview (`preview_start`). `films/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. Project Files take 25 MB a file: put `<name>.small.mp4` there. The film at full size stays in the thread's checkout, so the thread stays open until the film is placed. The music isn't in git: keep it in Project Files as `<name>.flac`, and put it back in `music/` before `film.sh` makes the film again.
 
 The sources of these rules, per channel: `docs/video-evidence.md`, "Facts per channel". A rule checked more than three months ago is checked again before a film goes up.
 

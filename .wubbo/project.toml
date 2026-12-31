@@ -1,0 +1,4 @@
+# The preview shows the finished films of films/out/, to watch and to download.
+[run]
+command = "node films/show.mjs"
+port = 4190

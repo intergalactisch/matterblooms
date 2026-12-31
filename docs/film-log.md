@@ -5,7 +5,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** third version, chosen by the user on 31 December 2026. The music is made; the user still has to hear it. Full size is being drawn.
+**State:** third version, chosen by the user on 31 December 2026. The film at full size with its music is made; the user still has to hear it.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
@@ -30,7 +30,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 
 **To watch:** the last five seconds, which are meant to rest.
 
-**Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
+**Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers. At full size, 30 a second: 20 minutes on a busy server.
 
 ## Round 01 of proposals, 31 December 2026
 **Shown**, all in `concepts/01/`:
