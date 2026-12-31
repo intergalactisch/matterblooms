@@ -14,6 +14,7 @@
 - Light and dark grounds may alternate, each film with its own colours, and all films on the channel together form one whole.
 - The channel is called Matter Blooms, @matterblooms: plain English words, no Latin.
 - The first film of this way of working is the whale of birds (`concepts/01/whale.mjs`).
+- Every film is delivered with a title, a description and a link to its code in a public GitHub repo (`docs/delivery.md`).
 - Music is made with Codex Sound, for each film on its own moments.
 
 ## Not yet answered

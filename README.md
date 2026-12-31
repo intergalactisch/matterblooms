@@ -4,11 +4,13 @@ Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok
 
 - `films/bloei.mjs`: the first film, a flower grown from one line (66 seconds).
 - `concepts/<round>/`: the three proposals of each round, one script a work. `node concepts/01/whale.mjs out.png 1080` draws its telling moment, a fourth argument another second (`out.png 1080 2 3.6`), and `out.mp4 540` all ten seconds. `concepts/lib.mjs` is what they share.
+- `films/whale.mjs`: the second film, a flock of birds that becomes a whale (70 seconds). `films/whale.md`: what it is delivered with.
 - `films/serie.mjs`: nine early sketches in the style of bloei: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet.
 - `films/film.sh bloei`: renders a film with its music into `films/out/`. `films/channel.sh`: the nine works side by side.
 - `music/bloei.flac`: the finished music under bloei, without loss.
 - `AGENTS.md`: how a film is made, step by step.
 - `docs/choices.md`: what the user chose. Read it before you make a film.
+- `docs/delivery.md`: what a finished film is handed in with, and what goes in the public repo.
 - `docs/film-log.md`: every film and round of proposals, and what it taught.
 - `docs/video-lessons.md`, `docs/video-evidence.md`: what makes a short work, and why; all still assumptions.
 - `docs/channels.md`, `docs/research/`: what the channels ask, and the notes on art, movement, sound and AI labels.
