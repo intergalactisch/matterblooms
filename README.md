@@ -3,10 +3,13 @@
 Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok (@matterblooms). A work comes into being from nothing, part by part, until it is beautiful. Every picture is drawn by our own code; the music is made with Codex Sound.
 
 - `films/bloei.mjs`: the first film, a flower grown from one line (66 seconds).
-- `films/serie.mjs`: nine shapes for the series: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet. The ground for the next films, each with its own story.
+- `concepts/<round>/`: the three proposals of each round, one script a picture: `node concepts/01/whale.mjs out.png 1080`. `concepts/lib.mjs` is what they share.
+- `films/serie.mjs`: nine early sketches in the style of bloei: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet.
 - `films/film.sh bloei`: renders a film with its music into `films/out/`. `films/channel.sh`: the nine works side by side.
 - `music/bloei.flac`: the finished music under bloei, without loss.
+- `AGENTS.md`: how a film is made, step by step.
 - `docs/choices.md`: what the user chose. Read it before you make a film.
+- `docs/film-log.md`: every film and round of proposals, and what it taught.
 - `docs/video-lessons.md`, `docs/video-evidence.md`: what makes a short work, and why; all still assumptions.
 - `docs/channels.md`, `docs/research/`: what the channels ask, and the notes on art, movement, sound and AI labels.
 - `docs/bloei-moments.md`, `docs/bloei-music-measured.txt`: the moments the music follows, and how close it is.
