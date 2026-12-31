@@ -5,7 +5,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** third version, chosen by the user on 31 December 2026. Music and full size are being made.
+**State:** third version, chosen by the user on 31 December 2026. The music is made; the user still has to hear it. Full size is being drawn.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
@@ -24,7 +24,9 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 
 **The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
 
-**Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is smaller than an ad's. Look at it on a phone in each app before placing; a next film gets its horizon higher.
+**Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is probably smaller than an ad's (not checked). Look at it on a phone in each app before placing; a next film gets its horizon higher.
+
+**Music:** Codex Sound, one generation, from the moments in `docs/whale-moments.md`. Measured: every moment within 0.2 s of the picture, except the glide at the top, which is a hold and not a hit; the loudest second is the one where the whale meets the lake. The wait for the eye came out at −33 to −48 dB, which a phone doesn't play, so 31.1 to 36.5 s was lifted by 9 dB. Next time the brief says how soft the softest passage may be. Measuring says nothing about beauty: a person listens before the film is placed.
 
 **To watch:** the last five seconds, which are meant to rest.
 
