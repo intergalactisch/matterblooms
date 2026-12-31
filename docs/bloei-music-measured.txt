@@ -1,0 +1,23 @@
+48 kHz stereo 24 bit, 3179040 frames, 66,23 s. EBU R128 -15,2 LUFS-I, -1,7 dBTP.
+LUFS per seconde vanaf 0, laatste venster 0,23 s (K-gewogen): -12.2 -17.9 -15.9 -15.0 -23.3 -16.2 -17.5 -18.8 -23.3 -24.8 -28.4 -32.5 -33.3 -13.9 -17.1 -18.9 -23.7 -26.6 -30.2 -13.9 -17.4 -16.7 -16.4 -23.0 -15.2 -20.3 -19.4 -19.8 -17.4 -15.0 -18.2 -20.7 -23.6 -31.2 -33.7 -37.9 -10.6 -13.0 -14.8 -18.6 -21.8 -13.0 -16.3 -14.1 -13.4 -15.3 -12.5 -17.2 -11.3 -14.1 -12.6 -16.2 -12.0 -14.8 -14.6 -10.9 -8.6 -9.8 -12.7 -18.8 -17.6 -19.3 -17.2 -22.1 -24.0 -27.6 -43.5
+Luidste (start s, LUFS) (56, -8.6) stilste tussen 1 en 60 (35, -37.9)
+Doel / gemeten inzet (sterkste stijging van K-gewogen energie in 30 ms rond de inzet) / verschil, in s
+0.00 / 0.00 / +0.00
+2.86 / 2.84 / -0.02
+5.66 / 5.64 / -0.02
+13.30 / 13.30 / +0.00
+19.53 / 19.56 / +0.03
+24.37 / 24.37 / +0.00
+28.81 / 28.82 / +0.01
+32.56 / 32.56 / +0.00
+36.01 / 36.07 / +0.06
+40.97 / 40.94 / -0.03
+43.71 / 43.69 / -0.02
+46.16 / 46.16 / +0.00
+48.42 / 48.41 / -0.01
+50.45 / 50.51 / +0.06
+52.49 / 52.48 / -0.01
+55.66 / 55.68 / +0.02
+60.60 / 60.61 / +0.01
+Max. tweede verschil (fractie volle schaal) 0.1139
+LRA 12,1 LU. Geen clipping of stilte onder -60 dBFS van 200 ms of langer. Geen duidelijke klik op een montagepunt gevonden, geen luistercontrole. De eerste inzet is het begin van de opname. De gouden druppels delen een stijgende passage, afzonderlijke druppels niet gesynchroniseerd. De inzet op 28,81 komt uit het latere deel van dezelfde generatie. Overgangen 220 ms, verlengde uitklanken met 300 ms overlap.
