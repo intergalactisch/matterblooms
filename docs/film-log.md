@@ -1,0 +1,65 @@
+# Film log
+
+One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
+
+## whale, December 2026
+**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
+
+**State:** third version, chosen by the user on 31 December 2026. The music is made; the user still has to hear it. Full size is being drawn.
+
+**The versions, and what the user said**
+1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
+2. The birds first opened like a flower, became a flock, then a whale. "Not logical: nothing is built up or worked toward." The opening was stronger and the story was gone: a flower, a swarm and a whale that had nothing to do with each other.
+3. One growing thing, from the first second to the last piece.
+
+**Learned while making it**
+- A stronger opening is found inside the story, never put in front of it. The numbers about Shorts say when people leave; they don't say what the film is.
+- Give every bird a reason: it leaves the tree when its place on the whale is due, and flies there along what is already built.
+- Keep one piece open until the end. The missing eye makes people wait, and gives the golden bird its part.
+- Let the end answer the beginning: the tree gives its birds away and gets them back.
+- Many birds on one spot are a blot. Ordered as a ribbon, with sky between them, the same birds are silk.
+- Show something as soon as there is something to show. Stills of the real film come before any long render.
+
+**Checked** with `films/check.mjs`: still only in the last five seconds, strongest change at 49 of 61 s. The tail can be named at about 6 s, the whale at about 24 s, the eye lands at 36.6 s.
+
+**The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
+
+**Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is probably smaller than an ad's (not checked). Look at it on a phone in each app before placing; a next film gets its horizon higher.
+
+**Music:** Codex Sound, one generation, from the moments in `docs/whale-moments.md`. Measured: every moment within 0.2 s of the picture, except the glide at the top, which is a hold and not a hit; the loudest second is the one where the whale meets the lake. The wait for the eye came out at −33 to −48 dB, which a phone doesn't play, so 31.1 to 36.5 s was lifted by 9 dB. Next time the brief says how soft the softest passage may be. Measuring says nothing about beauty: a person listens before the film is placed.
+
+**To watch:** the last five seconds, which are meant to rest.
+
+**Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
+
+## Round 01 of proposals, 31 December 2026
+**Shown**, all in `concepts/01/`:
+
+| Work | Technique | Ground | Feeling |
+|---|---|---|---|
+| `peacock.mjs` | marbling: drops of ink that push each other aside, then a needle drawn through | ivory | splendour |
+| `bowl.mjs` | a solid object in light; it broke, and gold holds it together | near black | comfort |
+| `whale.mjs` | 31,000 birds, each drawn, that together are one animal | sky at dusk | awe |
+
+**The user said:** picked the whale, while the ten seconds of the bowl were still being drawn.
+
+**Learned while making them**
+- Show the moment that asks a question: the bowl became a story once the last shard hung above its gap.
+- Give the eye a scale. One small figure on the shore makes the whale vast.
+- Let the rule of the matter draw. Real marbling mathematics (each drop moves every other) gave shapes nobody would think of drawing.
+- Large shapes first: silhouette and place in the frame, at 540 wide with one sample a pixel (about 10 seconds). Detail after that.
+
+- Movement comes from the same rule as the picture: a drop swells and pushes the older ones outward, a shard slows as it nears its place, a bird leaves the tree and finds its own spot on the animal. Nothing fades in.
+- Order carries the surprise. The whale's tail is there first, so for a moment nobody knows what it will be.
+- An animal keeps moving once it is whole: a slow wave from head to tail for the whale, a trembling fan and a blink for the peacock.
+
+**Speed.** `Math.hypot` is many times slower than a plain root in Node; `lib.mjs` has its own. In a film `lib.mjs` takes one point a pixel and three more only where the picture changes quickly. Ten seconds on a busy server: the whale 1 minute (720 wide), the peacock 12 minutes (540 wide), the bowl not finished after 16. A whole film of the peacock or the bowl first needs a faster way to draw it.
+
+## bloei, December 2026
+**What:** a flower grown from one line, 66 seconds, dark violet ground. `films/bloei.mjs`.
+
+**The user said:** a pace that was too quick went back. The blooming is right and is what every film shares; the look is not to be repeated.
+
+**Learned:** the first version gave half its time to one repeated event and had no height. A hesitation before the last petal, petals that gather speed, and light that runs out from the heart repaired that. The whole judgement: `docs/research/kunst.md`, part 5.
+
+**Numbers:** not placed yet.

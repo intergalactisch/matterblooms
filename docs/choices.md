@@ -1,14 +1,22 @@
 # What the user chose for the films
 
-All `chosen`, on 31 December 2026. They hold for these films only.
+`chosen` on 31 December 2026. They hold for these films only.
 
 - A film lasts at least one minute.
-- It should feel like beautiful art and inspire.
+- It must be truly brilliant, beautiful art, and inspire.
+- **Every film is a unique work of its own.** `bloei` is one film, not the style of a series. What all films share is the blooming: a work that opens from nothing the way `bloei` does, in the manner that suits its own art form.
+- **The way of working:** three totally different proposals, each shown as a concept picture and in about ten seconds of movement; the user picks one; that one is built and handed in for YouTube. No film before the pick.
+- **Every film teaches the next.** What we learn is written down in this project (`docs/film-log.md`, `docs/guides/shorts.md`, `AGENTS.md`).
 - The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start.
 - The work builds up from nothing, part by part, in an order that makes sense, if possible in one smooth movement or line, and the whole build-up can be followed. Calm: a pace that was too quick was sent back.
-- The order of needle and thread, not the look of it: no needle, no yarn, no stitches.
-- The shapes come from the sponsor drawings: thread, flower, ink. Everything is drawn by our own code; no AI pictures.
+- **Above all a film is beautiful and logical:** every part follows from the one before, and all of it works toward one thing. A version with a stronger opening but without that was sent back (whale, second version).
+- No needle and thread in view: no needle, no yarn, no stitches.
+- Everything is drawn by our own code; no AI pictures.
 - Light and dark grounds may alternate, each film with its own colours, and all films on the channel together form one whole.
 - The channel is called Matter Blooms, @matterblooms: plain English words, no Latin.
+- The first film of this way of working is the whale of birds (`concepts/01/whale.mjs`).
+- Every film is delivered with a title, a description and a link to its code in a public GitHub repo (`docs/guides/delivery.md`).
 - Music is made with Codex Sound, for each film on its own moments.
-- Not yet answered: whether `bloei` is the style for the whole series. The shell on a light ground is the next film once it is.
+
+## Not yet answered
+- Words or no words. Advised: none on the picture; a title and one true sentence beside it.
