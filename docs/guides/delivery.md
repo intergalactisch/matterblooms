@@ -13,7 +13,7 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 | Bet | One lesson from `docs/guides/shorts.md` this film tests, and the number that would speak for it. Written before the film is placed. |
 | Label for AI | On, for the music, on every channel. The description says the music was made with AI and the pictures were drawn by code. |
 
-**How the user gets it:** start the preview (`preview_start`). `films/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. Project Files take 25 MB a file: put `<name>.small.mp4` there. The film at full size stays in the thread's checkout, so the thread stays open until the film is placed. The music isn't in git: keep it in Project Files as `<name>.flac`, and put it back in `music/` before `film.sh` makes the film again.
+**How the user gets it:** start the preview (`preview_start`). `films/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. Project Files take 25 MB a file: put `<name>.small.mp4` there. Keep the film at full size in the thread's `/files` too: a merge gives the thread a fresh checkout, which empties `films/out/` and stops the preview. Copy it back and start the preview again after every merge, and keep the thread open until the film is placed. The music isn't in git: keep it in Project Files as `<name>.flac`, and put it back in `music/` before `film.sh` makes the film again.
 
 The sources of these rules, per channel: `docs/video-evidence.md`, "Facts per channel". A rule checked more than three months ago is checked again before a film goes up.
 

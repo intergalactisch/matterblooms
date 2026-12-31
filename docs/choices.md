@@ -5,6 +5,7 @@
 - A film lasts at least one minute.
 - It must be truly brilliant, beautiful art, and inspire.
 - **Every film is a unique work of its own.** `bloei` is one film, not the style of a series. What all films share is the blooming: a work that opens from nothing the way `bloei` does, in the manner that suits its own art form.
+- **Every film begins at its absolute beginning:** the first picture shows only what the work grows from, and nothing of the work itself. "Anders slaat 'bloom' nergens op."
 - **The way of working:** three totally different proposals, each shown as a concept picture and in about ten seconds of movement; the user picks one; that one is built and handed in for YouTube. No film before the pick.
 - **Every film teaches the next.** What we learn is written down in this project (`docs/film-log.md`, `docs/guides/shorts.md`, `AGENTS.md`).
 - The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start.
