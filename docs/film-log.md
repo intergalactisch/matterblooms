@@ -3,18 +3,22 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## whale, December 2026
-**What:** one golden bird, a flock, a whale that wakes when that bird becomes its eye; it dives and bursts into birds, which settle in a bare tree at night. 70 seconds, `films/whale.mjs`.
+**What:** birds burst from a bare tree and open like a flower around one golden bird; they become a whale, which wakes when that bird becomes its eye; it dives and bursts into birds, which come home to the tree at night. 62 seconds, `films/whale.mjs`.
 
-**State:** first whole version, small and silent, shown to the user. Not judged yet.
+**State:** second version, small and silent. The first (70 seconds, commit `0aabbde`) began with eight seconds of one small bird. The user asked whether that is enough to win people on Shorts; the research said no (`docs/video-evidence.md`, 20-25). The user hasn't judged the second yet.
 
 **Learned while making it**
 - Follow one figure from the first second to the last. The golden bird gives thirty thousand others a reason.
-- Let the end answer the beginning: the tree is bare at first and full of birds at last.
+- Let the end answer the beginning: the birds leave the tree in the first second and are home in the last, so the film can start again.
+- Look for the blooming in the opening itself. The birds bursting from the tree were first a dark swarm, like bees; ordered in petals, with light from the heart, the same birds became the strongest picture of the film.
+- Many birds on one spot are a blot. Keep sky between them, and light on some.
 - Show something as soon as there is something to show. The user asked "how do I know it will be beautiful?" after half an hour of only text; stills of the real film come before any long render.
 
-**To watch:** for the first seven seconds there is one bird. If viewers leave there, let the flock start sooner.
+**Measured:** how much the picture above the shore changes between frames 0.2 s apart (mean, 0-255), in seconds 0 to 8: 0.1 in the first version, 4 to 12 in the second. The tail is there at 14 s, the whole whale at 26 s.
 
-**Cost:** 70 seconds at 540 wide, 25 a second: 4 minutes with eight workers.
+**To watch:** seconds 6 to 11, where the flower lets go and the flock is a dark patch without a shape; seconds 45 to 47, the empty sky before the dive; and whether people who came for the flower stay for the whale.
+
+**Cost:** a minute at 540 wide, 25 a second: about 4 minutes with eight or nine workers.
 
 ## Round 01 of proposals, 31 December 2026
 **Shown**, all in `concepts/01/`:
