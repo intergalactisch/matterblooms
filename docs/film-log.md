@@ -2,6 +2,20 @@
 
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
+## whale, December 2026
+**What:** one golden bird, a flock, a whale that wakes when that bird becomes its eye; it dives and bursts into birds, which settle in a bare tree at night. 70 seconds, `films/whale.mjs`.
+
+**State:** first whole version, small and silent, shown to the user. Not judged yet.
+
+**Learned while making it**
+- Follow one figure from the first second to the last. The golden bird gives thirty thousand others a reason.
+- Let the end answer the beginning: the tree is bare at first and full of birds at last.
+- Show something as soon as there is something to show. The user asked "how do I know it will be beautiful?" after half an hour of only text; stills of the real film come before any long render.
+
+**To watch:** for the first seven seconds there is one bird. If viewers leave there, let the flock start sooner.
+
+**Cost:** 70 seconds at 540 wide, 25 a second: 4 minutes with eight workers.
+
 ## Round 01 of proposals, 31 December 2026
 **Shown**, all in `concepts/01/`:
 
