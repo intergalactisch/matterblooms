@@ -37,7 +37,7 @@ Of strangers about half are gone after two seconds, six in ten after three and m
 
 ### open-on-motion
 **In the very first frame something large, beautiful and unfinished is already moving.**
-Start where the growing is already under way. "Built up from nothing" stays true: the first frame holds the seed, visibly opening. A lone small thing in a still picture isn't seen in time.
+Start at the true beginning, seen from close by: the seed fills the picture and stirs, and the first step comes within a second. Then draw back as the work grows. Starting halfway hides what the work is built from (the user, on the whale). A lone small thing in a still, wide picture isn't seen in time.
 Check: the stills of 0, 1, 2 and 3 seconds at the size of a thumb. Each is worth a look by itself and differs clearly from the one before.
 Refuted when: of two films with the same body, the one with the still or empty opening keeps at least as many viewers past three seconds. (1, 2, 20, 22, 25)
 

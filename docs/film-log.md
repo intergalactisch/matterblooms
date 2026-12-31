@@ -5,15 +5,17 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** third version, chosen by the user on 31 December 2026. The film at full size with its music is made; the user still has to hear it.
+**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for and waits for their yes. Then it is drawn at full size.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
 2. The birds first opened like a flower, became a flock, then a whale. "Not logical: nothing is built up or worked toward." The opening was stronger and the story was gone: a flower, a swarm and a whale that had nothing to do with each other.
-3. One growing thing, from the first second to the last piece.
+3. One growing thing, from the first second to the last piece. It opened with the line already half drawn.
+4. The same film with a real beginning: close to the tree, a few birds in it, the golden one leaves first and the view draws back. The user: "Ik zou willen dat het shot meer vanuit een begin begint, zoals past bij het concept. Boom met wat vogels dus?"
 
 **Learned while making it**
 - A stronger opening is found inside the story, never put in front of it. The numbers about Shorts say when people leave; they don't say what the film is.
+- Moving from the first second doesn't mean starting halfway. Begin at the true beginning, but close by: what is small and still from afar fills the picture and moves from near.
 - Give every bird a reason: it leaves the tree when its place on the whale is due, and flies there along what is already built.
 - Keep one piece open until the end. The missing eye makes people wait, and gives the golden bird its part.
 - Let the end answer the beginning: the tree gives its birds away and gets them back.
@@ -25,6 +27,8 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 **The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
 
 **Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is probably smaller than an ad's (not checked). Look at it on a phone in each app before placing; a next film gets its horizon higher.
+
+**Departs from a choice:** "the whole canvas is in view from the start". The fourth version begins close to the tree and draws back within five seconds, since the tree is too small from afar to be a beginning. Shown to the user as such; their word decides.
 
 **Music:** Codex Sound, one generation, from the moments in `docs/whale-moments.md`. Measured: every moment within 0.2 s of the picture, except the glide at the top, which is a hold and not a hit; the loudest second is the one where the whale meets the lake. The wait for the eye came out at −33 to −48 dB, which a phone doesn't play, so 31.1 to 36.5 s was lifted by 9 dB. Next time the brief says how soft the softest passage may be. Measuring says nothing about beauty: a person listens before the film is placed.
 
