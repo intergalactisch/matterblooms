@@ -5,13 +5,13 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
 
-**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for and waits for their yes. Then it is drawn at full size.
+**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for and is drawn at full size; the user still has to say yes to it and to its music.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
 2. The birds first opened like a flower, became a flock, then a whale. "Not logical: nothing is built up or worked toward." The opening was stronger and the story was gone: a flower, a swarm and a whale that had nothing to do with each other.
 3. One growing thing, from the first second to the last piece. It opened with the line already half drawn.
-4. The same film with a real beginning: close to the tree, a few birds in it, the golden one leaves first and the view draws back. The user: "Ik zou willen dat het shot meer vanuit een begin begint, zoals past bij het concept. Boom met wat vogels dus?"
+4. The same film with a real beginning: close to the tree, a few birds in it, the golden one leaves first and the view draws back. The user: "Ik zou willen dat het shot meer vanuit een begin begint, zoals past bij het concept. Boom met wat vogels dus?" And as a rule for every film: "Ik zou willen dat elke film begint bij het absolute beginpunt, anders slaat 'bloom' nergens op." So in the first picture nothing flies yet; the others come only after the golden bird has left.
 
 **Learned while making it**
 - A stronger opening is found inside the story, never put in front of it. The numbers about Shorts say when people leave; they don't say what the film is.

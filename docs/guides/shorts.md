@@ -35,9 +35,15 @@ Refuted when: films that repeat the shape of the one before hold viewers as well
 
 Of strangers about half are gone after two seconds, six in ten after three and more than eight in ten after ten, whatever the length of the film (20). So the first three seconds are designed first, as a work of their own.
 
+### begin-at-the-seed
+**The first frame shows the absolute beginning: only what the work grows from, and nothing of the work itself.**
+State: chosen, 31 December 2026. It leads over every other lesson about the opening. For the whale the seed is a bare tree with a few birds; for a flower a seed or one point, for ink the first drop.
+Why: without its beginning nothing blooms; it is only finished later.
+Check: name the seed in two or three words. In the still of second 0 everything that isn't the seed or its surroundings is taken out, and whatever comes after can be traced back to it.
+
 ### open-on-motion
-**In the very first frame something large, beautiful and unfinished is already moving.**
-Start at the true beginning, seen from close by: the seed fills the picture and stirs, and the first step comes within a second. Then draw back as the work grows. Starting halfway hides what the work is built from (the user, on the whale). A lone small thing in a still, wide picture isn't seen in time.
+**In the very first frame the seed is large, beautiful and already stirring.**
+Show it from close by, so it fills the picture; its first step comes within a second. Draw back as the work grows. A lone small thing in a still, wide picture isn't seen in time.
 Check: the stills of 0, 1, 2 and 3 seconds at the size of a thumb. Each is worth a look by itself and differs clearly from the one before.
 Refuted when: of two films with the same body, the one with the still or empty opening keeps at least as many viewers past three seconds. (1, 2, 20, 22, 25)
 
@@ -120,7 +126,7 @@ Run `node films/check.mjs <film.mp4> <sheet.png>` on the first small moving vers
 
 The film goes to the user once each of these is true, or once you have written in `docs/film-log.md` why this film departs from it:
 
-1. The stills of 0, 1, 2 and 3 seconds pass the check of `open-on-motion`.
+1. The still of second 0 passes the check of `begin-at-the-seed`; those of 0, 1, 2 and 3 seconds pass the check of `open-on-motion`.
 2. The command names no still stretch in the first half. A still stretch later on is a chosen silence: before the high point, or the rest at the end.
 3. The strongest change lies in the last third.
 4. A still every two seconds shows a shape you can name in each, and each is one step further than the one before (`one-thing-grows`).

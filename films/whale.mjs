@@ -72,7 +72,7 @@ function wind(b, t) { const q = clamp((t - b.join) / b.fly), far = b.far * (1 - 
 const TIPS = [];
 const spline = (list, t) => { let i = 0; while (i < list.length - 2 && list[i + 1][0] < t) i++; const f = clamp((t - list[i][0]) / (list[i + 1][0] - list[i][0])), p = list[max(0, i - 1)], q = list[i], r = list[i + 1], s = list[min(list.length - 1, i + 2)]; return [1, 2].map((k) => q[k] + 0.5 * f * (r[k] - p[k] + f * (2 * p[k] - 5 * q[k] + 4 * r[k] - s[k] + f * (3 * (q[k] - r[k]) + s[k] - p[k])))); };
 const sit = ([x, y], c, s = 1) => { stroke(x - 1.2 * s, y - 1.2, x + 1.2 * s, y - 2.6, 1.5, 1.4, c, 1); stroke(x + 1.7 * s, y - 3.9, x + 1.8 * s, y - 4, 1.05, 1, c, 1); stroke(x - 1.4 * s, y - 1.2, x - 4.6 * s, y + 0.9, 0.8, 0.35, c, 1); stroke(x + 2.4 * s, y - 3.9, x + 3.5 * s, y - 3.7, 0.4, 0.1, c, 1); };
-// A few sit in the tree from the start. The others see the golden bird rise, and come to the tree from all sides.
+// A few sit in the tree from the start. The others come only once the golden bird has left, to the tree from all sides.
 const FEW = 34;
 function perched(b) { const { i, come, from } = b.perch, tip = TIPS[i], s = i % 3 ? 1 : -1; if (i < FEW) { const stir = sin(now * 1.9 + i * 2.4), up = smooth(0.93, 1, stir); if (up > 0) bird(tip[0], tip[1] - 2 - 3 * up, -PI / 2 + 0.3 * s, 4.6, INKY, 1, 0, 0.8 * sin(now * 22 + i)); else sit(tip, INKY, s); return; }
   if (come > b.join - 0.2) return; if (now >= come) { sit(tip, INKY, s); return; } const k = soft(clamp((now - come) / 2.4 + 1)); if (k <= 0) return; const spot = (k) => [mix(tip[0] + from[0], tip[0], k), mix(tip[1] + from[1], tip[1] - 2, k) - 60 * sin(PI * k) * from[2]], [x, y] = spot(k), [x1, y1] = spot(k + 0.01); bird(x, y, atan2(y1 - y, x1 - x), 5.4, INKY, smooth(0, 0.12, k), 0.2, 0.2 + 0.6 * sin(now * b.beat + b.flap)); }
@@ -87,7 +87,7 @@ function fly(b) { if (now < b.join) { if (b.perch) perched(b); return; } const e
     lit += 0.75 * exp(-(((x - GP[0]) ** 2 + (y - GP[1]) ** 2) / (now < EYE ? 5200 : 900))); }
   if (y < SHORE - 5 && y > -30 && x > -30 && x < 1110) bird(x, y, way, size, lerp(colour(clamp(lit)), INKY, 0.7 * night), 0.94 * show, b.bank, flap); }
 // Some of them come back to the tree.
-{ const back = random(5); let k = 0; for (const b of flock) if (k < 330 && back() < 0.013) { const a = back() * TAU, far = 260 + 420 * back(); b.perch = { i: k, t: HIT + 6.8 + 4.4 * (k / 330) ** 0.7, come: GO + 0.9 + 5.5 * back(), from: [cos(a) * far, -abs(sin(a)) * far * 0.8 - 30, back()] }; if (k++ < FEW) b.join = GO + 0.35 + 2.6 * back(); } }
+{ const back = random(5); let k = 0; for (const b of flock) if (k < 330 && back() < 0.013) { const a = back() * TAU, far = 260 + 420 * back(); b.perch = { i: k, t: HIT + 6.8 + 4.4 * (k / 330) ** 0.7, come: GO + 2.6 + 4 * back(), from: [cos(a) * far, -abs(sin(a)) * far * 0.8 - 30, back()] }; if (k++ < FEW) b.join = GO + 0.35 + 2.6 * back(); } }
 // ---- The golden one.
 // It draws the line, keeps to the growing edge as if it shows the others where, flies once around the finished whale, and lands.
 const ROUND = [[FULL, 0, 0], [32.2, 860, 540], [33.4, 850, 1000], [34.6, 560, 1330], [35.7, 190, 900], [EYE, 0, 0]], BACK = [[HIT + 0.4, 0, 1470], [HIT + 1.5, 690, 1120], [HIT + 3.1, 720, 800], [HIT + 4.9, 560, 660], [HIT + 6.8, 360, 830], [HIT + 8.6, 262, 1130], [HIT + 9.8, 236, 1372]]; let GP = [0, 0];
