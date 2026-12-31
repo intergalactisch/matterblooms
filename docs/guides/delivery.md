@@ -4,7 +4,7 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 
 | Part | What it must be |
 |---|---|
-| Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, with its music and without any channel's watermark. In Project Files. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and listen to it before you hand it in. |
+| Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, at most 300 MB, with its music and without any channel's watermark. In Project Files. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and listen to it before you hand it in. |
 | Cover | One moment of the film that holds up at the size of a thumb, its heart between 288 and 1248 from the top, where buttons and captions leave it free. No words on it. |
 | Title | One plain, true line, at most 60 characters. It fits the feeling and leaves the ending unsaid. |
 | Description | First line: one true sentence that adds something to the picture. Then how it was made, in a line or two. Then the link to the code. Then the hashtags. |

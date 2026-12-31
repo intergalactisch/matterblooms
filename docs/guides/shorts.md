@@ -116,7 +116,7 @@ Refuted when: a film with its making-of beside it gets no more follows or kinder
 
 ## Check before you show it
 
-Run `node films/check.mjs <film.mp4> <sheet.png>` on the first small moving version and on every later one. It draws the opening at the size of a thumb, with the lines between which buttons and captions leave the picture free, and prints how much the picture changes in every second.
+Run `node films/check.mjs <film.mp4> <sheet.png>` on the first small moving version and on every later one. It draws the opening, the strongest second and the end at the size of a thumb, with the lines between which buttons and captions leave the picture free, and prints how much the picture changes in every second.
 
 The film goes to the user once each of these is true, or once you have written in `docs/film-log.md` why this film departs from it:
 
@@ -137,4 +137,4 @@ A film can only teach when its expectation is there first.
 3. **Compare with our own films of about the same length.** Percentages called good or weak on blogs have no source that can be traced.
 4. **Change the state** of the lesson the film tested, here. Other lessons it speaks for or against get a line in `docs/film-log.md`. With few films much of a difference is chance: one film makes a lesson tested at most.
 5. **A new finding** goes into `docs/video-evidence.md` with its source, date and strength; a new lesson goes here in the form above, with what would refute it.
-6. **A lesson that may hold beyond art films** is proposed for the suite's guide `lessons-video` with `guide_propose`, once `guide_list` shows that guide.
+6. **One place per lesson.** Once `guide_list` shows the suite's guide `lessons-video`, a lesson that stands there keeps its text and its state there: propose the change with `guide_propose`, and leave only its short name and what is particular to our films here. A lesson that may hold beyond art films is proposed for that guide the same way.
