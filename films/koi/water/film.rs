@@ -10,15 +10,15 @@ use std::io::{Read, Write};
 
 pub const RATE: f32 = 25.0;
 pub const LONG: f32 = 30.0; // as far as the story goes by now
-const FIRST: f32 = 0.8; // the first drop touches the water
-const CALL: f32 = 3.5; // something in the stain begins to draw together
-const WAKE: f32 = 5.2; // her first stroke
+const FIRST: f32 = 0.4; // the first drop touches the water
+const CALL: f32 = 3.0; // something in the stain begins to draw together
+const WAKE: f32 = 4.7; // her first stroke
 const MEAL: f32 = 0.07; // what she grows by a stain
 const HERS: f32 = 0.76; // how much of the first drop becomes her; the rest stays behind as the stain it was
 const AFTER: f32 = 3.0; // the later drops fall where she was so many seconds before
 /// When the drops fall, how large they are, and where. The first few make the stain she comes from.
 const BIRTH: usize = 4;
-const DROPS: [[f32; 4]; BIRTH] = [[FIRST, 0.0175, 0.495, 0.850], [1.55, 0.0105, 0.545, 0.885], [2.05, 0.0135, 0.462, 0.898], [2.45, 0.0085, 0.520, 0.812]];
+const DROPS: [[f32; 4]; BIRTH] = [[FIRST, 0.0175, 0.495, 0.850], [1.25, 0.0105, 0.545, 0.885], [1.70, 0.0135, 0.462, 0.898], [2.05, 0.0085, 0.520, 0.812]];
 /// And later, each where she has just been.
 const LATER: [[f32; 2]; 7] = [[10.4, 0.022], [13.6, 0.025], [16.8, 0.024], [19.8, 0.028], [22.8, 0.026], [25.6, 0.030], [28.2, 0.027]];
 const START: [f32; 2] = [0.50, 0.86];
@@ -59,7 +59,7 @@ const DARK: f32 = 760.0; // how much light the ink of a drop takes
 const THICK: f32 = DARK; // ink as heavy as it is in a drop
 /// How fast time goes: the first drop falls slowly, as we would see it with our breath held.
 fn pace(t: f32) -> f32 {
-    mix(0.35, 1.0, smooth(0.7, 2.2, t))
+    mix(0.35, 1.0, smooth(0.3, 1.8, t))
 }
 /// Where she wants to go when no stain calls her.
 const PATH: [[f32; 2]; 6] = [[0.44, 0.70], [0.60, 0.72], [0.62, 0.96], [0.40, 1.06], [0.36, 0.80], [0.60, 0.60]];
@@ -102,10 +102,13 @@ fn heart(ink: &[V3]) -> [f32; 2] {
     c
 }
 fn look(t: f32, koi: &Koi) -> View {
-    let wide = table(&[[0.0, 0.20], [1.5, 0.21], [3.5, 0.31], [6.0, 0.41], [10.0, 0.54], [20.0, 0.76], [30.0, 0.88]], t);
+    let wide = table(&[[0.0, 0.066], [FIRST, 0.072], [1.1, 0.145], [2.0, 0.235], [3.2, 0.31], [5.6, 0.41], [10.0, 0.54], [20.0, 0.76], [30.0, 0.88]], t);
     let k = 0.45 * smooth(WAKE, WAKE + 3.0, t) + 0.15 * smooth(10.0, 16.0, t);
-    let x = mix(START[0], koi.at[0], k).clamp(0.5 * wide - 0.02, 1.02 - 0.5 * wide);
-    View { mid: [x, mix(START[1], koi.at[1], k)], wide, w: 0, h: 0 }
+    // Close by we look at the drop itself.
+    let to = smooth(FIRST, 2.0, t);
+    let mid = [0, 1].map(|a| mix(DROPS[0][2 + a], START[a], to));
+    let x = mix(mid[0], koi.at[0], k).clamp(0.5 * wide - 0.02, 1.02 - 0.5 * wide);
+    View { mid: [x, mix(mid[1], koi.at[1], k)], wide, w: 0, h: 0 }
 }
 fn bytes(v: &[f32]) -> &[u8] {
     unsafe { std::slice::from_raw_parts(v.as_ptr() as *const u8, v.len() * 4) }

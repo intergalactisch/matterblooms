@@ -3,9 +3,9 @@ What the music follows. Seconds in the film; `films/koi/water/film.rs` leads. On
 
 | Second | What happens |
 |---|---|
-| 0.0 | Close by: one black drop hangs over a white basin |
-| **0.8** | It touches; rings run out, and the ink runs out in arms |
-| 1.55, 2.05, 2.45 | Three smaller drops fall beside it; the stains run into one |
-| 3.5-5.0 | Something draws the stain together: first a head, then a back |
-| 5.2 | Her first stroke; her tail is still running in, her shadow comes loose from the floor |
-| 6-10 | She swims her first bend, over what is left of the stain |
+| 0.0 | So close that the drop fills half the width of the picture; it is falling already |
+| **0.4** | It touches; rings run out, the ink runs out in arms, and we draw back with it |
+| 1.25, 1.7, 2.05 | Three smaller drops fall beside it; the stains run into one |
+| 3.0-4.5 | Something draws the stain together: first a head, then a back |
+| 4.7 | Her first stroke; her tail is still running in, her shadow comes loose from the floor |
+| 5.5-10 | She swims her first bend, over what is left of the stain |
