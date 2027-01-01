@@ -2,6 +2,29 @@
 
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
+## Round 02 of proposals, 1 January 2027
+**Shown**, all in `concepts/02/`; the user hasn't picked yet:
+
+| Work | Seed | Technique | Ground | Light | Feeling |
+|---|---|---|---|---|---|
+| `koi.mjs`, "What the Ink Left Alone" | a drop of ink | ink that runs through wet paper, around one place | white paper | even, flat | tenderness |
+| `mosaic.mjs`, "Someone in the Wall" | one dark piece of glass | 8,734 pieces laid row by row | lime, then gold | a flame carried past | being seen |
+| `frost.mjs`, "The Window Remembers Summer" | one crystal of ice | ice that grows until it meets other ice | night behind glass | the sun, from behind | longing |
+
+**What each keeps open until the end:** the red drop on the koi's head, the second eye, the heart of the largest flower.
+
+**Learned while making them**
+- Work out first *when* each place is reached, once, and then draw any moment from that: the front of the ink, the order of the pieces, the time in every line of ice. Growth, order and speed are then one number each, and every second can be drawn by itself.
+- What isn't drawn can be the subject. The ink flows round the koi, so she is there before anybody has painted her.
+- Let things stop where they meet. Fronds that halt at other ice fill the window without one blot.
+- A flower that opens before its stem arrives looks like a mistake, also when it lasts half a second.
+- Light that comes from behind must stay darker than it wants to be: the first dawn burned the largest flower away.
+- A light ground with one small seed moves little by the numbers of `tools/check.mjs`: the koi's first second reads as still (0.89), while the drop trembles and gives way. A whole film of it begins closer to the drop.
+
+**Weak, by the check:** koi still at 0-1 s; mosaic still at 6-7 s, the wait for the second eye, which is meant. In all three the strongest change lies in second 2 or 3, since ten seconds hold the whole growth; a whole film needs its height late.
+
+**Speed:** ten seconds at 540 wide on a busy server: under two minutes each. All three can be made into a whole film as they are.
+
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale/whale.mjs`.
 
