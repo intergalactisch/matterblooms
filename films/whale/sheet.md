@@ -18,6 +18,6 @@ The code: https://github.com/intergalactisch/matterblooms/tree/main/films/whale
 
 **Bet:** `open-on-motion`: at second 3 more than half of the viewers are still watching (of strangers elsewhere: 37%)
 
-**Placed:** YouTube, 1 January 2027, private for now, https://www.youtube.com/watch?v=xT0TY7R0nBk
+**Placed:** YouTube, public since 1 January 2027, https://www.youtube.com/watch?v=xT0TY7R0nBk
 
 **Numbers:** none yet
