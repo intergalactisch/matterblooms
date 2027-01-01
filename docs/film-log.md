@@ -3,9 +3,9 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## whale, December 2026
-**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
+**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale/whale.mjs`.
 
-**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for. That one was approved with its music the same evening: "Ja hij is geweldig!" Not placed yet.
+**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for. That one was approved with its music the same evening: "Ja hij is geweldig!" On YouTube as private since 1 January 2027.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
@@ -23,7 +23,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Many birds on one spot are a blot. Ordered as a ribbon, with sky between them, the same birds are silk.
 - Show something as soon as there is something to show. Stills of the real film come before any long render.
 
-**Checked** with `films/check.mjs`: still only in the last five seconds, strongest change at 48 of 61 s. The tail can be named at about 6 s (from 4 to 6 it is still a dense knot above the tree, the weakest stretch), the whale at about 24 s, the eye lands at 36.6 s.
+**Checked** with `tools/check.mjs`: still only in the last five seconds, strongest change at 48 of 61 s. The tail can be named at about 6 s (from 4 to 6 it is still a dense knot above the tree, the weakest stretch), the whale at about 24 s, the eye lands at 36.6 s.
 
 **The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
 
@@ -60,10 +60,10 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Order carries the surprise. The whale's tail is there first, so for a moment nobody knows what it will be.
 - An animal keeps moving once it is whole: a slow wave from head to tail for the whale, a trembling fan and a blink for the peacock.
 
-**Speed.** `Math.hypot` is many times slower than a plain root in Node; `lib.mjs` has its own. In a film `lib.mjs` takes one point a pixel and three more only where the picture changes quickly. Ten seconds on a busy server: the whale 1 minute (720 wide), the peacock 12 minutes (540 wide), the bowl not finished after 16. A whole film of the peacock or the bowl first needs a faster way to draw it.
+**Speed.** `Math.hypot` is many times slower than a plain root in Node; `lib/draw.mjs` has its own. In a film it takes one point a pixel and three more only where the picture changes quickly. Ten seconds on a busy server: the whale 1 minute (720 wide), the peacock 12 minutes (540 wide), the bowl not finished after 16. A whole film of the peacock or the bowl first needs a faster way to draw it.
 
 ## bloei, December 2026
-**What:** a flower grown from one line, 66 seconds, dark violet ground. `films/bloei.mjs`.
+**What:** a flower grown from one line, 66 seconds, dark violet ground. `films/bloei/bloei.mjs`.
 
 **The user said:** a pace that was too quick went back. The blooming is right and is what every film shares; the look is not to be repeated.
 

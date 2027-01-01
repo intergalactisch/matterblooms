@@ -72,7 +72,7 @@
 **10. 60 fps, last.** The tip jumps up to 30 px a frame now, 38 after change 4. `RATE` = 60, and the closing `+ 48` (also in `stik.sh`) → 96. Rests on S18, partly. Cost: about double, so roughly 4 minutes: at the limit. First compare 5 seconds.
 
 ## What I tried
-The trial script (no longer kept; what worked is in films/bloei.mjs) (ON=A sway, B opening, C light; combine freely).
+The trial script (no longer kept; what worked is in films/bloei/bloei.mjs) (ON=A sway, B opening, C light; combine freely).
 - `proef-beweging-oud-nieuw.mp4`: 23–26 s, old left, new right, all three changes.
 - `proef-60s-nu-A-B-C.png`: now, A / B, C. Here B still has a stronger ripple (0.020); it pinched one petal, so I lowered it to 0.013. C had shade 50%, now 62%.
 - `proef-9s-48s-oud-nieuw.png`: old and new, final values.

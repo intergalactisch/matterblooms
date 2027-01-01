@@ -1,5 +1,5 @@
 # whale: 61.0 s, vertical, silent
-What the music follows. Seconds in the film; the picture is fixed, `films/whale.mjs` leads.
+What the music follows. Seconds in the film; the picture is fixed, `films/whale/whale.mjs` leads.
 
 | Second | What happens |
 |---|---|
