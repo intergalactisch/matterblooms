@@ -13,14 +13,21 @@ pub const LONG: f32 = 30.0; // as far as the story goes by now
 const FIRST: f32 = 0.4; // the first drop touches the water
 const CALL: f32 = 3.0; // something in the stain begins to draw together
 const WAKE: f32 = 4.7; // her first stroke
-const MEAL: f32 = 0.07; // what she grows by a stain
+const MEAL: f32 = 0.045; // what she grows by a stain
 const HERS: f32 = 0.76; // how much of the first drop becomes her; the rest stays behind as the stain it was
-const AFTER: f32 = 3.0; // the later drops fall where she was so many seconds before
-/// When the drops fall, how large they are, and where. The first few make the stain she comes from.
+/// When the drops fall, how large they are, and where. The first few make the stain she comes from; then a large one
+/// with small ones beside it, each time a bend further on her way, so that she always swims out into the white.
 const BIRTH: usize = 4;
-const DROPS: [[f32; 4]; BIRTH] = [[FIRST, 0.0175, 0.495, 0.850], [1.25, 0.0105, 0.545, 0.885], [1.70, 0.0135, 0.462, 0.898], [2.05, 0.0085, 0.520, 0.812]];
-/// And later, each where she has just been.
-const LATER: [[f32; 2]; 7] = [[10.4, 0.022], [13.6, 0.025], [16.8, 0.024], [19.8, 0.028], [22.8, 0.026], [25.6, 0.030], [28.2, 0.027]];
+const DROPS: [[f32; 4]; 18] = [
+    [FIRST, 0.0175, 0.495, 0.850], [1.25, 0.0105, 0.545, 0.885], [1.70, 0.0135, 0.462, 0.898], [2.05, 0.0085, 0.520, 0.812],
+    [9.9, 0.0200, 0.330, 0.760], [10.4, 0.0085, 0.380, 0.730],
+    [12.8, 0.0215, 0.560, 0.470], [13.2, 0.0110, 0.505, 0.502], [13.7, 0.0080, 0.588, 0.530],
+    [16.0, 0.0205, 0.740, 0.900], [16.5, 0.0095, 0.682, 0.920],
+    [19.8, 0.0235, 0.420, 1.290], [20.3, 0.0115, 0.480, 1.235], [20.7, 0.0085, 0.358, 1.302],
+    [23.0, 0.0220, 0.240, 0.820], [23.5, 0.0100, 0.270, 0.882],
+    [26.4, 0.0250, 0.560, 0.480], [26.9, 0.0120, 0.500, 0.440],
+];
+const LARGE: f32 = 0.015; // from this size on a drop is one she drinks from
 const START: [f32; 2] = [0.50, 0.86];
 /// A drop, and the stain it becomes: these grains of the ink.
 struct Stain {
@@ -37,24 +44,22 @@ struct Tale {
     goal: usize,
     grown: f32, // what she drank, in size
     size: f32,
-    trail: Vec<[f32; 2]>,
     stains: Vec<Stain>,
 }
 impl Tale {
     fn save(&self) -> Vec<f32> {
-        let mut o = vec![self.goal as f32, self.grown, self.size, self.stains.len() as f32];
+        let mut o = vec![self.goal as f32, self.grown, self.size];
         for s in &self.stains {
             o.extend([s.when, s.born, s.size, s.at[0], s.at[1], f32::from_bits(s.from as u32), f32::from_bits(s.to as u32), s.drunk as u8 as f32]);
         }
-        o.extend(self.trail.iter().flatten());
         o
     }
     fn load(v: &[f32]) -> Self {
-        let (s, trail) = v[4..].split_at(v[3] as usize * 8);
         let stain = |q: &[f32]| Stain { when: q[0], born: q[1], size: q[2], at: [q[3], q[4]], from: q[5].to_bits() as usize, to: q[6].to_bits() as usize, drunk: q[7] > 0.5 };
-        Tale { goal: v[0] as usize, grown: v[1], size: v[2], stains: s.chunks_exact(8).map(stain).collect(), trail: trail.chunks_exact(2).map(|p| [p[0], p[1]]).collect() }
+        Tale { goal: v[0] as usize, grown: v[1], size: v[2], stains: v[3..].chunks_exact(8).map(stain).collect() }
     }
 }
+const GONE: V3 = [-9.0, -9.0, 0.01];
 const DARK: f32 = 760.0; // how much light the ink of a drop takes
 const THICK: f32 = DARK; // ink as heavy as it is in a drop
 /// How fast time goes: the first drop falls slowly, as we would see it with our breath held.
@@ -70,7 +75,7 @@ fn wish(tale: &mut Tale, t: f32, clock: f32, k: &Koi) -> (f32, f32, f32) {
         return (0.05 * smooth(CALL + 1.0, WAKE, t) * (1.0 + (clock * 2.0).sin()), 0.55, k.z);
     }
     // A stain that has opened draws her back.
-    let stain = tale.stains.iter().find(|s| !s.drunk && t > s.when + 2.4);
+    let stain = tale.stains.iter().find(|s| !s.drunk && t > s.when + 1.2);
     let g = stain.map_or(PATH[tale.goal % PATH.len()], |s| s.at);
     let d = [g[0] - k.at[0], g[1] - k.at[1]];
     // A small fish comes closer.
@@ -80,14 +85,14 @@ fn wish(tale: &mut Tale, t: f32, clock: f32, k: &Koi) -> (f32, f32, f32) {
     let mut e = d[1].atan2(d[0]) - k.way;
     e -= (e / TAU).round() * TAU;
     // A few strokes, then she glides.
-    let stroke = smooth(-0.25, 0.35, ((t - WAKE) * 1.15).sin() + 0.25);
+    let stroke = smooth(-0.25, 0.35, ((t - WAKE) * 1.15 + 0.5 * (t - 10.0).max(0.0)).sin() + 0.25);
     let z = mix(0.066, 0.100, 0.5 + 0.5 * (clock * 0.45).sin());
     (smooth(WAKE, WAKE + 0.9, t) * (0.20 + 0.42 * stroke) * mix(0.72, 1.0, smooth(0.45, 0.8, k.size)) + 0.05, (1.5 * e).clamp(-1.2, 1.2), z)
 }
 /// How old she is: in the beginning it comes by itself, then she grows by what she drinks.
 fn age(t: f32, dt: f32, tale: &mut Tale, k: &mut Koi) {
     tale.size += (tale.grown - tale.size) * (1.0 - (-dt / 1.8).exp());
-    k.size = table(&[[CALL, 0.38], [WAKE, 0.48], [10.0, 0.62]], t) + tale.size;
+    k.size = table(&[[CALL, 0.38], [WAKE, 0.48], [10.0, 0.62]], t.min(10.0)) + tale.size;
     k.silk = 2.0;
     k.firm = smooth(WAKE - 1.6, WAKE, t);
 }
@@ -102,7 +107,7 @@ fn heart(ink: &[V3]) -> [f32; 2] {
     c
 }
 fn look(t: f32, koi: &Koi) -> View {
-    let wide = table(&[[0.0, 0.066], [FIRST, 0.072], [1.1, 0.145], [2.0, 0.235], [3.2, 0.31], [5.6, 0.41], [10.0, 0.54], [20.0, 0.76], [30.0, 0.88]], t);
+    let wide = table(&[[0.0, 0.066], [FIRST, 0.072], [1.1, 0.145], [2.0, 0.235], [3.2, 0.31], [5.6, 0.41], [10.0, 0.54], [20.0, 0.72], [30.0, 0.86]], t);
     let k = 0.45 * smooth(WAKE, WAKE + 3.0, t) + 0.15 * smooth(10.0, 16.0, t);
     // Close by we look at the drop itself.
     let to = smooth(FIRST, 2.0, t);
@@ -162,18 +167,17 @@ pub fn run() {
     }
     water.press(8);
     // The first drops are of the finest grains: she will be made of them.
-    let total: f32 = DROPS.iter().map(|d| d[1].powi(3)).sum();
+    let total: f32 = DROPS[..BIRTH].iter().map(|d| d[1].powi(3)).sum();
     let mut ink = Ink { at: vec![], each: DARK * 4.19 * total / grains, fine: usize::MAX, hers: vec![] };
     let mut koi = Koi::new(START, 0.06, -1.9, 0.0);
     let mut her = Her::nobody();
     let mut clock = 0.0f32;
-    let birth = DROPS.map(|d| Stain { when: d[0], born: 0.0, size: d[1], at: [d[2], d[3]], from: 0, to: 0, drunk: true });
-    let mut tale = Tale { goal: 0, grown: 0.0, size: 0.0, trail: vec![], stains: birth.into() };
+    let mut tale = Tale { goal: 0, grown: 0.0, size: 0.0, stains: vec![] };
     let mut rings: Vec<Ring> = vec![];
     // STATE: a folder where the water is kept at some moments; GO: go on from one of them.
     let (state, go) = (env("STATE"), env("GO").map(|v| v.parse::<usize>().unwrap()));
     let name = |f: usize| format!("{}/{deep}-{f}.water", state.as_deref().unwrap_or("."));
-    let keeps = [5.0, 10.0, 20.0, 30.0].map(|t| (t * RATE) as usize);
+    let keeps = [9.6, 16.4, 22.8].map(|t| (t * RATE) as usize);
     if let Some(f) = go {
         let mut i = std::fs::File::open(name(f)).unwrap();
         let q = floats(&mut i, 5);
@@ -192,12 +196,12 @@ pub fn run() {
         ink.at = floats(&mut i, u64::from_le_bytes(many) as usize * 3).chunks_exact(3).map(|p| [p[0], p[1], p[2]]).collect();
         her = Her::load(&mut i);
         ink.hers = her.mark(ink.at.len());
+        ink.fine = tale.stains.get(BIRTH).map_or(usize::MAX, |s| s.from);
     }
     let mut out = Out::new(&a[1], [w, h], RATE / every as f32);
     let set = |n: &str, d: f32| env(n).map_or(d, |v| v.parse().unwrap());
-    let (pull, skin, loose, shed, sip) = (set("PULL", 0.0), set("SKIN", 0.0), set("LOOSE", 0.0005), set("SHED", 0.2), set("SIP", 0.4));
-    let mut ground = Ground::new(START);
-    let full = grains * DROPS[0][1].powi(3) / total / (3.14 * (DROPS[0][1] / 0.0015).powi(2));
+    let (pull, skin, loose, shed, sip) = (set("PULL", 0.0), set("SKIN", 0.0), set("LOOSE", 0.0005), set("SHED", 0.2), set("SIP", 0.5));
+    let mut grounds = std::collections::BTreeMap::new();
     let started = std::time::Instant::now();
     for f in go.unwrap_or(0)..(to * RATE).round() as usize {
         if state.is_some() && go != Some(f) && keeps.contains(&f) {
@@ -209,13 +213,9 @@ pub fn run() {
         for r in rings.iter_mut() {
             r.age += dt;
         }
-        tale.trail.push(koi.at);
-        // A moment before it falls a drop knows its place: where she was a while ago.
-        if let Some(d) = LATER.get(tale.stains.len() - BIRTH).filter(|d| t >= d[0] - 0.45) {
-            let p = tale.trail[tale.trail.len() - (AFTER * RATE) as usize];
-            tale.stains.push(Stain { when: d[0], born: 0.0, size: d[1], at: p, from: 0, to: 0, drunk: false });
-        }
-        for (fallen, d) in tale.stains.iter_mut().enumerate().filter(|(_, d)| d.to == 0 && t >= d.when) {
+        while let Some(d) = DROPS.get(tale.stains.len()).filter(|d| t >= d[0]) {
+            let fallen = tale.stains.len();
+            let mut d = Stain { when: d[0], born: 0.0, size: d[1], at: [d[2], d[3]], from: 0, to: 0, drunk: fallen < BIRTH || d[1] < LARGE };
             d.from = ink.at.len();
             d.born = clock;
             if fallen == BIRTH {
@@ -235,6 +235,7 @@ pub fn run() {
             d.to = ink.at.len();
             ink.hers.resize(d.to, false);
             rings.push(Ring { at: d.at, size: d.size * 0.8, age: 0.04, tall: d.size * 0.9 });
+            tale.stains.push(d);
         }
         age(t, dt, &mut tale, &mut koi);
         let (power, turn, z) = wish(&mut tale, t, clock, &koi);
@@ -245,7 +246,7 @@ pub fn run() {
             let all = ink.at.len();
             her.drink(&mut ink, 0, (all as f32 * HERS) as usize, all, &koi, t, clock);
         }
-        for s in tale.stains.iter_mut().filter(|s| !s.drunk && t > s.when + 2.4 && (s.at[0] - koi.at[0]).hypot(s.at[1] - koi.at[1]) < 0.05) {
+        for s in tale.stains.iter_mut().filter(|s| !s.drunk && t > s.when + 2.6 && (s.at[0] - koi.at[0]).hypot(s.at[1] - koi.at[1]) < 0.10) {
             her.drink(&mut ink, s.from, ((s.to - s.from) as f32 * sip) as usize, s.to, &koi, t, clock);
             s.drunk = true;
             tale.grown += MEAL;
@@ -253,13 +254,34 @@ pub fn run() {
         }
         water.step(dt, 1e-5, &ink, pull, skin, THICK, |w| koi.stir(w, dt));
         water.take(&mut ink.at, dt, loose, f as u32 * 7919 + 1);
-        let springs: Vec<Spring> = tale.stains[..BIRTH].iter().filter(|s| s.to > 0 && clock - s.born < 6.0)
-            .map(|s| Spring { at: s.at, size: s.size, age: clock - s.born, from: s.from, to: s.to }).collect();
-        if !springs.is_empty() {
-            ground.run(&mut ink.at, &ink.hers, &springs, full, dt, f);
+        // Every large stain with the small ones beside it runs over a piece of ground of its own.
+        let large: Vec<usize> = (0..tale.stains.len()).filter(|i| *i == 0 || *i >= BIRTH && tale.stains[*i].size > LARGE).collect();
+        for (k, a) in large.iter().enumerate() {
+            let group = *a..large.get(k + 1).copied().unwrap_or(tale.stains.len());
+            let springs: Vec<Spring> = tale.stains[group].iter().filter(|s| s.to > 0 && clock - s.born < 6.0)
+                .map(|s| Spring { at: s.at, size: s.size, age: clock - s.born, from: s.from, to: s.to }).collect();
+            if springs.is_empty() {
+                grounds.remove(a);
+                continue;
+            }
+            let (big, each) = (tale.stains[*a].size, if k == 0 { 1.0 } else { HEAVY });
+            let full = grains * big.powi(3) / total / each / (3.14 * (big / 0.0015).powi(2));
+            let mid = if k == 0 { START } else { tale.stains[*a].at };
+            grounds.entry(*a).or_insert_with(|| Ground::new(mid, if k == 0 { 0.0 } else { 0.7e-4 })).run(&mut ink.at, &ink.hers, &springs, full, dt, f);
+        }
+        // Old ink thins until the water is clear again.
+        if t > 9.5 {
+            for s in &tale.stains {
+                let part = dt / 2.6 * smooth(4.5, 7.5, clock - s.born);
+                for i in (s.from..s.to).filter(|i| part > 0.0 && chance(i * 13 + f, 6) < part) {
+                    if !ink.hers[i] {
+                        ink.at[i] = GONE;
+                    }
+                }
+            }
         }
         her.pull(&mut ink.at, &koi, t, clock, dt);
-        her.shed(shed * koi.speed * dt, f);
+        her.shed(&mut ink, shed * koi.speed * dt, f);
         if f % 50 == 1 {
             eprintln!("{t:.1} after {:.0} s, speed {:.2} at {:.2} {:.2}", started.elapsed().as_secs_f32(), koi.speed, koi.at[0], koi.at[1]);
         }
@@ -269,11 +291,12 @@ pub fn run() {
         let mut view = look(t, &koi);
         (view.w, view.h) = (w, h);
         let mut pic = picture(&view, veil(&ink, &view), &rings, clock);
-        for d in tale.stains.iter().filter(|d| t < d.when) {
-            let left = (d.when - t) * 0.35;
-            let up = if d.when == FIRST { 0.055 * left / 0.42 + 0.3 * left * left } else { 3.0 * (d.when - t) };
-            if up < 1.2 {
-                ball(&mut pic, &view, d.at, d.size * (1.0 + 0.5 * up), up, 0.02 * (t * 7.0 + d.when - FIRST).sin());
+        for d in &DROPS[tale.stains.len()..] {
+            let (when, size, at) = (d[0], d[1], [d[2], d[3]]);
+            let left = (when - t) * 0.35;
+            let up = if when == FIRST { 0.055 * left / 0.42 + 0.3 * left * left } else { 1.6 * (when - t) };
+            if up < 0.6 {
+                ball(&mut pic, &view, at, size * (1.0 + 0.5 * up), up, 0.02 * (t * 7.0 + when - FIRST).sin());
             }
         }
         out.show(t, &pic);

@@ -168,7 +168,11 @@ impl Her {
         });
     }
     /// Some of her comes loose with every stroke, and is ink again.
-    pub fn shed(&mut self, part: f32, seed: usize) {
-        self.of.retain(|q| chance(q.0 as usize * 31 + seed, 6) >= part);
+    pub fn shed(&mut self, ink: &mut Ink, part: f32, seed: usize) {
+        self.of.retain(|q| {
+            let stays = chance(q.0 as usize * 31 + seed, 6) >= part;
+            ink.hers[q.0 as usize] = stays;
+            stays
+        });
     }
 }
