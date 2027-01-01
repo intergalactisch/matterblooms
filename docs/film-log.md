@@ -14,6 +14,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 **mosaic:** glass that is hard, in lime that gives. She grows because the pieces move apart and new ones go into the gaps; her eyes keep their size, as eyes do, and her face grows round them. Day and night are only light. The lime dries and cracks; gold runs into the crack and from there through every joint.
 
 **Learned while making them**
+- **The koi is ink as well** (`films/koi/water/blot.rs`): the same grains as the water's ink, held along her spine and fins, bleeding at the edges, and some come loose and go on in the water. Try the subject alone on white first: in the middle of a busy flower nobody could see what was wrong with her.
 - Born in the drop: the ink that falls past a round egg, held back a little, breaks up into petals with her at the heart. Nobody drew the flower. Held back by the shape of her body instead, it became a lump; not at all, and it ran away and left her white on white.
 - White shows only against ink: she stays inside it. Ink that takes more red than blue is black where it is thick and blue where it thins.
 - Ten seconds at 540 wide: under two and a half minutes. Two settings side by side at 360 wide, as stills, a minute and a half: that is the way to choose.

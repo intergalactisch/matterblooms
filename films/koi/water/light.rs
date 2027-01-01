@@ -15,10 +15,10 @@ pub struct View {
     pub h: usize,
 }
 impl View {
-    fn scale(&self) -> f32 {
+    pub fn scale(&self) -> f32 {
         self.w as f32 / self.wide
     }
-    fn to(&self, x: f32, y: f32) -> [f32; 2] {
+    pub fn to(&self, x: f32, y: f32) -> [f32; 2] {
         let s = self.scale();
         [(x - self.mid[0]) * s + self.w as f32 * 0.5, (y - self.mid[1]) * s + self.h as f32 * 0.5]
     }

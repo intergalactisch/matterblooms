@@ -214,7 +214,7 @@ pub fn run() {
     // STATE: a folder where the water is kept at some moments; GO: go on from one of them.
     let (state, go) = (env("STATE"), env("GO").map(|v| v.parse::<usize>().unwrap()));
     let name = |f: usize| format!("{}/{deep}-{f}.water", state.as_deref().unwrap_or("."));
-    let keeps = [17.0, 30.0, 35.5, 47.0, 54.0].map(|t| (t * RATE) as usize);
+    let keeps = [48.0, 49.0, 50.2, 2.4, 4.6, 9.2, 17.0, 30.0, 35.5, 47.0, 54.0].map(|t| (t * RATE) as usize);
     if let Some(f) = go {
         let mut i = std::fs::File::open(name(f)).unwrap();
         let q = floats(&mut i, 5);
@@ -278,6 +278,15 @@ pub fn run() {
             fallen += 1;
         }
         age(t, &mut koi);
+        let pose = env("POSE").is_some();
+        if pose {
+            (koi.size, koi.curl, koi.silk, koi.firm) = (1.0, 0.0, 1.9, 1.0);
+            if go == Some(f) {
+                ink.at.clear();
+            }
+            rings.clear();
+            fallen = DROPS.len();
+        }
         let (power, turn, mut z) = mind.wish(t, clock, &koi, WAKE);
         if t < FIRST {
             z = koi.z;
@@ -287,6 +296,10 @@ pub fn run() {
             z = koi.z;
         }
         koi.swim(dt, power, turn, z, &water);
+        if t > STRETCH[0] {
+            let much = koi.speed * koi.size * env("SHED").map_or(6000.0, |v| v.parse().unwrap());
+            ink.at.extend(crate::blot::Ghost::new(&koi, clock).shed(much as usize, f));
+        }
         // Thinned, the ink weighs hardly more than water.
         let pull = mix(1.1, 0.35, smooth(12.0, 18.0, t) * (1.0 - smooth(35.0, 36.0, t)));
         water.step(dt, mix(0.7e-5, 2.2e-5, smooth(13.0, 20.0, t)), &ink, pull, 0.02, THICK, |w| koi.stir(w, dt));
@@ -299,11 +312,21 @@ pub fn run() {
         }
         let mut view = look(t, &koi);
         (view.w, view.h) = (w, h);
+        if pose {
+            let m = koi.spine[crate::fish::N * 3 / 4];
+            (view.mid, view.wide) = ([m[0], m[1]], 0.72);
+        }
         // Until the drop falls, nobody can know she is in it.
-        let seen = (t >= FIRST).then(|| portrait(&koi, &view));
-        let v = veil(&ink, &view, seen.as_ref().map(|s| &s.z[..]));
-        let mut pic = picture(&view, seen.as_ref(), v, &rings, clock);
-        for d in DROPS.iter().filter(|d| t < d.when) {
+        let mut v = veil(&ink, &view, None);
+        if t >= FIRST {
+            let (seen, down) = crate::blot::blot(&koi, &view, clock);
+            let clear = env("CLEAR").is_some();
+            for (a, b) in v.all.iter_mut().zip(&seen).chain(v.down.iter_mut().zip(&down)) {
+                *a = if clear { *a * (-*b * 1.6).exp() } else { *a + *b };
+            }
+        }
+        let mut pic = picture(&view, None, v, &rings, clock);
+        for d in DROPS.iter().filter(|d| !pose && t < d.when) {
             let left = (d.when - t) * 0.35;
             let up = if d.when == FIRST { 0.055 * left / 0.42 + 0.3 * left * left } else { 3.0 * (d.when - t) };
             if up < 1.2 {

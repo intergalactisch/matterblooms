@@ -3,6 +3,7 @@
 // rustc -O -C target-cpu=native koi.rs && ./koi out.mp4|out%.ppm [wide] [grains] [from] [to] [only every nth]
 #[path = "../../../lib/rust/tools.rs"]
 mod tools;
+mod blot;
 mod film;
 mod fish;
 mod fluid;
