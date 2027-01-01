@@ -5,13 +5,15 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 | Part | What it must be |
 |---|---|
 | Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, at most 300 MB, with its music and without any channel's watermark. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and ask the user to listen to it: no measurement hears whether it is beautiful. |
-| Cover | One moment of the film that holds up at the size of a thumb, its heart between 288 and 1248 from the top, where buttons and captions leave it free. No words on it. `films/out/<name>.cover.png`, 1080 x 1920. |
-| Title | One plain, true line, at most 60 characters. It fits the feeling and leaves the ending unsaid. |
-| Description | First line: one true sentence that adds something to the picture. Then how it was made, in a line or two. Then the link to the code. Then the hashtags. |
+| Cover | A picture of its own, drawn by the film's code at 2160 x 3840: one idea that carries the whole work, also when the film never shows it in a single frame. It reads at 150 pixels wide, and its heart lies between 576 and 2496 from the top, where buttons and captions leave it free. No words on it. `films/out/<name>.cover.png`. |
+| Title | The name of a work of art, at most 60 characters, in two layers: at first it names something you can see, after the film it means more. Concrete words; the ending stays unsaid. |
+| Description | First a few sentences that open a second way of looking: a thought the picture doesn't say, told through things that are in it. Then how it was made, in a line or two. Then the link to the code. Then the hashtags. |
 | Link to the code | The film's own folder in the public GitHub repo, opened once without being signed in. |
 | Hashtags | Three to five, the best three first: YouTube shows three, Instagram takes five. |
 | Bet | One lesson from `docs/guides/shorts.md` this film tests, and the number that would speak for it. Written before the film is placed. |
 | Label for AI | On, for the music, on every channel. The description says the music was made with AI and the pictures were drawn by code. |
+
+**Three sets to choose from:** cover, title and description belong together and carry one reading of the film. Make three sets with three different readings, show them side by side in the conversation, and say which one you advise and why. The user picks; the card for the channel is made with that set.
 
 **How the user gets it:** start the preview (`preview_start`). `films/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. Project Files take 25 MB a file: put `<name>.small.mp4` there. Keep the film at full size in the thread's `/files` too: a merge gives the thread a fresh checkout, which empties `films/out/` and stops the preview. Copy it back and start the preview again after every merge, and keep the thread open until the film is placed. The music isn't in git: keep it in Project Files as `<name>.flac`, and put it back in `music/` before `film.sh` makes the film again.
 
