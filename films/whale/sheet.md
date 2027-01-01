@@ -8,7 +8,7 @@ The first one is gold. It leaves alone and draws a line across the evening. The 
 
 Every bird is drawn by our own code, without an image generator. The music is made with AI.
 
-The code: github.com/intergalactisch/matterblooms
+The code: https://github.com/intergalactisch/matterblooms/tree/main/films/whale
 
 **Hashtags:** #generativeart #creativecoding #whale #murmuration
 
@@ -18,6 +18,6 @@ The code: github.com/intergalactisch/matterblooms
 
 **Bet:** `open-on-motion`: at second 3 more than half of the viewers are still watching (of strangers elsewhere: 37%)
 
-**Placed:** YouTube, 1 January 2027, private for now, https://www.youtube.com/watch?v=xT0TY7R0nBk
+**Placed:** YouTube, public since 1 January 2027, https://www.youtube.com/watch?v=xT0TY7R0nBk
 
 **Numbers:** none yet
