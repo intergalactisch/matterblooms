@@ -15,7 +15,14 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 
 **Three sets to choose from:** cover, title and description belong together and carry one reading of the film. Make three sets with three different readings, show them side by side in the conversation, and say which one you advise and why. The user picks; the card for the channel is made with that set.
 
-**How the user gets it:** start the preview (`preview_start`). `tools/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. Project Files take 25 MB a file: put `<name>.small.mp4` there. Keep the film at full size in the thread's `/files` too: a merge gives the thread a fresh checkout, which empties `films/out/` and stops the preview. Copy it back and start the preview again after every merge, and keep the thread open until the film is placed. The music isn't in git: keep it in Project Files as `<name>.flac`, and put it back in `music/` before `film.sh` makes the film again.
+**How the user gets it:** start the preview (`preview_start`). `tools/show.mjs` shows every film in `films/out/`, to watch, to download at full size, and with its title and description to copy. 
+
+**Where the film stays:** in Project Files, from the moment the user approves it and before any merge. Save there, and check with `file_list` that they stand there:
+- the film, `<name>.small.mp4` under its title: `<Title>.mp4`, 1080 x 1920 with its music, under the 25 MB a file may have; put its `markdown` line in your answer, so the user can play it;
+- the cover;
+- the music, as `<name>.flac`: it isn't in git, and `film.sh` needs it in `music/` to make the film again.
+
+A merge empties `films/out/` and `music/` and stops the preview; archiving the thread empties its `/files` too. The film at full size is over 25 MB and lives only there, so keep the thread open until the film is placed on every channel; after that the code and the music make it again.
 
 The sources of these rules, per channel: `docs/video-evidence.md`, "Facts per channel". A rule checked more than three months ago is checked again before a film goes up.
 
