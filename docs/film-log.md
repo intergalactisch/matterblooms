@@ -67,7 +67,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 ## whale, December 2026
 **What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale/whale.mjs`.
 
-**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for. That one was approved with its music the same evening: "Ja hij is geweldig!" On YouTube as private since 1 January 2027.
+**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for. That one was approved with its music the same evening: "Ja hij is geweldig!" Public on YouTube since 1 January 2027, with the cover the user picked.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.

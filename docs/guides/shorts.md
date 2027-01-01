@@ -31,6 +31,12 @@ Refuted when: films with many sends for their reach get no larger share of viewe
 Why: the hand makes people recognise a maker; films that could stand in for each other tire viewers and can lose the right to earn on YouTube.
 Refuted when: films that repeat the shape of the one before hold viewers as well as films that break it, over several films. (10)
 
+### let-it-appear
+**The subject isn't there until what grows makes it visible; before that, show one detail of it that nobody can explain yet.**
+Why: a subject that enters whole has nothing left to become. The koi of ink swam into view at second four, and from then on only the ink bloomed; lying white on white, with only her red mark to see, she comes into being by the ink around her.
+Check: lay the whole film out in eight pictures side by side before anything moves. The subject is incomplete in the first two, and every picture adds something to the one before.
+Refuted when: of two films with the same body, the one that shows its subject whole at once keeps as many viewers past ten seconds.
+
 ## Opening
 
 Of strangers about half are gone after two seconds, six in ten after three and more than eight in ten after ten, whatever the length of the film (20). So the first three seconds are designed first, as a work of their own.
