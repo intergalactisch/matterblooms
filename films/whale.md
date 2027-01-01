@@ -16,6 +16,6 @@ Every bird is drawn by our own code, without an image generator. The music is ma
 
 **Bet:** `open-on-motion`: at second 3 more than half of the viewers are still watching (of strangers elsewhere: 37%)
 
-**Placed:** not yet
+**Placed:** YouTube, 1 January 2027, private for now, https://www.youtube.com/watch?v=xT0TY7R0nBk
 
 **Numbers:** none yet
