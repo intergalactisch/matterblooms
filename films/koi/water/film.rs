@@ -43,7 +43,7 @@ const DROPS: [Drop; 28] = [
     drop_at(46.5, 0.84, 0.22, 0.037),
     drop_at(46.9, 0.12, 1.66, 0.036),
     drop_at(47.3, 0.34, 0.64, 0.034),
-    drop_at(47.7, 0.72, 0.98, 0.036),
+    drop_at(47.7, 0.40, 1.38, 0.036),
     drop_at(48.2, 0.30, 1.14, 0.034),
     // Into the clear hearts of the flowers before them.
     drop_at(48.6, 0.50, 0.20, 0.034),

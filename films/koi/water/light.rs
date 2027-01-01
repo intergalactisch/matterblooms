@@ -77,12 +77,9 @@ impl Ring {
 }
 /// What a smooth thing mirrors: a tall window to the upper left, a white floor below.
 pub fn room(d: V3) -> f32 {
-    if d[2] < 0.0 {
-        return 0.85;
-    }
     let (x, y) = (d[0] / d[2].max(0.05), d[1] / d[2].max(0.05));
     let window = smooth(0.62, 0.45, (x + 0.85).abs()) * smooth(0.85, 0.65, (y + 1.0).abs());
-    0.10 + 0.25 * smooth(0.5, 0.0, d[2]) + 9.0 * window
+    mix(0.10 + 9.0 * window * smooth(0.0, 0.2, d[2]), 0.85, smooth(0.55, -0.45, d[2]))
 }
 /// How a mirroring dome of water or ink looks from above; n is the way its skin faces.
 pub fn shine(n: V3) -> f32 {

@@ -27,7 +27,8 @@ Read it, run it, change it and learn from it. Please don't publish the films, th
 This is also the workshop, partly in Dutch.
 
 - `films/<name>/`: a film. `<name>.mjs` draws it, `README.md` explains it, `sheet.md` holds what it was placed with. `films/bloei/` is the first film, a flower grown from one line, not placed yet.
-- `lib/draw.mjs`: what the films share: colour, noise, and turning numbers into a picture or a film.
+- `films/koi/water/` and `films/mosaic/glass/`: two films in the making, in Rust without anything added: `rustc --edition 2021 -O -C target-cpu=native films/koi/water/koi.rs -o koi`, then `./koi out.mp4 540`. The first calculates real water with ink in it, the second hard glass in soft lime.
+- `lib/draw.mjs`: what the films share: colour, noise, and turning numbers into a picture or a film. `lib/rust/tools.rs` is the same for the films in Rust.
 - `concepts/<round>/`: the three proposals of each round, one script a work. `node concepts/01/whale.mjs out.png 1080` draws its telling moment, a fourth argument another second (`out.png 1080 2 3.6`), and `out.mp4 540` all ten seconds.
 - `tools/`: `film.sh <name>` renders a film with its music into `films/out/`; `check.mjs` looks at a film the way a stranger does; `show.mjs` is the page with the finished films, to watch and to download; `tidy.sh` lays code out to be read; `serie.mjs` holds nine early sketches, and `channel.sh` shows them side by side.
 - `AGENTS.md`: how a film is made, step by step.

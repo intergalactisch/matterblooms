@@ -10,9 +10,8 @@ What the music follows. Seconds in the film; the picture is fixed, `films/koi/wa
 | 6.6, 9.6, 12.6 | A second, a third, a fourth drop; the ink closes round her |
 | 17.5 | She wakes: the first stroke of her tail |
 | 19-36 | She swims, a few strokes and a glide, and draws her trail through the ink |
-| 36.0-48.2 | **The rain of ink:** sixteen drops, slowly at first, then quicker; each one opens |
+| 36.0-50.7 | **The rain of ink:** twenty-four drops, slowly at first, then quicker; each one opens |
 | 47-52 | She goes round, closer and closer; the pond turns with her and grows dark |
-| 52-54.6 | She glides and is still. Of everything only the red is left |
-| 54.6 | She sinks |
-| 55.4-60.6 | We draw back: the black pond is one drop |
+| 52-55.4 | She lets herself glide, and lies still, white in the dark |
+| **55.4-60.6** | We draw back: the black pond is one drop, and she lives in it |
 | 60.6-62 | The drop hangs over white water, as at the beginning |

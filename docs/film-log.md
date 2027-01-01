@@ -3,17 +3,18 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## koi and mosaic, second version, January 2027
-**State:** both films made again from nothing, whole, small and silent; waiting for what the user says. `films/koi/water/koi.rs` and `films/mosaic/glass/mosaic.rs`, 62 s each.
+**State:** both made again from nothing. Shown on 1 January 2027: four pictures and the first ten seconds of each; the first thirty and the whole film follow piece by piece, each after the user's yes. `films/koi/water/koi.rs` and `films/mosaic/glass/mosaic.rs`, 62 s each.
 
 **What the user said of the first version** (`25e9ddb`): the mosaic must be "veel mooier, veel meer coming of age", its eye was odd "met die lijn", and it should feel like visual ASMR. Then of the koi: "de inkt druppel is nu echt heel lelijk", the fish moved strangely, and the rule for every film: everything as natural as it can be, from its material and with laws of nature that hold.
 
 **What was wrong underneath:** both were drawn to *look like* ink and glass. An eye that blinks can't be made of stone; ink that creeps back into a drop doesn't exist; a fish that slides along a line doesn't swim.
 
-**koi:** the basin is real water, calculated in three dimensions, with four to nine million grains of ink in it. Nobody draws the flowers of ink: a drop sinks, becomes a ring, and the ring breaks up into smaller ones. The koi bends in a wave, and only what her tail pushes away moves her; her fins are limp rays carried by the water. Her trail in the ink is the water she moved. New end, without ink running backward: more drops fall, she stirs them until the pond is black, and the pond is the first drop, seen from inside.
+**koi:** the basin is real water, calculated in three dimensions, with four to nine million grains of ink in it. Nobody draws the flowers of ink: a drop sinks, becomes a ring, and the ring breaks up into smaller ones. The koi bends in a wave, and only what her tail pushes away moves her; her fins are limp rays carried by the water. Her trail in the ink is the water she moved. New end, without ink running backward: more drops fall, she stirs them until the pond is nearly black, and the pond turns out to be the first drop, with her in it.
 
 **mosaic:** glass that is hard, in lime that gives. She grows because the pieces move apart and new ones go into the gaps; her eyes keep their size, as eyes do, and her face grows round them. Day and night are only light. The lime dries and cracks; gold runs into the crack and from there through every joint.
 
 **Learned while making them**
+- **Show sooner.** Both were rebuilt whole before the user saw one moving second, and the user stopped it: "nu heb ik te lang niet iets gezien". The way of working is now: pictures, ten seconds, thirty seconds, the whole (`AGENTS.md`, steps 2 and 3).
 - Ask of every movement: what moves it? When the answer is "the animator", look for the force. The better story was there each time.
 - Ink: grains carried by a flow look like ink at once; a picture of ink never does. Spread the weight of the grains over the cells around, or chance stirs the water and the ink turns to wool. Too sticky, and the flowers become rings.
 - Water that is wholly still gives a perfect ring. A breath of movement at the start makes the lobes.
