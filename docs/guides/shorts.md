@@ -111,7 +111,7 @@ Why: on YouTube a single claim above one minute takes the whole film away everyw
 ## Words
 
 ### no-words-on-the-picture
-**Leave the picture without words, and give it a short, plain, true title beside it.**
+**Leave the picture without words, and give it a title beside it that fits, as `docs/guides/delivery.md` describes.**
 Why: a fitting title helps people understand, a wrong one harms, and words on the picture draw the eye away from the work.
 Refuted when: the same film with a short line on the picture is finished or shared more. (16, 23)
 
