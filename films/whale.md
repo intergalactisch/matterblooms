@@ -1,14 +1,16 @@
 # whale
-**Title:** Alone, a speck. Together, this.
+**Title:** A Bare Tree Dreams of the Sea
 
 **Description:**
-One golden bird draws a line above a bare tree, and thousands find their place along it.
+It has no leaves left to give, so it gives its birds.
 
-Every bird is drawn by code and finds its own place; no image generator was used. The music is made with AI.
+The first one is gold. It leaves alone and draws a line across the evening. The others follow, and each finds a place that was already waiting. What they become together has everything but sight.
+
+Every bird is drawn by our own code, without an image generator. The music is made with AI.
 
 **Hashtags:** #generativeart #creativecoding #whale #murmuration
 
-**Cover:** second 26, the whale almost whole, its head still open
+**Cover:** a picture of its own: the sky empty, the whale only in the lake below the bare tree. `COVER=1 node films/whale.mjs films/out/whale.cover.png 2160`
 
 **Code:** not public yet, so the description still misses its link
 

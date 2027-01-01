@@ -5,7 +5,7 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 | Part | What it must be |
 |---|---|
 | Film | `<name>.upload.mp4`: 1080 x 1920, H.264 and AAC, a minute to three minutes, 8 Mbit/s or more at 30 frames a second, at most 300 MB, with its music and without any channel's watermark. One file serves all three channels. `films/film.sh <name>` makes it, with the music from `music/<name>.flac`; check its length and ask the user to listen to it: no measurement hears whether it is beautiful. |
-| Cover | A picture of its own, drawn by the film's code at 2160 x 3840: one idea that carries the whole work, also when the film never shows it in a single frame. It reads at 150 pixels wide, and its heart lies between 576 and 2496 from the top, where buttons and captions leave it free. No words on it. `films/out/<name>.cover.png`. |
+| Cover | A picture of its own, drawn by the film's code at 2160 x 3840: one idea that carries the whole work, also when the film never shows it in a single frame. It reads at 150 pixels wide, and its heart lies between 576 and 2496 from the top, where buttons and captions leave it free. No words on it. `films/out/<name>.cover.png`, and for the card a JPG of it under 2 MB. |
 | Title | The name of a work of art, at most 60 characters, in two layers: at first it names something you can see, after the film it means more. Concrete words; the ending stays unsaid. |
 | Description | First a few sentences that open a second way of looking: a thought the picture doesn't say, told through things that are in it. Then how it was made, in a line or two. Then the link to the code. Then the hashtags. |
 | Link to the code | The film's own folder in the public GitHub repo, opened once without being signed in. |
