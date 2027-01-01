@@ -8,8 +8,9 @@ use std::io::{Read, Write};
 
 pub const RATE: f32 = 25.0;
 pub const LONG: f32 = 62.0;
-const FIRST: f32 = 1.2; // the first drop touches the water
-const WAKE: f32 = 17.5;
+const FIRST: f32 = 0.8; // the first drop touches the water, with her in it
+const STRETCH: [f32; 2] = [3.5, 5.9]; // she unrolls
+const WAKE: f32 = 5.3; // her first stroke
 const ROUND: f32 = 47.0; // she starts to go round
 const REST: f32 = 52.0; // she lets herself glide
 const BACK: [f32; 2] = [55.4, 60.6]; // we draw back, and the pond turns out to be a drop
@@ -25,10 +26,10 @@ const fn drop_at(when: f32, x: f32, y: f32, size: f32) -> Drop {
 }
 const FINE: usize = 4; // the first four, one by one; the others are a rain
 const DROPS: [Drop; 28] = [
-    drop_at(FIRST, 0.42, 0.60, 0.030),
-    drop_at(6.6, 0.76, 1.00, 0.026),
-    drop_at(9.6, 0.25, 1.24, 0.028),
-    drop_at(12.6, 0.66, 1.50, 0.025),
+    drop_at(FIRST, 0.50, 0.86, 0.033),
+    drop_at(10.8, 0.76, 1.10, 0.026),
+    drop_at(12.6, 0.25, 1.24, 0.028),
+    drop_at(14.0, 0.66, 1.50, 0.025),
     drop_at(36.0, 0.72, 0.42, 0.030),
     drop_at(37.8, 0.24, 0.86, 0.034),
     drop_at(39.4, 0.80, 1.22, 0.031),
@@ -58,13 +59,17 @@ const DROPS: [Drop; 28] = [
 const THICK: f32 = 2000.0; // ink in a cube of a drop
 /// How fast time goes: the first drop falls slowly, as we would see it with our breath held.
 fn pace(t: f32) -> f32 {
-    mix(0.35, 1.0, smooth(1.0, 2.6, t))
+    mix(0.35, 1.0, smooth(0.7, 2.2, t))
 }
 /// Where she wants to go, until the ink rains.
 const PATH: [[f32; 2]; 12] = [
-    [0.34, 0.36], [0.66, 0.24], [0.80, 0.62], [0.58, 1.02], [0.26, 1.24], [0.36, 1.56],
+    [0.47, 0.70], [0.62, 0.76], [0.60, 0.98], [0.58, 1.02], [0.26, 1.24], [0.36, 1.56],
     [0.72, 1.44], [0.74, 1.00], [0.40, 0.74], [0.28, 0.36], [0.68, 0.34], [0.72, 0.80],
 ];
+/// How near is near enough: a small fish comes closer.
+fn near(k: &Koi) -> f32 {
+    mix(0.55, 1.0, k.size)
+}
 struct Mind {
     goal: usize,
 }
@@ -84,7 +89,7 @@ impl Mind {
             PATH[self.goal % PATH.len()]
         };
         let d = [g[0] - k.at[0], g[1] - k.at[1]];
-        if !round && d[0].hypot(d[1]) < 0.17 {
+        if !round && d[0].hypot(d[1]) < 0.17 * near(k) {
             self.goal += 1;
         }
         let mut e = d[1].atan2(d[0]) - k.way;
@@ -96,20 +101,27 @@ impl Mind {
         let beat = mix(0.20 + 0.42 * stroke, 0.62, smooth(ROUND - 1.0, ROUND + 1.0, t));
         let z = mix(0.066, 0.100, 0.5 + 0.5 * (clock * 0.45).sin());
         let z = mix(z, 0.130, smooth(ROUND, ROUND + 2.0, t));
-        (smooth(wake, wake + 2.0, t) * beat * calm + 0.03, (1.5 * e).clamp(-most, most) * mix(0.15, 1.0, calm), z)
+        (smooth(wake, wake + 2.0, t) * beat * calm * mix(0.72, 1.0, smooth(0.45, 0.8, k.size)) + 0.03, (1.5 * e).clamp(-most, most) * mix(0.15, 1.0, calm), z)
     }
 }
+/// How old she is: small and round in the drop, then a little longer with every stretch of water.
+fn age(t: f32, k: &mut Koi) {
+    k.size = table(&[[FIRST, 0.24], [1.8, 0.26], [STRETCH[0], 0.33], [7.0, 0.42], [10.0, 0.46]], t);
+    // Before she unrolls she stirs, twice, as anything does that lies in an egg.
+    let start = |at: f32| (-((t - at) / 0.16).powi(2)).exp();
+    let q = ((t - STRETCH[0]) / (STRETCH[1] - STRETCH[0])).clamp(0.0, 1.0);
+    k.curl = 0.86 * (1.0 - q * q * (3.0 - 2.0 * q)) - 0.10 * start(2.55) - 0.14 * start(3.10);
+    k.silk = 1.35;
+    // The ink that falls past her egg breaks up into petals, with her at the heart.
+    k.egg = 0.15;
+    k.firm = mix(0.0, 1.0, smooth(STRETCH[0], STRETCH[0] + 1.2, t));
+    k.sun = 0.0;
+}
 fn look(t: f32, koi: &Koi) -> View {
-    let wide = table(&[[0.0, 0.25], [2.0, 0.29], [5.0, 0.50], [9.0, 0.82], [13.0, 1.0], [18.0, 1.0], [25.0, 0.80], [30.0, 0.80], [36.0, 1.0], [48.0, 1.0], [53.0, 0.72], [55.4, 0.74]], t.min(55.4));
-    let k = smooth(1.5, 12.0, t);
-    let mut mid = [mix(0.42, 0.5, k), mix(0.60, 0.889, k)];
-    // Close by we go along with her, never over the edge of the water.
-    let room = [(0.5 - wide * 0.5).max(0.0), (0.889 * (1.0 - wide)).max(0.0)];
-    if t > WAKE {
-        for a in 0..2 {
-            mid[a] = POND[a] + ((koi.at[a] - POND[a]) * 0.8).clamp(-room[a], room[a]);
-        }
-    }
+    let wide = table(&[[0.0, 0.21], [1.5, 0.22], [3.5, 0.30], [6.0, 0.42], [10.0, 0.56]], t.min(55.4));
+    let first = DROPS[0].at;
+    let k = 0.35 * smooth(WAKE, WAKE + 3.0, t);
+    let mid = [mix(first[0], koi.at[0], k), mix(first[1], koi.at[1], k)];
     let s = ((t - BACK[0]) / (BACK[1] - BACK[0])).clamp(0.0, 1.0);
     let s = s * s * s * (s * (6.0 * s - 15.0) + 10.0);
     let wide = wide * (0.25 * ROOMY / wide).powf(s);
@@ -196,7 +208,7 @@ pub fn run() {
     water.press(8);
     let total: f32 = DROPS[..FINE].iter().map(|d| d.size.powi(3)).sum();
     let mut ink = Ink { at: vec![], each: THICK * 4.19 * total / grains, fine: usize::MAX };
-    let mut koi = Koi::new([0.56, 1.06], 0.056, -2.05, 0.10);
+    let mut koi = Koi::new(DROPS[0].at, DEEP - 1.1 * DROPS[0].size, -1.9, 0.0);
     let (mut clock, mut fallen, mut mind) = (0.0f32, 0, Mind { goal: 0 });
     let mut rings: Vec<Ring> = vec![];
     // STATE: a folder where the water is kept at some moments; GO: go on from one of them.
@@ -265,7 +277,15 @@ pub fn run() {
             rings.push(Ring { at: d.at, size: d.size * 0.8, age: 0.04, tall: d.size * 0.9 });
             fallen += 1;
         }
-        let (power, turn, z) = mind.wish(t, clock, &koi, if env("TRIAL").is_some() { 0.5 } else { WAKE });
+        age(t, &mut koi);
+        let (power, turn, mut z) = mind.wish(t, clock, &koi, WAKE);
+        if t < FIRST {
+            z = koi.z;
+        } else if t < STRETCH[0] {
+            // She sinks with the ink she lies in.
+            koi.z = (koi.z + dt * (water.at([koi.at[0], koi.at[1], koi.z])[2].min(0.0) - 0.010)).max(0.050);
+            z = koi.z;
+        }
         koi.swim(dt, power, turn, z, &water);
         // Thinned, the ink weighs hardly more than water.
         let pull = mix(1.1, 0.35, smooth(12.0, 18.0, t) * (1.0 - smooth(35.0, 36.0, t)));
@@ -279,9 +299,10 @@ pub fn run() {
         }
         let mut view = look(t, &koi);
         (view.w, view.h) = (w, h);
-        let seen = portrait(&koi, &view);
-        let v = veil(&ink, &view, Some(&seen.z));
-        let mut pic = picture(&view, Some(&seen), v, &rings, clock);
+        // Until the drop falls, nobody can know she is in it.
+        let seen = (t >= FIRST).then(|| portrait(&koi, &view));
+        let v = veil(&ink, &view, seen.as_ref().map(|s| &s.z[..]));
+        let mut pic = picture(&view, seen.as_ref(), v, &rings, clock);
         for d in DROPS.iter().filter(|d| t < d.when) {
             let left = (d.when - t) * 0.35;
             let up = if d.when == FIRST { 0.055 * left / 0.42 + 0.3 * left * left } else { 3.0 * (d.when - t) };

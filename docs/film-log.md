@@ -14,6 +14,9 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 **mosaic:** glass that is hard, in lime that gives. She grows because the pieces move apart and new ones go into the gaps; her eyes keep their size, as eyes do, and her face grows round them. Day and night are only light. The lime dries and cracks; gold runs into the crack and from there through every joint.
 
 **Learned while making them**
+- Born in the drop: the ink that falls past a round egg, held back a little, breaks up into petals with her at the heart. Nobody drew the flower. Held back by the shape of her body instead, it became a lump; not at all, and it ran away and left her white on white.
+- White shows only against ink: she stays inside it. Ink that takes more red than blue is black where it is thick and blue where it thins.
+- Ten seconds at 540 wide: under two and a half minutes. Two settings side by side at 360 wide, as stills, a minute and a half: that is the way to choose.
 - **Nature right, picture poorer.** The calculated koi had become a small fish in grey water. The user pointed back at the first concept, "What the Ink Left Alone": ink becomes water, the koi stays white. What had made that one chosen was her size, her silk fins and the deep blue black. Lay every new version beside the concept that was picked.
 - **The koi side by side in pictures showed what the moving film had hidden:** she swam into view whole at second four, so nothing came into being but ink. Now she lies white on white in even light, and only her red mark shows; the ink that runs under her makes her visible. A new course in eight pictures cost a few minutes of calculating, the whole film eleven.
 - Red ink over her head looked like blood. Beside her, in the white heart of the first flower, thinner and warmer, it is a poppy. Ask of every picture what else it could be taken for.

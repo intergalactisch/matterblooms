@@ -1,12 +1,12 @@
 // How it is seen: daylight from a window falls through water and ink on a white floor, and comes back up.
-use crate::fish::{high, wide, Koi, B, N};
+use crate::fish::{Koi, N};
 use crate::fluid::Ink;
 use crate::tools::*;
 use std::f32::consts::{PI, TAU};
 
 pub const DEEP: f32 = 0.1875;
 pub const SUN: [f32; 2] = [0.42, 0.50]; // how far light goes aside for each step down
-pub const INK: V3 = [1.10, 1.0, 0.86]; // what ink takes of red, green and blue
+pub const INK: V3 = [2.05, 1.38, 0.80]; // what ink takes of red, green and blue: thin it is blue, thick it is black
 
 pub struct View {
     pub mid: [f32; 2],
@@ -119,13 +119,13 @@ fn cross(a: V3, b: V3) -> V3 {
     [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 }
 /// Colour and relief of her skin: u from snout to tail, v round her body from the middle of her back.
-fn hide(u: f32, v: f32) -> (V3, [f32; 2], f32) {
+fn hide(u: f32, v: f32, red_sun: f32) -> (V3, [f32; 2], f32) {
     let mut c = [0.90f32, 0.875, 0.83];
     let mut tilt = [0.0f32; 2];
     let mut dark = 1.0f32;
     // Scales: each lies over the one behind it, with a thin dark rim where it ends.
     let on = smooth(0.205, 0.235, u - 0.03 * (v * 1.4).cos()) * smooth(1.0, 0.94, u);
-    let (p, q) = (u * 36.0, v * 6.4);
+    let (p, q) = (u * 30.0, v * 2.9);
     let r0 = p.floor() as i32;
     for r in r0 - 1..=r0 + 1 {
         let off = if r & 1 == 0 { 0.0 } else { 0.5 };
@@ -137,9 +137,9 @@ fn hide(u: f32, v: f32) -> (V3, [f32; 2], f32) {
         let end = r as f32 + 0.95 * (1.0 - a * a).sqrt().powf(0.8);
         if p < end {
             let e = end - p;
-            let rim = (-(e / 0.10) * (e / 0.10)).exp();
+            let rim = (-(e / 0.13) * (e / 0.13)).exp();
             let under = (-(e - 1.0).max(0.0) * 4.0).exp();
-            dark *= 1.0 - on * (0.20 * rim + 0.10 * (1.0 - under)) * smooth(1.7, 0.3, v.abs());
+            dark *= 1.0 - on * (0.50 * rim + 0.14 * (1.0 - under)) * smooth(1.75, 0.9, v.abs());
             tilt = [on * 0.16 * (e - 0.5).clamp(-0.6, 0.6), on * 0.22 * a];
             let pearl = on * 0.05 * (1.0 - smooth(0.15, 0.6, e));
             c = c.map(|x| x + pearl);
@@ -160,7 +160,7 @@ fn hide(u: f32, v: f32) -> (V3, [f32; 2], f32) {
     // One red sun on her crown.
     let w = 0.75 * 0.073 + 0.02;
     let d = (((u - 0.126) / 0.049).powi(2) + (v * w / 0.040).powi(2)).sqrt() + 0.05 * noise(u * 90.0, v * 6.0);
-    let red = smooth(1.05, 0.93, d);
+    let red = smooth(1.05, 0.93, d) * red_sun;
     let sun = [0.70 + 0.05 * noise(u * 160.0, v * 12.0), 0.040, 0.016];
     c = [0, 1, 2].map(|k| mix(c[k], sun[k], red));
     (c, tilt, dark)
@@ -183,7 +183,7 @@ pub fn portrait(k: &Koi, view: &View) -> Seen {
         let p = [0, 1, 2].map(|a| 0.5 * (k.spine[i][a] + k.spine[j][a]));
         let n = [0, 1].map(|a| 0.5 * (k.side[i][a] + k.side[j][a]));
         let s = r as f32 / (rows - 1) as f32;
-        let (rw, rh) = (wide(s), high(s));
+        let (rw, rh) = (k.wide(s), k.high(s));
         for a in 0..=A {
             let v = PI * (a as f32 / A as f32 - 0.5);
             let (sn, cs) = v.sin_cos();
@@ -256,16 +256,16 @@ pub fn portrait(k: &Koi, view: &View) -> Seen {
                         let u = f2(&|i| (i / nm) as f32 / fu as f32);
                         let v = f2(&|i| (i % nm) as f32 / (nm - 1) as f32);
                         // Rays fork toward the tip.
-                        let fork = if v > 0.45 { 2.0 } else { 1.0 };
-                        let ray = (0.5 + 0.5 * (TAU * u * fork).cos()).powf(3.0);
+                        let line = |n: f32| (0.5 + 0.5 * (TAU * u * n).cos()).powf(3.0);
+                        let ray = mix(mix(line(1.0), line(2.0), smooth(0.05, 0.40, v)), line(4.0), 0.6 * smooth(0.40, 0.85, v));
                         let edge = smooth(1.0, 0.93, v + 0.03 * (u * 5.1).sin());
                         // Seen on its side it is thicker.
-                        let thick = (0.34 - 0.20 * v + (0.30 - 0.10 * v) * ray) * edge / n[2].abs().max(0.3).powf(0.7);
+                        let thick = (0.60 - 0.34 * v + (0.30 - 0.12 * v) * ray) * edge / n[2].abs().max(0.3).powf(0.7);
                         let root = smooth(0.14, 0.0, v);
                         let keep = (1.0 - thick.min(0.9)) * (1.0 - 0.7 * root);
                         let s = &mut silk[layer + at];
                         let z = f2(&|i| net[i][2]);
-                        s[0] = s[0] * keep + (1.0 - keep) * (0.62 + 0.30 * lit);
+                        s[0] = s[0] * keep + (1.0 - keep) * (0.58 + 0.32 * lit + 0.12 * ray);
                         s[1] *= keep;
                         s[2] = s[2].max(z);
                     });
@@ -280,9 +280,10 @@ pub fn portrait(k: &Koi, view: &View) -> Seen {
     let (body, silk) = (&body, &silk);
     let eyes: Vec<[f32; 2]> = {
         let i = (0.082 * (N - 1) as f32) as usize;
-        [-1.0f32, 1.0].iter().map(|s| { let e = wide(0.082) * 0.93 * s; fine.to(k.spine[i][0] + k.side[i][0] * e, k.spine[i][1] + k.side[i][1] * e) }).collect()
+        [-1.0f32, 1.0].iter().map(|s| { let e = k.wide(0.082) * 0.93 * s; fine.to(k.spine[i][0] + k.side[i][0] * e, k.spine[i][1] + k.side[i][1] * e) }).collect()
     };
-    let eye = 0.0105 * B * fine.scale();
+    // The younger, the larger her eyes.
+    let eye = 0.0105 * k.long() * mix(1.7, 1.0, k.size) * fine.scale();
     par(view.h, |a, b| {
         for j in a..b {
             for i in 0..view.w {
@@ -300,7 +301,7 @@ pub fn portrait(k: &Koi, view: &View) -> Seen {
                         z = z.max(lo[2]);
                     }
                     if s.z > 0.0 {
-                        let (col, tilt, dark) = hide(s.u, s.v);
+                        let (col, tilt, dark) = hide(s.u, s.v, k.sun);
                         let t = unit([s.n[0], s.n[1], s.n[2]]);
                         let i = ((s.u * (N - 1) as f32) as usize).min(N - 1);
                         let sd = k.side[i];
@@ -522,7 +523,7 @@ pub fn picture(view: &View, seen: Option<&Seen>, mut v: Veil, rings: &[Ring], sw
                     let sun = 0.62 * (1.0 - 0.80 * near) * gather * d.max(1e-9).powf(INK[e]);
                     let sky = 0.38 * (1.0 - 0.55 * round) * soft.max(1e-9).powf(INK[e]);
                     let floor = [0.930, 0.925, 0.905][e] * (sun + sky) * fall;
-                    let own = [0.0035, 0.0045, 0.0075][e];
+                    let own = [0.0022, 0.0062, 0.0200][e];
                     let mut r = floor * t(all) + own * (1.0 - t(all));
                     // What lies over her dims the light on its way down and on its way up.
                     let lit = body[e] * fall * (0.6 * t(above * 1.25) * mix(1.0, gather, 0.6) + 0.4 * t(above)) * t(above);
@@ -565,7 +566,7 @@ pub fn ball(pic: &mut [V3], view: &View, at: [f32; 2], r: f32, up: f32, wobble: 
                 let n = [a / d.max(1e-4) * q, b / d.max(1e-4) * q, (1.0 - q * q).sqrt()];
                 let m = shine(n);
                 for e in 0..3 {
-                    pic[o][e] = mix(pic[o][e], [0.003, 0.0035, 0.006][e] + m, on);
+                    pic[o][e] = mix(pic[o][e], [0.0022, 0.0035, 0.0085][e] + m, on);
                 }
             }
         }
