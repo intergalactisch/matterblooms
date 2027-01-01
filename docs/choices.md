@@ -8,7 +8,7 @@
 - **Every film begins at its absolute beginning:** the first picture shows only what the work grows from, and nothing of the work itself. "Anders slaat 'bloom' nergens op."
 - **The way of working:** three totally different proposals, each shown as a concept picture and in about ten seconds of movement; the user picks one; that one is built and handed in for YouTube. No film before the pick.
 - **Every film teaches the next.** What we learn is written down in this project (`docs/film-log.md`, `docs/guides/shorts.md`, `AGENTS.md`).
-- The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start.
+- The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start, unless a close beginning suits the film: that is judged film by film, and asked with the proposal. For the whale the user found it beautiful.
 - The work builds up from nothing, part by part, in an order that makes sense, if possible in one smooth movement or line, and the whole build-up can be followed. Calm: a pace that was too quick was sent back.
 - **Above all a film is beautiful and logical:** every part follows from the one before, and all of it works toward one thing. A version with a stronger opening but without that was sent back (whale, second version).
 - No needle and thread in view: no needle, no yarn, no stitches.
@@ -17,6 +17,7 @@
 - The channel is called Matter Blooms, @matterblooms: plain English words, no Latin.
 - The first film of this way of working is the whale of birds (`concepts/01/whale.mjs`).
 - Every film is delivered with a title, a description and a link to its code in a public GitHub repo (`docs/guides/delivery.md`).
+- Every film gets a cover made for it, and a title and description with the same layers, abstraction and art as the film itself. The first ones for the whale were sent back: a still of the film and a plain line (1 January 2027).
 - Music is made with Codex Sound, for each film on its own moments.
 
 ## Not yet answered

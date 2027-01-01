@@ -3,9 +3,9 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## whale, December 2026
-**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale.mjs`.
+**What:** a golden bird draws one line up from a bare tree; along that line thousands of birds build a whale, from its tail to its head. One thing is missing at last, the eye, and the golden bird becomes it. The whale wakes, leaps in one arc, meets the lake and gives its birds back; at night they come home to the tree. 61 seconds, `films/whale/whale.mjs`.
 
-**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for and is drawn at full size; the user still has to say yes to it and to its music.
+**State:** the third version was chosen by the user on 31 December 2026; the fourth gives it the beginning they asked for. That one was approved with its music the same evening: "Ja hij is geweldig!" On YouTube as private since 1 January 2027.
 
 **The versions, and what the user said**
 1. One small bird for eight seconds, then a flock, then the whale (`0aabbde`). "Is this enough to win people?" It wasn't: the opening stood still.
@@ -15,7 +15,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 
 **Learned while making it**
 - A stronger opening is found inside the story, never put in front of it. The numbers about Shorts say when people leave; they don't say what the film is.
-- Moving from the first second doesn't mean starting halfway: the seed itself can stir. Here the view begins close to the tree and draws back; whether other films may do that is the user's to say.
+- Moving from the first second doesn't mean starting halfway: the seed itself can stir. Here the view begins close to the tree and draws back; whether another film does is judged film by film.
 - Let the seed give everything. The bare tree buds with birds the moment the golden one leaves, like leaves, and they fly after it; birds that came in from elsewhere had nothing to do with it.
 - Give every bird a reason: it leaves the tree when its place on the whale is due, and flies there along what is already built.
 - Keep one piece open until the end. The missing eye makes people wait, and gives the golden bird its part.
@@ -23,15 +23,17 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Many birds on one spot are a blot. Ordered as a ribbon, with sky between them, the same birds are silk.
 - Show something as soon as there is something to show. Stills of the real film come before any long render.
 
-**Checked** with `films/check.mjs`: still only in the last five seconds, strongest change at 48 of 61 s. The tail can be named at about 6 s (from 4 to 6 it is still a dense knot above the tree, the weakest stretch), the whale at about 24 s, the eye lands at 36.6 s.
+**Checked** with `tools/check.mjs`: still only in the last five seconds, strongest change at 48 of 61 s. The tail can be named at about 6 s (from 4 to 6 it is still a dense knot above the tree, the weakest stretch), the whale at about 24 s, the eye lands at 36.6 s.
 
 **The user said** of the third version: "Ja is beter zo idd." The leap was then opened: the fins lie back along the body, so the arc can be read all the way. This small change came after those words; the user sees it with the music.
 
 **Departs from the guide:** the head meets the water at 1490 from the top and the golden bird ends at 1372, below the 1248 that ads keep free; at 43.5 s the top of the leap rises above 288. Accepted, since the lake is the ground of the picture, the burst fills the frame, and a channel's own text is probably smaller than an ad's (not checked). Look at it on a phone in each app before placing; a next film gets its horizon higher.
 
-**Departs from a choice:** "the whole canvas is in view from the start". The fourth version begins close to the tree and draws back within five seconds, since the tree is too small from afar to be a beginning. Shown to the user as such; their word decides.
+**The close beginning:** the view starts close to the tree and draws back within five seconds, since the tree is too small from afar to be a beginning. The user: "Hier is het mooi!", and for other films "laten we dit per geval kijken".
 
 **Music:** Codex Sound, one generation, from the moments in `docs/whale-moments.md`. Measured: every moment within 0.2 s of the picture, except the glide at the top, which is a hold and not a hit; the loudest second is the one where the whale meets the lake. The wait for the eye came out at −33 to −48 dB, which a phone doesn't play, so 31.1 to 36.5 s was lifted by 9 dB. The fourth version changed the first eight seconds, so its first six were cut anew from the same recording: the opening call sounds twice, and the soft bars before the body are gone. The call is loud at 0.3 and again at 1.9 s, and an onset at 4.8 s meets the finished line (4.75); from 6 s on nothing changed. Next time the brief says how soft the softest passage may be. Measuring says nothing about beauty: a person listens before the film is placed.
+
+**Sent back at the door, 1 January 2027:** the film was ready for YouTube with a still as its cover and the title "Alone, a speck. Together, this." The user asked for a cover of its own and for a title and description that show the layers and the art of the film. Of three sets they picked "A Bare Tree Dreams of the Sea": the whale only in the lake, as what the bare tree would mirror. The other two read the film as being seen ("The First Thing It Saw") and as lending yourself out ("On Loan to the Sky"). The cover was strongest where it showed what the film never does.
 
 **To watch:** the last five seconds, which are meant to rest.
 
@@ -58,10 +60,10 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Order carries the surprise. The whale's tail is there first, so for a moment nobody knows what it will be.
 - An animal keeps moving once it is whole: a slow wave from head to tail for the whale, a trembling fan and a blink for the peacock.
 
-**Speed.** `Math.hypot` is many times slower than a plain root in Node; `lib.mjs` has its own. In a film `lib.mjs` takes one point a pixel and three more only where the picture changes quickly. Ten seconds on a busy server: the whale 1 minute (720 wide), the peacock 12 minutes (540 wide), the bowl not finished after 16. A whole film of the peacock or the bowl first needs a faster way to draw it.
+**Speed.** `Math.hypot` is many times slower than a plain root in Node; `lib/draw.mjs` has its own. In a film it takes one point a pixel and three more only where the picture changes quickly. Ten seconds on a busy server: the whale 1 minute (720 wide), the peacock 12 minutes (540 wide), the bowl not finished after 16. A whole film of the peacock or the bowl first needs a faster way to draw it.
 
 ## bloei, December 2026
-**What:** a flower grown from one line, 66 seconds, dark violet ground. `films/bloei.mjs`.
+**What:** a flower grown from one line, 66 seconds, dark violet ground. `films/bloei/bloei.mjs`.
 
 **The user said:** a pace that was too quick went back. The blooming is right and is what every film shares; the look is not to be repeated.
 

@@ -111,7 +111,7 @@ Why: on YouTube a single claim above one minute takes the whole film away everyw
 ## Words
 
 ### no-words-on-the-picture
-**Leave the picture without words, and give it a short, plain, true title beside it.**
+**Leave the picture without words, and give it a title beside it that fits, as `docs/guides/delivery.md` describes.**
 Why: a fitting title helps people understand, a wrong one harms, and words on the picture draw the eye away from the work.
 Refuted when: the same film with a short line on the picture is finished or shared more. (16, 23)
 
@@ -122,7 +122,7 @@ Refuted when: a film with its making-of beside it gets no more follows or kinder
 
 ## Check before you show it
 
-Run `node films/check.mjs <film.mp4> <sheet.png>` on the first small moving version and on every later one. It draws the opening, the strongest second and the end at the size of a thumb, with the lines between which buttons and captions leave the picture free, and prints how much the picture changes in every second.
+Run `node tools/check.mjs <film.mp4> <sheet.png>` on the first small moving version and on every later one. It draws the opening, the strongest second and the end at the size of a thumb, with the lines between which buttons and captions leave the picture free, and prints how much the picture changes in every second.
 
 The film goes to the user once each of these is true, or once you have written in `docs/film-log.md` why this film departs from it:
 
@@ -138,7 +138,7 @@ Tell the user which of these are weak, with the seconds.
 
 A film can only teach when its expectation is there first.
 
-1. **Before placing,** fill in the line **Bet** in `films/<name>.md`: one lesson this film tests, and the number you expect to see.
+1. **Before placing,** fill in the line **Bet** in `films/<name>/sheet.md`: one lesson this film tests, and the number you expect to see.
 2. **After 3 and after 28 days,** read the numbers `docs/video-evidence.md` names for the channel, under "What to read per film", and put them in the same sheet. On YouTube the share that stayed past the first seconds judges the opening, the curve of viewers judges each stretch.
 3. **Compare with our own films of about the same length.** Percentages called good or weak on blogs have no source that can be traced.
 4. **Change the state** of the lesson the film tested, here. Other lessons it speaks for or against get a line in `docs/film-log.md`. With few films much of a difference is chance: one film makes a lesson tested at most.

@@ -1,26 +1,38 @@
 # Matter Blooms
 
-Vertical art films of at least a minute for YouTube Shorts, Instagram and TikTok (@matterblooms). A work comes into being from nothing, part by part, until it is beautiful. Every picture is drawn by our own code; the music is made with Codex Sound.
+Short films in which a work of art comes into being from nothing. Here is the code that draws them.
 
-- `films/bloei.mjs`: the first film, a flower grown from one line (66 seconds).
-- `concepts/<round>/`: the three proposals of each round, one script a work. `node concepts/01/whale.mjs out.png 1080` draws its telling moment, a fourth argument another second (`out.png 1080 2 3.6`), and `out.mp4 540` all ten seconds. `concepts/lib.mjs` is what they share.
-- `films/whale.mjs`: the second film, birds that build a whale, from its tail to its eye (61 seconds). `films/whale.md`: what it is delivered with.
-- `films/serie.mjs`: nine early sketches in the style of bloei: bloem, schelp, lint, inkt, veer, vlinder, kwal, varen, planeet.
-- `films/film.sh bloei`: renders a film with its music into `films/out/`. `films/channel.sh`: the nine works side by side.
-- `music/bloei.flac`: the finished music under bloei, without loss.
-- `films/show.mjs`: the page with the finished films, to watch and to download; the preview of a thread opens it (`.wubbo/project.toml`).
+No image generator made any of this. Each film is one program: it decides where every line, drop or bird belongs, and draws the film picture by picture. To run it you need [Node.js](https://nodejs.org), and [ffmpeg](https://ffmpeg.org) to turn the pictures into a film.
+
+Watch them on YouTube: [@matterblooms](https://www.youtube.com/@matterblooms)
+
+## The films
+
+| | Film | |
+|---|---|---|
+| <a href="films/whale"><img src="films/whale/cover.jpg" width="200" alt="A bare tree on the shore of a lake at dusk; in the water below it swims a whale made of birds"></a> | **[A Bare Tree Dreams of the Sea](films/whale)**<br>A bare tree gives its birds to the evening, and together they become something larger. | [Watch](https://www.youtube.com/watch?v=xT0TY7R0nBk)<br>[How it works](films/whale)<br>[The code](films/whale/whale.mjs) |
+
+Every film has a folder of its own, with its code, its cover and how it works.
+
+## How they are made
+
+The code is written together with an AI coding agent. The music is made with AI and isn't in this repository.
+
+## What you may do with it
+
+Read it, run it, change it and learn from it. Please don't publish the films, their pictures or their music as your own. The [licence](LICENSE) says it in full.
+
+## What else is here
+
+This is also the workshop, partly in Dutch.
+
+- `films/<name>/`: a film. `<name>.mjs` draws it, `README.md` explains it, `sheet.md` holds what it was placed with. `films/bloei/` is the first film, a flower grown from one line, not placed yet.
+- `lib/draw.mjs`: what the films share: colour, noise, and turning numbers into a picture or a film.
+- `concepts/<round>/`: the three proposals of each round, one script a work. `node concepts/01/whale.mjs out.png 1080` draws its telling moment, a fourth argument another second (`out.png 1080 2 3.6`), and `out.mp4 540` all ten seconds.
+- `tools/`: `film.sh <name>` renders a film with its music into `films/out/`; `check.mjs` looks at a film the way a stranger does; `show.mjs` is the page with the finished films, to watch and to download; `tidy.sh` lays code out to be read; `serie.mjs` holds nine early sketches, and `channel.sh` shows them side by side.
 - `AGENTS.md`: how a film is made, step by step.
-- `docs/choices.md`: what the user chose. Read it before you make a film.
-- `docs/guides/shorts.md`: what makes a film hold people, step by step, and how sure we are of it. `docs/video-evidence.md`: the findings and sources under it, and the channels' own rules.
-- `docs/guides/delivery.md`: what a finished film is handed in with, and what goes in the public repo.
-- `films/check.mjs`: looks at a film the way a stranger does, its opening, its height, its end and its still stretches.
-- `docs/film-log.md`: every film and round of proposals, and what it taught.
-- `docs/research/`: the notes on channels, art, movement, sound and AI labels.
-- `docs/whale-moments.md`: the moments the music of the whale follows.
-- `docs/bloei-moments.md`, `docs/bloei-music-measured.txt`: the moments the music follows, and how close it is.
+- `docs/choices.md`: what was chosen for the films, and leads over every other note. `docs/film-log.md`: every film and round of proposals, and what it taught.
+- `docs/guides/shorts.md`: what makes a film hold people, and how sure we are of it. `docs/video-evidence.md`: the findings and sources under it, and the channels' own rules. `docs/guides/delivery.md`: what a finished film is handed in with.
+- `docs/research/`: notes on channels, art, movement, sound and AI labels. `docs/whale-moments.md`, `docs/bloei-moments.md`, `docs/bloei-music-measured.txt`: the moments the music follows.
 
 Needs Node 20.15 or later and an ffmpeg with libx264 and libwebp; `FFMPEG=/path/to/ffmpeg` points to another one.
-
-A picture of one moment: `STILL=1 node films/bloei.mjs out.png 1080 58` (second 58).
-
-One rule for publishing: the music is made with AI, so the label for AI goes on.

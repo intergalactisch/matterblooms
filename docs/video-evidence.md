@@ -38,6 +38,8 @@ Read on 31 December 2026 by four research agents, mostly in the source itself; "
 - AI-made music that is the main focus must be declared; "AI generated music" is among the examples. The declaration alone limits neither audience nor earnings. https://support.google.com/youtube/answer/14328491
 - Every start and every replay counts as a view; earnings use engaged views. https://support.google.com/youtube/answer/10059070
 - Advice for uploading 1080p: 8 Mbit/s at 30 frames, 12 at 60. https://support.google.com/youtube/answer/1722171
+- A Short takes a cover of its own, for a verified account: JPG or PNG, 9:16, advised 2160 x 3840, at most 50 MB (checked 1 January 2027). https://support.google.com/youtube/answer/72431 . The API sets it in a call of its own, and for a Short only once the video is processed; earlier it may not stick. https://developers.google.com/youtube/v3/docs/thumbnails/set
+- Links in the description and comments of a Short are not clickable; those on the channel page are, up to 14 (checked 1 January 2027). https://support.google.com/youtube/answer/13748639
 - Up to three hashtags show by the title. https://support.google.com/youtube/answer/6390658
 
 **Instagram Reels**
