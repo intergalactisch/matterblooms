@@ -1,24 +1,20 @@
 # mosaic: 62.0 s, vertical, silent
-What the music follows. Seconds in the film; the picture is fixed, `films/mosaic/mosaic.mjs` leads.
+What the music follows. Seconds in the film; the picture is fixed, `films/mosaic/glass/mosaic.rs` leads.
 
 | Second | What happens |
 |---|---|
-| 0.0 | Very close: one dark piece of glass in wet lime, light sliding over it |
-| 1.0-5.5 | Gold and brown pieces fall into place around it, one by one, faster and faster |
-| 5-8 | White, and a dark line above: it is an eye |
-| 8.2 | A glint falls into it |
-| **9.5** | **The eye blinks** |
-| 8.7-21 | A face grows around it: brow, nose, the other brow, cheeks, lips at 18-21. Where the other eye belongs the lime stays bare |
-| 17.5-35 | Hair, from her forehead down |
-| 23.6-28.2 | Pearls, one after another, from left to right |
-| 25.5-40 | Seven little suns open in the gold, and the gold runs together |
-| 38.5-41.8 | The flame sinks. Everything is there but one eye; at 41.3 the first one blinks, alone |
-| 42.2-46.8 | The second eye, piece by piece |
-| 47.5 | Its pupil |
-| **48.6** | **The glint: she sees.** |
-| **48.9-51** | **THE HEIGHT: light runs out from that eye through all the gold** |
-| 51.1 | She blinks, with both eyes |
-| 53.4-54.2 | She closes her eyes |
-| 54.6-58.5 | The glass lets go, from the rims inward, while the view goes back to her first eye; it opens once more at 56.5 |
-| 59-60.5 | The eye comes apart |
-| 60.5-62 | One dark piece of glass in the lime. Rest |
+| 0.0 | One dark piece of glass fills the picture, a window mirrored in it |
+| 1.7-3.6 | Fifteen pieces of amber are pressed round it, one by one |
+| 3.5-5.0 | The second ring, twenty-two |
+| 4.9-7.4 | The white, the lashes, the lids: an eye |
+| 7.4-15.5 | Row after row, her face; the second eye at about 10.5 |
+| 16.4-18.6 | Her neck. A child |
+| 20.5-33 | **She grows:** the pieces move apart, new ones go between; her hair comes down |
+| 31.6-38 | Her collar, her dress, and the ground in rings round her |
+| 36-42 | Evening, then night |
+| **40.2-43.2** | The lime is dry: a crack runs from her brow to her heart |
+| 43.2-45.6 | Nothing. Moonlight |
+| 45.6-49.4 | Gold climbs through the crack, from her heart |
+| **48.2-55.2** | **THE HEIGHT: the sun comes up, and the gold runs through every joint** |
+| 55.8-61 | Toward her eye, until only the first piece is left |
+| 62.0 | The dark glass, as at the beginning |

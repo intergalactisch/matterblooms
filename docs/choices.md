@@ -11,6 +11,8 @@
 - The picture is the canvas: a background that suits the work, no sheet, edge or shadow of a canvas. The whole canvas is in view from the start, unless a close beginning suits the film: that is judged film by film, and asked with the proposal. For the whale the user found it beautiful.
 - The work builds up from nothing, part by part, in an order that makes sense, if possible in one smooth movement or line, and the whole build-up can be followed. Calm: a pace that was too quick was sent back.
 - **Above all a film is beautiful and logical:** every part follows from the one before, and all of it works toward one thing. A version with a stronger opening but without that was sent back (whale, second version).
+- **Everything looks as natural as it can, from the material it is made of, and obeys the laws of nature.** An important rule, for every film (1 January 2027). Ink flows as ink does in water, glass is hard and never stretches, a fish moves because it pushes water away, light fades and reflects as it does in the real thing. Calculate the material, don't draw a picture of it. The koi and the mosaic were both sent back on this: an ugly drop, a fish that moved strangely, an eye with a line through it.
+- A work should feel like visual ASMR: soft, slow, satisfying to watch (said of the mosaic, 1 January 2027).
 - No needle and thread in view: no needle, no yarn, no stitches.
 - Everything is drawn by our own code; no AI pictures.
 - Light and dark grounds may alternate, each film with its own colours, and all films on the channel together form one whole.
