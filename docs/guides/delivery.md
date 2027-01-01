@@ -29,7 +29,7 @@ A viewer lands on `README.md` and goes on to `films/<name>/`. That folder is don
 - how to run it, every command tried in a fresh copy of the repo;
 - what isn't there: the music.
 
-The code is laid out with `tools/tidy.sh`; draw three moments before and after, they must be the same pictures. The film gets its row in the front page's table, on top. All of it is merged before the film goes public, so the address in its description leads somewhere.
+The code is laid out with `tools/tidy.sh`; draw three moments before and after, they must be the same pictures. The film gets its row in the front page's table, on top. **Order:** the user picks the set; the folder is merged; its page on GitHub opens without being signed in; then comes the card for the channel, with the line to the code already in its description.
 
 ## The sheet
 ```
