@@ -566,7 +566,7 @@ function shot(t, W, H) {
               : 9,
           age = min(left, front - at + 0.05 * hold * (0.6 * clamp(thread) + 1.1 * w3)),
           soft = mix(0.012, 0.11, smooth(-0.25, 0.3, fbm(x / 120, y / 120, 6, 3))),
-          body_ = smooth(0, soft, age),
+          body_ = smooth(0, soft, age) * (1 - smooth(59.1, 59.7, t)),
           halo = 0.34 * smooth(-0.1, 0.02, age) ** 2 * (1 - again),
           old = smooth(0, 0.5, age),
           grain = noise(x / 1.9, y / 1.9, 3) * 0.5 + noise(x / 4.5, y / 4.5, 4) * 0.5,
@@ -605,11 +605,13 @@ function shot(t, W, H) {
         c = [c[0] + light * 0.45, c[1] + light * 0.7, c[2] + light].map((v) => max(0, v));
         // The drop itself: round, black, with the window in it, until it gives way.
         const wob =
-            90 * (1 + 0.035 * sin(t * 7) * (1 - hold)) * (1 + 0.045 * sin(3 * Math.atan2(dy, dx) + t * 3.2)),
+            90 *
+            (1 + 0.06 * sin(t * 7) * (1 - hold)) *
+            (1 + 0.045 * (1 + 0.9 * max(1 - hold, 0)) * sin(3 * Math.atan2(dy, dx) + t * 3.2)),
           bead = smooth(wob + 1.2, wob - 1.2, d) * max(1 - smooth(1.25, 2.2, t), again);
         if (bead > 0) {
           const g =
-            exp(-(((dx + 26) / 15) ** 2 + ((dy + 32) / 10) ** 2)) +
+            exp(-(((dx + 26 + 7 * sin(t * 3.5)) / 15) ** 2 + ((dy + 32) / 10) ** 2)) +
             0.25 * smooth(0.72, 0.95, d / wob) * clamp((dx + dy) / 90);
           c = lerp(c, [0.012 + g * 0.9, 0.018 + g * 0.93, 0.035 + g], bead);
         }

@@ -4,10 +4,10 @@
 import { TAU, mix, clamp, smooth, lin, random, noise, fbm, hypot, run, blur } from "../../lib/draw.mjs";
 const { sin, cos, exp, sqrt, abs, PI, max, min, floor, ceil, atan2 } = Math,
   rnd = random(77),
-  SECONDS = 65,
-  LOOK = 51.6, // the last glint falls into the second eye: now she sees
-  CLOSE = 56.4, // she closes her eyes
-  GO = 57.6, // the glass lets go
+  SECONDS = 62,
+  LOOK = 48.6, // the last glint falls into the second eye: now she sees
+  CLOSE = 53.4, // she closes her eyes
+  GO = 54.6, // the glass lets go
   CX = 540,
   EY = 806,
   EX = [414, 666],
@@ -548,12 +548,12 @@ function arrival(t) {
     d = hypot(x - SEED[0], y - SEED[1]),
     out = right ? (x - EX[1]) / 98 : (EX[0] - x) / 98,
     any = 0.5 * (rnd() - 0.5);
-  if (k === "pupil") return right ? 50.5 : -9;
+  if (k === "pupil") return right ? 47.5 : -9;
   if (k === "glint") return right ? LOOK : 8.2;
-  if (k === "iris") return right ? 47.3 + 2.5 * u ** 0.8 : 1.0 + 4.5 * u ** 0.72;
-  if (k === "white") return (right ? 46.2 : 5) + 1.9 * clamp(abs(out)) + 0.4 * any;
+  if (k === "iris") return right ? 44.3 + 2.5 * u ** 0.8 : 1.0 + 4.5 * u ** 0.72;
+  if (k === "white") return (right ? 43.2 : 5) + 1.9 * clamp(abs(out)) + 0.4 * any;
   if (k === "lash" || k === "low")
-    return (right ? 45.2 : 5.5) + (k === "low" ? 0.5 : 0) + 0.9 * (out + 1) + 0.3 * any;
+    return (right ? 42.2 : 5.5) + (k === "low" ? 0.5 : 0) + 0.9 * (out + 1) + 0.3 * any;
   if (k === "brow") return (right ? 14.6 : 8.7) + (2.6 * (abs(x - CX) - 40)) / 200 + 0.3 * any;
   if (k === "nose") return 12 + (4 * (y - 730)) / 260 + 0.3 * any;
   if (k === "lips") return 18.3 + (2.8 * (x - 456)) / 168 + 0.4 * any;
@@ -591,11 +591,11 @@ for (const t of tiles) {
     t.k === "pupil" && t.x < CX
       ? 99
       : t.k === "iris" && first
-        ? 63.3 - 1.3 * (t.i / count.iris0)
+        ? 60.3 - 1.3 * (t.i / count.iris0)
         : t.k === "glint" && first
-          ? 62.2
+          ? 59.2
           : first
-            ? 62.1 - 0.9 * clamp(d / 110) + 0.3 * rnd()
+            ? 59.1 - 0.9 * clamp(d / 110) + 0.3 * rnd()
             : GO + 3.7 * (1 - clamp((d - 60) / 1240) ** 0.55) + 0.9 * rnd() ** 2;
   // Closed: what this piece shows when the eye is shut.
   const e = t.x < CX ? 0 : 1,
@@ -617,9 +617,9 @@ const VIEW = [
   [10.8, 4.1],
   [20, 1.72],
   [33, 1],
-  [58, 1],
-  [63.5, 9.5],
-  [65.1, 9.5],
+  [55, 1],
+  [60.5, 9.5],
+  [62.1, 9.5],
 ].map(([a, b]) => [a, Math.log(b)]);
 function track(list, t) {
   const n = list.length,
@@ -648,11 +648,11 @@ const shut = (t, right) => {
   const once = (a, down, stay, up) =>
     smooth(a, a + down, t) * (1 - smooth(a + down + stay, a + down + stay + up, t));
   return right
-    ? max(once(54.1, 0.3, 0.12, 0.45), smooth(CLOSE, CLOSE + 0.8, t))
+    ? max(once(51.1, 0.3, 0.12, 0.45), smooth(CLOSE, CLOSE + 0.8, t))
     : max(
         once(9.5, 0.28, 0.1, 0.4),
-        once(43.3, 0.3, 0.1, 0.5),
-        once(54.1, 0.3, 0.12, 0.45),
+        once(41.3, 0.3, 0.1, 0.5),
+        once(51.1, 0.3, 0.12, 0.45),
         once(CLOSE, 0.8, 2.3, 0.9),
       );
 };
@@ -670,7 +670,7 @@ function shot(t, W, H) {
   // A flame that is carried past her.
   const turn = (t * TAU * 4) / SECONDS - 1.5,
     // The flame sinks while her second eye stays away, and comes up as she sees.
-    dim = 1 - 0.56 * smooth(40.5, 44, t) * (1 - smooth(50.3, 52.6, t)),
+    dim = 1 - 0.56 * smooth(38.5, 41.8, t) * (1 - smooth(47.3, 49.6, t)),
     lamp = [540 + 620 * sin(turn) * mix(0.35, 1, see), 560 + 260 * cos(turn), 520],
     flick = dim * (1 + 0.035 * sin(t * 9) + 0.03 * sin(t * 14.3 + 1)),
     wave = t > LOOK + 0.3 ? (t - LOOK - 0.3) * 520 : -1e4,

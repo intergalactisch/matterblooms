@@ -3,11 +3,15 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## koi and mosaic, January 2027
-**State:** whole films in a small moving version, silent, waiting for what the user says. `films/koi/koi.mjs` (62 s) and `films/mosaic/mosaic.mjs` (65 s).
+**State:** whole films in a small moving version, silent, waiting for what the user says. `films/koi/koi.mjs` (62 s) and `films/mosaic/mosaic.mjs` (62 s).
 
 **koi:** a drop of ink becomes a pond around a white koi; the ink then takes her too, up to her head; a red drop lands there, she throws the ink off, swims around and into the drop, and takes the pond with her. The last picture is the first.
 
-**mosaic:** a dark piece of glass becomes an eye that blinks, the eye gets a face, hair, pearls and gold; her second eye stays away while the flame sinks. It comes at 50 s, the gold lights up, she closes her eyes, and the glass lets go until the first piece is left.
+**mosaic:** a dark piece of glass becomes an eye that blinks, the eye gets a face, hair, pearls and gold; her second eye stays away while the flame sinks. It comes at 47.5 s, the gold lights up, she closes her eyes, and the glass lets go until the first piece is left.
+
+**Checked** with `tools/check.mjs`. koi: still only at 35-36 s, just before the red drop, and in the last two seconds; strongest change at 56 of 62 s. mosaic: a first version waited eleven seconds for the second eye, which was too long; three were cut. Now it is still at 39-40 and 43-47 s, where only the small eye moves while the flame is low, and at 52-54 s, the rest before she closes her eyes; strongest change at 56 of 62 s.
+
+**Cost:** a minute at 540 wide: nine to ten minutes each, two at once on a busy server. `START` and `LENGTH` now draw one stretch: the mosaic in four parts at once took four minutes, and a repair at the ends of the koi less than one.
 
 **Learned while making them**
 - The sketch of ten seconds had no danger in it. What can go wrong has to come from the matter itself: ink that leaves one place white will want that place as well.
