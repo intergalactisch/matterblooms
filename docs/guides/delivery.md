@@ -22,7 +22,7 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 - the cover;
 - the music, as `<name>.flac`: it isn't in git, and `film.sh` needs it in `music/` to make the film again.
 
-A merge empties `films/out/` and `music/` and stops the preview; archiving the thread empties its `/files` too. The film at full size is over 25 MB and lives only there, so keep the thread open until the film is placed on every channel; after that the code and the music make it again.
+A merge archives the thread: `films/out/`, `music/` and `/files` are then empty and the preview stops. The film at full size is over 25 MB, too large for Project Files, so it is made after the merge (**Order**, below).
 
 The sources of these rules, per channel: `docs/video-evidence.md`, "Facts per channel". A rule checked more than three months ago is checked again before a film goes up.
 
@@ -36,7 +36,15 @@ A viewer lands on `README.md` and goes on to `films/<name>/`. That folder is don
 - how to run it, every command tried in a fresh copy of the repo;
 - what isn't there: the music.
 
-The code is laid out with `tools/tidy.sh`; draw three moments before and after, they must be the same pictures. The film gets its row in the front page's table, on top. **Order:** the user picks the set; the folder is merged; its page on GitHub opens without being signed in; then comes the card for the channel, with the line to the code already in its description.
+The code is laid out with `tools/tidy.sh`; draw three moments before and after, they must be the same pictures. The film gets its row in the front page's table, on top.
+
+**Order:**
+1. The user picks the set of cover, title and description.
+2. The film, the cover and the music stand in Project Files.
+3. The film's folder is merged, and its page on GitHub opens without being signed in.
+4. The work goes on in this thread once it is open again (`thread_unarchive`), or in a new one: put the music back as `music/<name>.flac`, or the film comes out silent, and make the film at full size with `tools/film.sh`.
+5. The card for the channel, with the line to the code already in its description. The card keeps a copy of the film until 30 days after placing (said by Wubbo's own agent, 1 January 2027). Merge nothing more in this thread until the film is on every channel it goes to.
+6. Once it is there: its link in the film's `README.md`, on the front page and in the sheet, merged as the last step.
 
 ## The sheet
 ```
