@@ -242,8 +242,8 @@ pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> 
 pub fn ball(pic: &mut [V3], view: &View, at: [f32; 2], r: f32, up: f32, wobble: f32) {
     let s = view.scale();
     let (w, h) = (view.w, view.h);
-    let foot = view.to(at[0] + SUN[0] * (up + DEEP * 0.75), at[1] + SUN[1] * (up + DEEP * 0.75));
-    let haze = (0.10 * (up + DEEP * 0.75) + 0.002) * s;
+    let foot = view.to(at[0] + SUN[0] * (up + 0.02), at[1] + SUN[1] * (up + 0.02));
+    let haze = (0.10 * (up + 0.02) + 0.002) * s;
     let c = view.to(at[0], at[1]);
     let (rx, ry) = (r * (1.0 + wobble) * s, r * (1.0 - wobble) * s);
     for j in 0..h {

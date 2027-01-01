@@ -8,6 +8,7 @@ mod fish;
 mod fluid;
 mod her;
 mod light;
+mod stain;
 fn main() {
     film::run();
 }
