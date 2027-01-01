@@ -14,6 +14,8 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 **mosaic:** glass that is hard, in lime that gives. She grows because the pieces move apart and new ones go into the gaps; her eyes keep their size, as eyes do, and her face grows round them. Day and night are only light. The lime dries and cracks; gold runs into the crack and from there through every joint.
 
 **Learned while making them**
+- **The koi side by side in pictures showed what the moving film had hidden:** she swam into view whole at second four, so nothing came into being but ink. Now she lies white on white in even light, and only her red mark shows; the ink that runs under her makes her visible. A new course in eight pictures cost a few minutes of calculating, the whole film eleven.
+- Red ink over her head looked like blood. Beside her, in the white heart of the first flower, thinner and warmer, it is a poppy. Ask of every picture what else it could be taken for.
 - **Show sooner.** Both were rebuilt whole before the user saw one moving second, and the user stopped it: "nu heb ik te lang niet iets gezien". The way of working is now: pictures, ten seconds, thirty seconds, the whole (`AGENTS.md`, steps 2 and 3).
 - Ask of every movement: what moves it? When the answer is "the animator", look for the force. The better story was there each time.
 - Ink: grains carried by a flow look like ink at once; a picture of ink never does. Spread the weight of the grains over the cells around, or chance stirs the water and the ink turns to wool. Too sticky, and the flowers become rings.
