@@ -16,6 +16,7 @@
 - Light and dark grounds may alternate, each film with its own colours, and all films on the channel together form one whole.
 - The channel is called Matter Blooms, @matterblooms: plain English words, no Latin.
 - The first film of this way of working is the whale of birds (`concepts/01/whale.mjs`).
+- The second and third film are the koi of ink and the face of glass (`concepts/02/koi.mjs`, `concepts/02/mosaic.mjs`), picked together on 1 January 2027.
 - Every film is delivered with a title, a description and a link to its code in a public GitHub repo (`docs/guides/delivery.md`).
 - Every film gets a cover made for it, and a title and description with the same layers, abstraction and art as the film itself. The first ones for the whale were sent back: a still of the film and a plain line (1 January 2027).
 - Music is made with Codex Sound, for each film on its own moments.

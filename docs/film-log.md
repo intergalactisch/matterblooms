@@ -2,8 +2,22 @@
 
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
+## koi and mosaic, January 2027
+**State:** whole films in a small moving version, silent, waiting for what the user says. `films/koi/koi.mjs` (62 s) and `films/mosaic/mosaic.mjs` (65 s).
+
+**koi:** a drop of ink becomes a pond around a white koi; the ink then takes her too, up to her head; a red drop lands there, she throws the ink off, swims around and into the drop, and takes the pond with her. The last picture is the first.
+
+**mosaic:** a dark piece of glass becomes an eye that blinks, the eye gets a face, hair, pearls and gold; her second eye stays away while the flame sinks. It comes at 50 s, the gold lights up, she closes her eyes, and the glass lets go until the first piece is left.
+
+**Learned while making them**
+- The sketch of ten seconds had no danger in it. What can go wrong has to come from the matter itself: ink that leaves one place white will want that place as well.
+- The end was already in the seed: what ran out of a drop can run back into it. Look there first for an ending that leads back.
+- One moment of life early on (an eye that blinks at second 9, when there is nothing but an eye) says that somebody is coming.
+- Let a later part begin where it touches an earlier one. Hair that began at its top hung loose above the face.
+- A part that is 95% covered still shows its white: in linear light the last 5% is a clear grey.
+
 ## Round 02 of proposals, 1 January 2027
-**Shown**, all in `concepts/02/`; the user hasn't picked yet:
+**Shown**, all in `concepts/02/`. The user picked two at once, the koi and the mosaic ("1 en 2"); the frost is still free:
 
 | Work | Seed | Technique | Ground | Light | Feeling |
 |---|---|---|---|---|---|
