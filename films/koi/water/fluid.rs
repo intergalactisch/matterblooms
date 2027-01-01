@@ -13,8 +13,9 @@ pub struct Ink {
     pub at: Vec<V3>,
     pub each: f32,
     pub fine: usize,
+    pub free: usize, // the first grains that the water only carries: they pull it down no longer
 }
-pub const HEAVY: f32 = 3.0;
+pub const HEAVY: f32 = 8.0;
 impl Ink {
     #[inline(always)]
     pub fn weight(&self, i: usize) -> f32 {
@@ -332,8 +333,9 @@ impl Water {
         let volume = cell * cell * cell;
         let count: Vec<std::sync::atomic::AtomicU32> = Vec::from_iter((0..m).map(|_| Default::default()));
         let each = ink.each;
-        par(ink.at.len() / 2, |a, b| {
-            for i in a..b {
+        let from = ink.free / 2;
+        par(ink.at.len() / 2 - from, |a, b| {
+            for i in from + a..from + b {
                 let p = ink.at[i * 2];
                 let g = [0, 1, 2].map(|a| ((p[a] - origin[a]) / cell) as isize);
                 if (0..3).all(|a| g[a] >= 0 && g[a] < n[a] as isize) {

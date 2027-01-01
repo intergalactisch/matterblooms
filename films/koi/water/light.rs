@@ -1,8 +1,6 @@
 // How it is seen: daylight from a window falls through water and ink on a white floor, and comes back up.
-use crate::fish::{Koi, N};
 use crate::fluid::Ink;
 use crate::tools::*;
-use std::f32::consts::{PI, TAU};
 
 pub const DEEP: f32 = 0.1875;
 pub const SUN: [f32; 2] = [0.42, 0.50]; // how far light goes aside for each step down
@@ -87,281 +85,22 @@ pub fn shine(n: V3) -> f32 {
     let f = 0.02 + 0.98 * (1.0 - c).powi(5);
     f * room([2.0 * c * n[0], 2.0 * c * n[1], 2.0 * c * c - 1.0])
 }
-// ---- Her skin, drawn twice as fine as the picture.
-#[derive(Clone, Copy)]
-struct Spot {
-    z: f32,
-    u: f32,
-    v: f32,
-    n: V3,
-}
-const NONE: Spot = Spot { z: -1.0, u: 0.0, v: 0.0, n: [0.0; 3] };
-fn triangle(w: usize, h: usize, p: [[f32; 2]; 3], mut f: impl FnMut(usize, [f32; 3])) {
-    let area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]);
-    if area.abs() < 1e-9 {
-        return;
-    }
-    let lo = [0, 1].map(|a| (p[0][a].min(p[1][a]).min(p[2][a]) - 0.5).ceil().max(0.0) as usize);
-    let hi = [(0, w), (1, h)].map(|(a, n)| ((p[0][a].max(p[1][a]).max(p[2][a]) + 0.5).floor().max(0.0) as usize).min(n));
-    for j in lo[1]..hi[1] {
-        for i in lo[0]..hi[0] {
-            let (x, y) = (i as f32 + 0.5, j as f32 + 0.5);
-            let e = |a: usize, b: usize| ((p[b][0] - p[a][0]) * (y - p[a][1]) - (p[b][1] - p[a][1]) * (x - p[a][0])) / area;
-            let (c, a) = (e(0, 1), e(1, 2));
-            let b = 1.0 - a - c;
-            if a >= 0.0 && b >= 0.0 && c >= 0.0 {
-                f(j * w + i, [a, b, c]);
-            }
-        }
-    }
-}
-fn cross(a: V3, b: V3) -> V3 {
-    [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-}
-/// Colour and relief of her skin: u from snout to tail, v round her body from the middle of her back.
-fn hide(u: f32, v: f32, red_sun: f32) -> (V3, [f32; 2], f32) {
-    let mut c = [0.90f32, 0.875, 0.83];
-    let mut tilt = [0.0f32; 2];
-    let mut dark = 1.0f32;
-    // Scales: each lies over the one behind it, with a thin dark rim where it ends.
-    let on = smooth(0.205, 0.235, u - 0.03 * (v * 1.4).cos()) * smooth(1.0, 0.94, u);
-    let (p, q) = (u * 30.0, v * 2.9);
-    let r0 = p.floor() as i32;
-    for r in r0 - 1..=r0 + 1 {
-        let off = if r & 1 == 0 { 0.0 } else { 0.5 };
-        let m = (q - off).round() + off;
-        let a = (q - m) / 0.58;
-        if a.abs() >= 1.0 {
-            continue;
-        }
-        let end = r as f32 + 0.95 * (1.0 - a * a).sqrt().powf(0.8);
-        if p < end {
-            let e = end - p;
-            let rim = (-(e / 0.13) * (e / 0.13)).exp();
-            let under = (-(e - 1.0).max(0.0) * 4.0).exp();
-            dark *= 1.0 - on * (0.50 * rim + 0.14 * (1.0 - under)) * smooth(1.75, 0.9, v.abs());
-            tilt = [on * 0.16 * (e - 0.5).clamp(-0.6, 0.6), on * 0.22 * a];
-            let pearl = on * 0.05 * (1.0 - smooth(0.15, 0.6, e));
-            c = c.map(|x| x + pearl);
-            break;
-        }
-    }
-    // The ridge of her back, and the smooth bones of her head.
-    dark *= 1.0 - 0.07 * on * (-(v / 0.10).powi(2)).exp();
-    let head = 1.0 - smooth(0.19, 0.24, u);
-    c = [c[0] + 0.02 * head, c[1] - 0.005 * head, c[2] - 0.045 * head];
-    let gill = u - (0.192 + 0.018 * (v * 1.5).cos());
-    dark *= 1.0 - 0.34 * (-(gill / 0.0045).powi(2)).exp() * smooth(0.30, 0.75, v.abs());
-    dark *= 1.0 - 0.10 * (-((gill + 0.006) / 0.012).powi(2)).exp() * smooth(0.2, 0.9, v.abs());
-    for s in [-1.0f32, 1.0] {
-        let d = (((u - 0.046) / 0.006).powi(2) + ((v - s * 0.62) / 0.13).powi(2)).sqrt();
-        dark *= 1.0 - 0.55 * smooth(1.25, 0.6, d);
-    }
-    // One red sun on her crown.
-    let w = 0.75 * 0.073 + 0.02;
-    let d = (((u - 0.126) / 0.049).powi(2) + (v * w / 0.040).powi(2)).sqrt() + 0.05 * noise(u * 90.0, v * 6.0);
-    let red = smooth(1.05, 0.93, d) * red_sun;
-    let sun = [0.70 + 0.05 * noise(u * 160.0, v * 12.0), 0.040, 0.016];
-    c = [0, 1, 2].map(|k| mix(c[k], sun[k], red));
-    (c, tilt, dark)
-}
-pub struct Seen {
-    pub colour: Vec<[f32; 4]>, // what of her is seen, and how much she covers
-    pub z: Vec<f32>,
-    pub shade: Vec<f32>, // the light she keeps from the floor
-}
-pub fn portrait(k: &Koi, view: &View) -> Seen {
-    let (w, h) = (view.w * 2, view.h * 2);
-    let fine = View { mid: view.mid, wide: view.wide, w, h };
-    let mut body = vec![NONE; w * h];
-    const A: usize = 40;
-    let rows = N * 2 - 1;
-    let mut net: Vec<(V3, V3)> = Vec::with_capacity(rows * (A + 1));
-    for r in 0..rows {
-        let (i, half) = (r / 2, r % 2 == 1);
-        let j = (i + half as usize).min(N - 1);
-        let p = [0, 1, 2].map(|a| 0.5 * (k.spine[i][a] + k.spine[j][a]));
-        let n = [0, 1].map(|a| 0.5 * (k.side[i][a] + k.side[j][a]));
-        let s = r as f32 / (rows - 1) as f32;
-        let (rw, rh) = (k.wide(s), k.high(s));
-        for a in 0..=A {
-            let v = PI * (a as f32 / A as f32 - 0.5);
-            let (sn, cs) = v.sin_cos();
-            let sn = sn.signum() * sn.abs().powf(0.92);
-            net.push(([p[0] + n[0] * rw * sn, p[1] + n[1] * rw * sn, p[2] + rh * cs.max(0.0).powf(0.9)], [0.0, 0.0, v]));
-        }
-    }
-    for r in 0..rows {
-        for a in 0..=A {
-            let at = |r: usize, a: usize| net[r * (A + 1) + a].0;
-            let (b, c) = (at((r + 1).min(rows - 1), a), at(r.saturating_sub(1), a));
-            let (d, e) = (at(r, (a + 1).min(A)), at(r, a.saturating_sub(1)));
-            let n = unit(cross([d[0] - e[0], d[1] - e[1], d[2] - e[2]], [b[0] - c[0], b[1] - c[1], b[2] - c[2]]));
-            let n = if n[2] < 0.0 { n.map(|q| -q) } else { n };
-            let n = unit([n[0], n[1], n[2].max(0.06)]);
-            net[r * (A + 1) + a].1 = n;
-        }
-    }
-    for r in 0..rows - 1 {
-        for a in 0..A {
-            let o = r * (A + 1) + a;
-            for t in [[o, o + 1, o + A + 1], [o + 1, o + A + 2, o + A + 1]] {
-                let q = t.map(|i| fine.to(net[i].0[0], net[i].0[1]));
-                triangle(w, h, q, |at, b| {
-                    let f = |g: &dyn Fn(usize) -> f32| b[0] * g(t[0]) + b[1] * g(t[1]) + b[2] * g(t[2]);
-                    let z = f(&|i| net[i].0[2]);
-                    if z > body[at].z {
-                        let n = [0, 1, 2].map(|c| f(&|i| net[i].1[c]));
-                        body[at] = Spot { z, u: f(&|i| (i / (A + 1)) as f32 / (rows - 1) as f32), v: f(&|i| PI * ((i % (A + 1)) as f32 / A as f32 - 0.5)), n };
-                    }
-                });
-            }
-        }
-    }
-    // Her fins: thin skin on fine rays; light goes through them.
-    let mut silk = vec![[0.0f32, 1.0, -1.0]; w * h * 2]; // light given, light let through, height; below her and above her
-    for f in &k.fins {
-        let (fu, fv) = (6usize, 4usize);
-        let (nr, nm) = ((f.rays - 1) * fu + 1, (f.nodes - 1) * fv + 1);
-        let at = |r: isize, m: isize| f.at[r.clamp(0, f.rays as isize - 1) as usize * f.nodes + m.clamp(0, f.nodes as isize - 1) as usize];
-        let cr = |t: f32| [-0.5 * t + t * t - 0.5 * t * t * t, 1.0 - 2.5 * t * t + 1.5 * t * t * t, 0.5 * t + 2.0 * t * t - 1.5 * t * t * t, -0.5 * t * t + 0.5 * t * t * t];
-        let mut net: Vec<V3> = Vec::with_capacity(nr * nm);
-        for r in 0..nr {
-            let a = cr((r % fu) as f32 / fu as f32);
-            for m in 0..nm {
-                let b = cr((m % fv) as f32 / fv as f32);
-                let mut p = [0.0; 3];
-                for i in 0..4 {
-                    for j in 0..4 {
-                        let q = at((r / fu) as isize + i as isize - 1, (m / fv) as isize + j as isize - 1);
-                        for c in 0..3 {
-                            p[c] += a[i] * b[j] * q[c];
-                        }
-                    }
-                }
-                net.push(p);
-            }
-        }
-        let layer = if f.kind == 1 || f.kind == 0 { w * h } else { 0 };
-        for r in 0..nr - 1 {
-            for m in 0..nm - 1 {
-                let o = r * nm + m;
-                let (a, b, c) = (net[o], net[o + nm], net[o + 1]);
-                let n = unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]]));
-                let lit = (n[0] * -0.35 + n[1] * -0.42 + n[2] * 0.84).abs();
-                for t in [[o, o + nm, o + 1], [o + nm, o + nm + 1, o + 1]] {
-                    let q = t.map(|i| fine.to(net[i][0], net[i][1]));
-                    triangle(w, h, q, |at, b| {
-                        let f2 = |g: &dyn Fn(usize) -> f32| b[0] * g(t[0]) + b[1] * g(t[1]) + b[2] * g(t[2]);
-                        let u = f2(&|i| (i / nm) as f32 / fu as f32);
-                        let v = f2(&|i| (i % nm) as f32 / (nm - 1) as f32);
-                        // Rays fork toward the tip.
-                        let line = |n: f32| (0.5 + 0.5 * (TAU * u * n).cos()).powf(3.0);
-                        let ray = mix(mix(line(1.0), line(2.0), smooth(0.05, 0.40, v)), line(4.0), 0.6 * smooth(0.40, 0.85, v));
-                        let edge = smooth(1.0, 0.93, v + 0.03 * (u * 5.1).sin());
-                        // Seen on its side it is thicker.
-                        let thick = (0.60 - 0.34 * v + (0.30 - 0.12 * v) * ray) * edge / n[2].abs().max(0.3).powf(0.7);
-                        let root = smooth(0.14, 0.0, v);
-                        let keep = (1.0 - thick.min(0.9)) * (1.0 - 0.7 * root);
-                        let s = &mut silk[layer + at];
-                        let z = f2(&|i| net[i][2]);
-                        s[0] = s[0] * keep + (1.0 - keep) * (0.58 + 0.32 * lit + 0.12 * ray);
-                        s[1] *= keep;
-                        s[2] = s[2].max(z);
-                    });
-                }
-            }
-        }
-    }
-    let m = view.w * view.h;
-    let mut out = Seen { colour: vec![[0.0; 4]; m], z: vec![-1.0; m], shade: vec![0.0; m] };
-    let (rc, rz, rs) = (Raw(out.colour.as_mut_ptr()), Raw(out.z.as_mut_ptr()), Raw(out.shade.as_mut_ptr()));
-    let (rc, rz, rs) = (&rc, &rz, &rs);
-    let (body, silk) = (&body, &silk);
-    let eyes: Vec<[f32; 2]> = {
-        let i = (0.082 * (N - 1) as f32) as usize;
-        [-1.0f32, 1.0].iter().map(|s| { let e = k.wide(0.082) * 0.93 * s; fine.to(k.spine[i][0] + k.side[i][0] * e, k.spine[i][1] + k.side[i][1] * e) }).collect()
-    };
-    // The younger, the larger her eyes.
-    let eye = 0.0105 * k.long() * mix(1.7, 1.0, k.size) * fine.scale();
-    par(view.h, |a, b| {
-        for j in a..b {
-            for i in 0..view.w {
-                let (mut c, mut z) = ([0.0f32; 4], -1.0f32);
-                for q in 0..4 {
-                    let (x, y) = (2 * i + (q & 1), 2 * j + (q >> 1));
-                    let o = y * w + x;
-                    let (s, lo, hi) = (body[o], silk[o], silk[w * h + o]);
-                    let mut g = [0.0f32; 4];
-                    if lo[1] < 1.0 {
-                        for e in 0..3 {
-                            g[e] = lo[0] * [1.0, 0.985, 0.955][e];
-                        }
-                        g[3] = 1.0 - lo[1];
-                        z = z.max(lo[2]);
-                    }
-                    if s.z > 0.0 {
-                        let (col, tilt, dark) = hide(s.u, s.v, k.sun);
-                        let t = unit([s.n[0], s.n[1], s.n[2]]);
-                        let i = ((s.u * (N - 1) as f32) as usize).min(N - 1);
-                        let sd = k.side[i];
-                        let n = unit([t[0] + sd[0] * tilt[1] - sd[1] * tilt[0], t[1] + sd[1] * tilt[1] + sd[0] * tilt[0], t[2]]);
-                        let key = (n[0] * -0.42 + n[1] * -0.50 + n[2] * 0.76).max(0.0);
-                        let sky = 0.5 + 0.5 * n[2];
-                        // Light goes a little into her, so her shadows are warm.
-                        let wrap = ((n[0] * -0.42 + n[1] * -0.50 + n[2] * 0.76 + 0.35) / 1.35).max(0.0);
-                        for e in 0..3 {
-                            g[e] = col[e] * dark * (0.58 * mix(key, wrap, [0.75, 0.5, 0.35][e]) + 0.50 * sky * sky + 0.02);
-                        }
-                        g[3] = 1.0;
-                        for p in &eyes {
-                            let d = ((x as f32 + 0.5 - p[0]).powi(2) + (y as f32 + 0.5 - p[1]).powi(2)).sqrt() / eye;
-                            let m = smooth(1.15, 0.85, d);
-                            for e in 0..3 {
-                                g[e] = mix(g[e], [0.012, 0.010, 0.012][e], m);
-                            }
-                        }
-                        z = z.max(s.z);
-                    }
-                    if hi[1] < 1.0 && (s.z < 0.0 || hi[2] > s.z - 0.004) {
-                        for e in 0..3 {
-                            g[e] = g[e] * hi[1] + hi[0] * [1.0, 0.985, 0.955][e];
-                        }
-                        g[3] = 1.0 - (1.0 - g[3]) * hi[1];
-                        z = z.max(hi[2]);
-                    }
-                    for e in 0..4 {
-                        c[e] += 0.25 * g[e];
-                    }
-                }
-                let o = j * view.w + i;
-                unsafe {
-                    rc.set(o, c);
-                    rz.set(o, z);
-                    rs.set(o, c[3]);
-                }
-            }
-        }
-    });
-    out
-}
-/// Ink between the eye and the thing seen, all ink, and ink between the light and the floor.
+/// Ink between the eye and the floor, and ink between the light and the floor.
 pub struct Veil {
-    pub above: Vec<f32>,
     pub all: Vec<f32>,
     pub down: Vec<f32>,
 }
-pub fn veil(ink: &Ink, view: &View, z: Option<&[f32]>) -> Veil {
+pub fn veil(ink: &Ink, view: &View) -> Veil {
     let (w, h) = (view.w, view.h);
     let s = view.scale();
     let (dw, dh) = (w / 2, h / 2);
     let chunk = ink.at.len().div_ceil(THREADS).max(1);
-    let parts: Vec<[Vec<f32>; 3]> = std::thread::scope(|t| {
+    let parts: Vec<[Vec<f32>; 2]> = std::thread::scope(|t| {
         ink.at.chunks(chunk)
             .enumerate()
             .map(|(part, c)| {
                 t.spawn(move || {
-                    let (mut above, mut below, mut down) = (vec![0.0f32; if z.is_some() { w * h } else { 0 }], vec![0.0f32; w * h], vec![0.0f32; dw * dh]);
+                    let (mut all, mut down) = (vec![0.0f32; w * h], vec![0.0f32; dw * dh]);
                     let drop = |f: &mut [f32], w: usize, h: usize, p: [f32; 2], m: f32| {
                         let (x, y) = (p[0] - 0.5, p[1] - 0.5);
                         if x < 0.0 || y < 0.0 || x >= w as f32 - 1.0 || y >= h as f32 - 1.0 {
@@ -378,18 +117,11 @@ pub fn veil(ink: &Ink, view: &View, z: Option<&[f32]>) -> Veil {
                     for (i, p) in c.iter().enumerate() {
                         let m = ink.weight(part * chunk + i);
                         let q = view.to(p[0], p[1]);
-                        let mut over = false;
-                        if let Some(z) = z {
-                            if q[0] >= 0.0 && q[1] >= 0.0 && q[0] < w as f32 && q[1] < h as f32 {
-                                let d = z[q[1] as usize * w + q[0] as usize];
-                                over = d >= 0.0 && p[2] > d;
-                            }
-                        }
-                        drop(if over { &mut above } else { &mut below }, w, h, q, m);
+                        drop(&mut all, w, h, q, m);
                         let g = view.to(p[0] + SUN[0] * p[2], p[1] + SUN[1] * p[2]);
                         drop(&mut down, dw, dh, [g[0] * 0.5, g[1] * 0.5], m);
                     }
-                    [above, below, down]
+                    [all, down]
                 })
             })
             .collect::<Vec<_>>()
@@ -403,22 +135,20 @@ pub fn veil(ink: &Ink, view: &View, z: Option<&[f32]>) -> Veil {
         let raw = &raw;
         par(n, |a, b| {
             for o in a..b {
-                unsafe { raw.set(o, c * parts.iter().map(|p| if p[k].is_empty() { 0.0 } else { p[k][o] }).sum::<f32>()) };
+                unsafe { raw.set(o, c * parts.iter().map(|p| p[k][o]).sum::<f32>()) };
             }
         });
         out
     };
     let c = ink.each * s * s;
-    let (above, below, down) = (sum(0, w * h, c), sum(1, w * h, c), sum(2, dw * dh, c * 0.25));
-    Veil { above, all: below, down }
+    Veil { all: sum(0, w * h, c), down: sum(1, dw * dh, c * 0.25) }
 }
 /// The whole picture, in linear light.
-pub fn picture(view: &View, seen: Option<&Seen>, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> {
+pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> {
     let (w, h) = (view.w, view.h);
     let s = view.scale();
     let px = w as f32 / 540.0;
     blur(&mut v.all, w, h, 0.55 * px);
-    blur(&mut v.above, w, h, 0.9 * px);
     let (dw, dh) = (w / 2, h / 2);
     blur(&mut v.down, dw, dh, 0.5 * px);
     for q in v.down.iter_mut() {
@@ -427,25 +157,6 @@ pub fn picture(view: &View, seen: Option<&Seen>, mut v: Veil, rings: &[Ring], sw
     let mut wideshade = v.down.clone();
     blur(&mut v.down, dw, dh, 0.005 * s * 0.5);
     blur(&mut wideshade, dw, dh, 0.055 * s * 0.5);
-    // Her shadow on the floor: sharp where she is near it, soft where she swims high.
-    let (mut near, mut round) = (vec![0.0f32; w * h], vec![0.0f32; w * h]);
-    if let Some(k) = seen {
-        for j in 0..h {
-            for i in 0..w {
-                let o = j * w + i;
-                if k.shade[o] > 0.0 {
-                    let z = k.z[o].max(0.0) * 0.72;
-                    let (x, y) = ((i as f32 + SUN[0] * z * s) as usize, (j as f32 + SUN[1] * z * s) as usize);
-                    if x < w && y < h {
-                        near[y * w + x] = near[y * w + x].max(k.shade[o]);
-                    }
-                }
-            }
-        }
-        round.copy_from_slice(&k.shade);
-        blur(&mut near, w, h, 0.007 * s);
-        blur(&mut round, w, h, 0.028 * s);
-    }
     let tables: Vec<(&Ring, Vec<f32>)> = rings.iter().filter(|r| r.age < 14.0).map(|r| (r, r.table())).collect();
     // The skin of the water: how it leans, and how it gathers the light.
     let skin = |x: f32, y: f32| {
@@ -505,30 +216,16 @@ pub fn picture(view: &View, seen: Option<&Seen>, mut v: Veil, rings: &[Ring], sw
                 let (x, y) = (i as f32 + 0.5 - g[0] * bend, j as f32 + 0.5 - g[1] * bend);
                 let gather = (1.0 / (1.0 + (0.11 * DEEP * lap).clamp(-0.25, 0.6))).min(1.30);
                 let fall = 1.0 - 0.10 * smooth(0.2, 1.5, ((wx - 0.25).powi(2) + (wy - 0.45).powi(2)).sqrt());
-                let (near, round) = (full(&near, x, y), full(&round, x, y));
                 let (d, soft) = (low(&v.down, x, y), low(&wideshade, x, y));
-                let (all, above) = (full(&v.all, x, y), full(&v.above, x, y));
+                let all = full(&v.all, x, y);
                 let mut c = [0.0f32; 3];
-                let body = if let Some(k) = seen {
-                    let (a, b) = ((x - 0.5).clamp(0.0, w as f32 - 1.01), (y - 0.5).clamp(0.0, h as f32 - 1.01));
-                    let (p, q) = (a as usize, b as usize);
-                    let (a, b) = (a - p as f32, b - q as f32);
-                    let o = q * w + p;
-                    [0, 1, 2, 3].map(|e| mix(mix(k.colour[o][e], k.colour[o + 1][e], a), mix(k.colour[o + w][e], k.colour[o + w + 1][e], a), b))
-                } else {
-                    [0.0; 4]
-                };
                 for e in 0..3 {
                     let t = |q: f32| (-INK[e] * q).exp();
-                    let sun = 0.62 * (1.0 - 0.80 * near) * gather * d.max(1e-9).powf(INK[e]);
-                    let sky = 0.38 * (1.0 - 0.55 * round) * soft.max(1e-9).powf(INK[e]);
+                    let sun = 0.62 * gather * d.max(1e-9).powf(INK[e]);
+                    let sky = 0.38 * soft.max(1e-9).powf(INK[e]);
                     let floor = [0.930, 0.925, 0.905][e] * (sun + sky) * fall;
                     let own = [0.0022, 0.0062, 0.0200][e];
-                    let mut r = floor * t(all) + own * (1.0 - t(all));
-                    // What lies over her dims the light on its way down and on its way up.
-                    let lit = body[e] * fall * (0.6 * t(above * 1.25) * mix(1.0, gather, 0.6) + 0.4 * t(above)) * t(above);
-                    r = r * (1.0 - body[3]) + lit + own * (1.0 - t(above)) * body[3];
-                    c[e] = r;
+                    c[e] = floor * t(all) + own * (1.0 - t(all));
                 }
                 let n = unit([-g[0], -g[1], 1.0]);
                 let m = shine(n) - shine([0.0, 0.0, 1.0]);

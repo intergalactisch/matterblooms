@@ -34,11 +34,8 @@ pub struct Koi {
     pub open: f32, // her breast fins: 1 spread, 0 along her body
     // How old she is; the story sets these.
     pub size: f32, // 1 is grown up
-    pub curl: f32, // 1 as she lay in the drop, round as in an egg; 0 stretched
     pub silk: f32, // how long her fins are, for her size
-    pub sun: f32,  // the red on her crown
-    pub egg: f32,  // how well the egg holds the ink that falls past it
-    pub firm: f32, // 0: she drifts with the water; 1: it has to go round her
+    pub firm: f32, // 0: she is not there yet, the water goes through her; 1: it has to go round her
     clock: f32,
 }
 fn add(a: V3, b: V3, k: f32) -> V3 {
@@ -91,7 +88,7 @@ impl Koi {
         let fin = |kind: u8, side: f32, rays: usize, nodes: usize| Fin { rays, nodes, at: vec![], was: vec![], kind, side };
         let mut k = Koi {
             at, z, way, speed: 0.0, beat: 0.0, power: 0.0, rate: 0.5, turn,
-            spine: vec![], side: vec![], flow: vec![], open: 1.0, clock: 0.0, size: 1.0, curl: 0.0, silk: 1.0, sun: 1.0, egg: 0.0, firm: 1.0,
+            spine: vec![], side: vec![], flow: vec![], open: 1.0, clock: 0.0, size: 1.0, silk: 1.0, firm: 1.0,
             fins: vec![fin(3, -1.0, 7, 7), fin(3, 1.0, 7, 7), fin(2, -1.0, 11, 9), fin(2, 1.0, 11, 9), fin(0, 0.0, 19, 15), fin(1, 0.0, 15, 7)],
         };
         k.shape(1.0);
@@ -108,7 +105,7 @@ impl Koi {
             let mut p = vec![[0.0f32; 2]];
             for i in 1..N {
                 let s = (i as f32 - 0.5) / (N - 1) as f32;
-                let mut a = -arc * self.long() * (s - 0.35) * (0.55 + 0.6 * s) - self.curl * 6.0 * (s - 0.35) * (0.7 + 0.45 * s);
+                let mut a = -arc * self.long() * (s - 0.35) * (0.55 + 0.6 * s);
                 if wave {
                     a += self.power * (0.05 + 0.16 * s + 0.5 * s * s) * (TAU * (s / 1.05 - self.beat)).cos();
                 }
@@ -171,10 +168,10 @@ impl Koi {
             self.silk(dt * 0.5, Some(water));
         }
     }
-    /// Root, direction at the root and length of a ray of a fin: a bud while she is curled.
+    /// Root, direction at the root and length of a ray of a fin.
     fn ray(&self, f: &Fin, r: usize) -> (V3, V3, f32) {
         let (root, d, l) = self.grown(f, r);
-        (root, d, l * mix(1.0, 0.2, smooth(0.0, 0.8, self.curl)) * [self.silk, 1.0, 0.45 + 0.55 * self.silk, 0.2 + 0.8 * self.silk][f.kind as usize])
+        (root, d, l * [self.silk, 1.0, 0.45 + 0.55 * self.silk, 0.2 + 0.8 * self.silk][f.kind as usize])
     }
     fn grown(&self, f: &Fin, r: usize) -> (V3, V3, f32) {
         let u = r as f32 / (f.rays - 1) as f32;
@@ -293,24 +290,6 @@ impl Koi {
     pub fn stir(&self, w: &mut Water, dt: f32) {
         let (n, c, o) = (w.n, w.cell, w.origin);
         let hard = 0.8 * self.firm;
-        // Curled up she lies in an egg: round, and the ink slips past it.
-        let egg = self.egg * smooth(0.45, 0.75, self.curl);
-        if egg > 0.0 {
-            let mid = [self.at[0], self.at[1], self.z];
-            let r = 0.085 * self.size + c;
-            let span = [0, 1, 2].map(|a| ((((mid[a] - r - o[a]) / c).floor().max(1.0)) as usize, (((mid[a] + r - o[a]) / c).ceil().max(1.0) as usize).min(n[a] - 1)));
-            for k in span[2].0..span[2].1 {
-                for j in span[1].0..span[1].1 {
-                    for q in span[0].0..span[0].1 {
-                        let d = len([o[0] + (q as f32 + 0.5) * c - mid[0], o[1] + (j as f32 + 0.5) * c - mid[1], (k as f32 + 0.5) * c - mid[2]]);
-                        let m = egg * ((r - d) / c).clamp(0.0, 1.0);
-                        for a in 0..3 {
-                            w.vel[a][q + n[0] * (j + n[1] * k)] *= 1.0 - m;
-                        }
-                    }
-                }
-            }
-        }
         for i in 0..N {
             let s = i as f32 / (N - 1) as f32;
             let (rw, rh) = (self.wide(s).max(c * 0.9), self.high(s).max(c));

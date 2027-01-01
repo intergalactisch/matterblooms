@@ -1,12 +1,12 @@
-// The koi of ink. Nothing here is drawn by hand: a drop falls in a white basin, the ink runs as ink does,
-// and round her, who lay there all along.
+// The koi of ink. Nothing here is drawn by hand: drops fall in a white basin, they spread as ink does,
+// and the stain they make draws together into a koi, grain by grain the same ink.
 // rustc -O -C target-cpu=native koi.rs && ./koi out.mp4|out%.ppm [wide] [grains] [from] [to] [only every nth]
 #[path = "../../../lib/rust/tools.rs"]
 mod tools;
-mod blot;
 mod film;
 mod fish;
 mod fluid;
+mod her;
 mod light;
 fn main() {
     film::run();

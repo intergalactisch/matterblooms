@@ -1,12 +1,11 @@
 # koi: built piece by piece, vertical, silent
-What the music follows. Seconds in the film; `films/koi/water/film.rs` leads. The first ten seconds are made anew; what comes after them still has the course of the version before, and is made once the user has said yes to these.
+What the music follows. Seconds in the film; `films/koi/water/film.rs` leads. Only the first ten seconds exist; the rest is made piece by piece, each after the user's yes.
 
 | Second | What happens |
 |---|---|
 | 0.0 | Close by: one black drop hangs over white water |
 | **0.8** | It touches the water; rings run out |
-| 1.6-2.4 | The drop opens into petals, and at its heart something is white: she, round as in an egg |
-| 2.6, 3.1 | She stirs, twice |
-| 3.5-5.9 | She stretches; her fins unfold |
-| 7.0 | Her first stroke |
-| 8.0-10 | She swims her first bend, inside the flower that is her water |
+| 1.2-2.5 | The drop tears open into a stain, its edge thin, its heart dark |
+| 2.5-4.5 | Something draws the heart together: first a head, then a back |
+| 4.7 | Her first stroke, while her tail is still running in |
+| 5-10 | The last of the stain fades; she swims her first bend, all of the same ink |
