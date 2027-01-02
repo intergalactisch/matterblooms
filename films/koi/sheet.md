@@ -18,6 +18,6 @@ The code: https://github.com/intergalactisch/matterblooms/tree/main/films/koi
 
 **Bet:** `end-where-it-begins`: the average view lasts longer, as a share of the film, than that of the whale, since the last picture runs into the first
 
-**Placed:** not yet
+**Placed:** YouTube, public since 2 January 2027, https://www.youtube.com/watch?v=HxECUR-WnJY
 
 **Numbers:** none yet
