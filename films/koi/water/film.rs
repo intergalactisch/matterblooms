@@ -129,10 +129,12 @@ pub fn run() {
     let a: Vec<String> = std::env::args().collect();
     let arg = |i: usize, d: f32| a.get(i).map_or(d, |v| v.parse().unwrap());
     let env = |n: &str| std::env::var(n).ok();
-    let (w, grains, from, to, every) = (arg(2, 540.0) as usize, arg(3, 3e6), arg(4, 0.0), arg(5, LONG), arg(6, 1.0) as usize);
+    let w = arg(2, 540.0) as usize;
+    // A picture twice as wide needs twice the grains: it is softened over as large a part of the basin.
+    let (grains, from, to, every) = (arg(3, 3e6 * w as f32 / 540.0), arg(4, 0.0), arg(5, LONG), arg(6, 1.0) as usize);
     let h = (w * 16 / 9 + 1) / 2 * 2;
-    // GRID: how many cells deep the water is; 40 for the film, 24 to try something.
-    let deep: usize = env("GRID").map_or(40, |v| v.parse().unwrap());
+    // GRID: how many cells deep the water is; 32 for the film, 24 to try something.
+    let deep: usize = env("GRID").map_or(32, |v| v.parse().unwrap());
     let cell = DEEP / deep as f32;
     let n = [(1.06 / cell / 32.0).round() as usize * 32, (1.84 / cell / 32.0).round() as usize * 32, deep];
     let origin = [0.5 - 0.5 * n[0] as f32 * cell, 0.8889 - 0.5 * n[1] as f32 * cell, 0.0];

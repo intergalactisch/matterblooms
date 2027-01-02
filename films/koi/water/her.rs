@@ -21,6 +21,7 @@ fn eddy(x: f32, y: f32, clock: f32) -> [f32; 2] {
         [v[0] + c * w[1] * 0.6, v[1] - c * w[0] * 0.6]
     })
 }
+const FINE: usize = 1500; // in so many steps her ink is laid along her: fewer show as stripes
 /// Her shape at this moment, as places for grains of ink.
 pub struct Ghost<'a> {
     k: &'a Koi,
@@ -31,9 +32,9 @@ pub struct Ghost<'a> {
 impl<'a> Ghost<'a> {
     pub fn new(k: &'a Koi, clock: f32) -> Self {
         // Where along her the ink lies: as much as she is thick there.
-        let mut sum = vec![0.0f32; N + 1];
-        for i in 0..N {
-            let u = (i as f32 + 0.5) / N as f32;
+        let mut sum = vec![0.0f32; FINE + 1];
+        for i in 0..FINE {
+            let u = (i as f32 + 0.5) / FINE as f32;
             sum[i + 1] = sum[i] + (k.wide(u) * k.high(u)).powf(0.8);
         }
         // Ink has no folds as sharp as cloth can have: every part of a fin lies between its neighbours.
@@ -62,13 +63,14 @@ impl<'a> Ghost<'a> {
             [p[0] + e[0] * much * b, p[1] + e[1] * much * b, p[2]]
         };
         if r(6) < BODY {
-            let want = r(0) * self.sum[N];
-            let i = self.sum.partition_point(|x| *x < want).clamp(1, N) - 1;
-            let u = (i as f32 + r(5)) / N as f32;
+            let want = r(0) * self.sum[FINE];
+            let i = self.sum.partition_point(|x| *x < want).clamp(1, FINE) - 1;
+            let u = (i as f32 + r(5)) / FINE as f32;
             let x = u * (N - 1) as f32;
             let (p, q) = (k.spine[x as usize], k.spine[(x as usize + 1).min(N - 1)]);
             let f = x.fract();
-            let side = k.side[x as usize];
+            // Across her turns as smoothly as along her, or every joint shows as a stripe.
+            let side = [0, 1].map(|e| mix(k.side[x as usize][e], k.side[(x as usize + 1).min(N - 1)][e], f));
             let (a, d) = (TAU * r(1), r(2).sqrt());
             // Her edge is no line: it gives and takes, and some grains wander off.
             let give = 1.0 + 0.12 * noise(u * 9.0 + 3.0, a.sin() * 2.0 + clock * 0.25) + 0.15 * bleed(r(3), r(4)) * smooth(0.2, 1.0, d);
