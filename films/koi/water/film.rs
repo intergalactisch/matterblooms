@@ -21,7 +21,7 @@ const DROPS: [[f32; 4]; 4] = [
 const START: [f32; 2] = [0.50, 0.86];
 const TRAIL: f32 = 5.6; // she begins to colour the water
 const LAST: [f32; 2] = [43.0, 49.0]; // she lets go, and is one with the water
-const BACK: [f32; 2] = [48.4, 58.6]; // we draw back out of the dark, and it is a drop
+const BACK: [f32; 2] = [46.7, 58.6]; // we draw back out of the dark, and it is a drop
 const DARK: f32 = 760.0; // how much light the ink of a drop takes
 /// How fast time goes: the first drop falls slowly, as we would see it with our breath held.
 fn pace(t: f32) -> f32 {
@@ -89,7 +89,7 @@ fn back(pic: &mut [V3], t: f32, w: usize, h: usize, clock: f32) {
     let [_, size, x, y] = DROPS[0];
     let aside = 0.15 * size * (1.0 - q);
     let view = View { mid: [x + aside, y + aside], wide: 0.010 * (0.066f32 / 0.010).powf(q), w, h };
-    let none = Ink { at: vec![], mass: vec![], hers: vec![], each: 1.0 };
+    let none = Ink { at: vec![], mass: vec![], violet: vec![], hers: vec![], each: 1.0 };
     let mut out = picture(&view, veil(&none, &view), &[], clock);
     let up = hangs(FIRST);
     ball(&mut out, &view, [x, y], size * (1.0 + 0.5 * up), up, 0.02 * ((t - LONG) * 7.0 - 7.0 * FIRST).sin());
@@ -151,7 +151,7 @@ pub fn run() {
     water.press(8);
     // The first drops are of the finest grains: she will be made of them.
     let total: f32 = DROPS.iter().map(|d| d[1].powi(3)).sum();
-    let mut ink = Ink { at: vec![], each: DARK * 4.19 * total / grains, mass: vec![], hers: vec![] };
+    let mut ink = Ink { at: vec![], each: DARK * 4.19 * total / grains, mass: vec![], violet: vec![], hers: vec![] };
     let mut koi = Koi::new(START, 0.06, -1.9, 0.0);
     let mut her = Her::nobody();
     let mut clock = 0.0f32;
@@ -174,8 +174,9 @@ pub fn run() {
         water.vel = [next(), next(), next()];
         ink.at = next().chunks_exact(3).map(|p| [p[0], p[1], p[2]]).collect();
         ink.mass = next();
+        ink.violet = next();
         ink.hers = her.mark(ink.at.len());
-        trail.load([next(), next(), next(), next(), next()]);
+        trail.load([next(), next(), next(), next(), next(), next()]);
     }
     let mut out = Out::new(&a[1], [w, h], RATE / every as f32);
     let started = std::time::Instant::now();
@@ -183,7 +184,7 @@ pub fn run() {
         if state.is_some() && go != Some(f) && keeps.contains(&f) {
             let [a, b, c] = &water.vel;
             let t = trail.save();
-            keep(&name(f), &[&[clock, goal as f32], &koi.save(), &her.save(), a, b, c, ink.at.as_flattened(), &ink.mass, &t[0], &t[1], &t[2], &t[3], &t[4]]);
+            keep(&name(f), &[&[clock, goal as f32], &koi.save(), &her.save(), a, b, c, ink.at.as_flattened(), &ink.mass, &ink.violet, &t[0], &t[1], &t[2], &t[3], &t[4], &t[5]]);
         }
         let t = f as f32 / RATE;
         let dt = pace(t) / RATE;
@@ -206,6 +207,8 @@ pub fn run() {
                 // The basin is shallow: a drop spreads over its floor.
                 ink.at[i] = [x + r * a.cos(), y + r * a.sin(), 0.02 + 0.02 * chance(id, 5)];
                 ink.mass[i] = 1.0;
+                // Its finest grains, which run ahead, are of the violet dye.
+                ink.violet[i] = (chance(i, 3) > 0.62) as u8 as f32;
             }
             springs.push(Spring { at: [*x, *y], size: *size, age: 0.0, from, to: ink.at.len() });
             rings.push(Ring { at: [*x, *y], size: size * 0.8, age: 0.04, tall: size * 0.9 });

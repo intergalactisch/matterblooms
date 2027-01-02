@@ -12,6 +12,7 @@ fn some(big: bool, n: usize, f: impl Fn(usize, usize) + Sync) {
 pub struct Ink {
     pub at: Vec<V3>,
     pub mass: Vec<f32>, // how much ink each holds, in grains of the first drops
+    pub violet: Vec<f32>, // 1 for a grain of its violet dye, 0 for one of its turquoise; together they are blue
     pub hers: Vec<bool>, // these are bound in her
     pub each: f32, // the ink of a grain of mass 1
 }
@@ -21,6 +22,7 @@ impl Ink {
         let n = self.at.len() + many;
         self.at.resize(n, GONE);
         self.mass.resize(n, 0.0);
+        self.violet.resize(n, 0.0);
         self.hers.resize(n, false);
     }
 }

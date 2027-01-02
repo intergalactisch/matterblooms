@@ -20,6 +20,7 @@ pub struct Trail {
     press: Vec<f32>,
     flow: [Vec<f32>; 2],
     water: Vec<f32>,             // the dissolved ink one looks through
+    violet: Vec<f32>,            // and how much of it is violet
     wells: Vec<([f32; 2], f32)>, // where she was, and when
     per: usize,                  // grains a picture
     from: usize,                 // her trail's grains, a ring of them
@@ -43,17 +44,17 @@ impl Trail {
             (fbm(x * 42.0 + 3.0, y * 42.0, 4) + 1.6 * fbm(x * 110.0, y * 110.0 + 7.0, 2)).exp()
         }).collect();
         let none = || vec![0.0f32; W * H];
-        Trail { ease, been: none(), press: none(), flow: [none(), none()], water: none(), wells: vec![], per, from: 0, head: 0 }
+        Trail { ease, been: none(), press: none(), flow: [none(), none()], water: none(), violet: none(), wells: vec![], per, from: 0, head: 0 }
     }
-    pub fn save(&self) -> [Vec<f32>; 5] {
+    pub fn save(&self) -> [Vec<f32>; 6] {
         let wells = self.wells.iter().flat_map(|w| [w.0[0], w.0[1], w.1]).collect();
-        [vec![self.from as f32, self.head as f32], wells, self.been.clone(), self.press.clone(), self.water.clone()]
+        [vec![self.from as f32, self.head as f32], wells, self.been.clone(), self.press.clone(), self.water.clone(), self.violet.clone()]
     }
-    pub fn load(&mut self, v: [Vec<f32>; 5]) {
-        let [n, wells, been, press, water] = v;
+    pub fn load(&mut self, v: [Vec<f32>; 6]) {
+        let [n, wells, been, press, water, violet] = v;
         (self.from, self.head) = (n[0] as usize, n[1] as usize);
         self.wells = wells.chunks_exact(3).map(|c| ([c[0], c[1]], c[2])).collect();
-        (self.been, self.press, self.water) = (been, press, water);
+        (self.been, self.press, self.water, self.violet) = (been, press, water, violet);
     }
     /// What a grain holds goes over into the water.
     fn solve(&mut self, ink: &mut Ink, i: usize) {
@@ -67,6 +68,7 @@ impl Trail {
         let m = ink.mass[i] * ink.each / (CELL * CELL);
         for (o, part) in [(o, (1.0 - f) * (1.0 - g)), (o + 1, f * (1.0 - g)), (o + W, (1.0 - f) * g), (o + W + 1, f * g)] {
             self.water[o] += m * part;
+            self.violet[o] += m * part * ink.violet[i];
         }
         ink.at[i] = GONE;
     }
@@ -79,6 +81,10 @@ impl Trail {
         }
         let mass = more * (W * H) as f32 * CELL * CELL / (self.per as f32 * ink.each);
         let ghost = Ghost::new(k, clock);
+        // One side of her tail gives off more violet, the other more turquoise, and that wanders.
+        let (end, last) = (k.spine[N - 1], k.spine[N - 8]);
+        let back = [end[0] - last[0], end[1] - last[1]];
+        let wander = 0.20 * (clock * 0.55).sin() + 0.10 * (clock * 1.3).sin();
         let mut id = f * 800_000 + 77;
         for _ in 0..self.per {
             let i = self.from + self.head;
@@ -94,6 +100,8 @@ impl Trail {
             let off = |q: usize| 0.014 * (chance(id * 3 + 1, q) - 0.5);
             ink.at[i] = [p[0] + off(1), p[1] + off(2), (p[2] + off(3)).max(0.012)];
             ink.mass[i] = mass;
+            let side = (back[0] * (p[1] - end[1]) - back[1] * (p[0] - end[0])) / back[0].hypot(back[1]) / k.long();
+            ink.violet[i] = (smooth(-0.22, 0.22, side + wander) > chance(id, 9)) as u8 as f32;
             self.head = (self.head + 1) % (self.per * STAY);
         }
         for s in [0.5, 0.95] {
@@ -174,38 +182,44 @@ impl Trail {
                 unsafe { raw.set(i, [q[0] + lag * w[0] * dt + r * a.cos(), q[1] + lag * w[1] * dt + r * a.sin(), q[2]]) };
             }
         });
-        let old = self.water.clone();
-        let raw = Raw(self.water.as_mut_ptr());
-        let raw = &raw;
-        par(H, |a, b| {
-            for o in a * W..b * W {
-                let (i, j) = ((o % W) as f32, (o / W) as f32);
-                let m = water.at([CORNER[0] + (i + 0.5) * CELL, CORNER[1] + (j + 0.5) * CELL, 0.06]);
-                let (x, y) = (i - dt * (m[0] + 0.5 * u[o]) / CELL, j - dt * (m[1] + 0.5 * v[o]) / CELL);
-                unsafe { raw.set(o, at(&old, x, y)) };
-            }
-        });
+        for field in [&mut self.water, &mut self.violet] {
+            let old = field.clone();
+            let raw = Raw(field.as_mut_ptr());
+            let raw = &raw;
+            par(H, |a, b| {
+                for o in a * W..b * W {
+                    let (i, j) = ((o % W) as f32, (o / W) as f32);
+                    let m = water.at([CORNER[0] + (i + 0.5) * CELL, CORNER[1] + (j + 0.5) * CELL, 0.06]);
+                    let (x, y) = (i - dt * (m[0] + 0.5 * u[o]) / CELL, j - dt * (m[1] + 0.5 * v[o]) / CELL);
+                    unsafe { raw.set(o, at(&old, x, y)) };
+                }
+            });
+        }
     }
     /// Evens the dissolved ink out, a little always and more by `even`; lets it grow into the clear water around it by
     /// `creep`, and everywhere by `all`.
     pub fn spread(&mut self, creep: f32, all: f32, even: f32) {
-        let mut near = self.water.clone();
-        blur(&mut near, W, H, 1.6);
-        let mut far = vec![];
-        if creep > 0.0 {
-            far = self.water.clone();
-            blur(&mut far, W, H, 34.0);
-        }
-        for (o, q) in self.water.iter_mut().enumerate() {
-            *q = mix(*q, near[o], 0.06 + even) + all;
-            if creep > 0.0 {
-                *q += creep * far[o] * (1.0 - *q / 7.0).max(0.0);
+        let soft = |f: &[f32], wide: f32| {
+            let mut f = f.to_vec();
+            blur(&mut f, W, H, wide);
+            f
+        };
+        let near = [soft(&self.water, 1.6), soft(&self.violet, 1.6)];
+        let far = (creep > 0.0).then(|| [soft(&self.water, 34.0), soft(&self.violet, 34.0)]);
+        for (o, (q, v)) in self.water.iter_mut().zip(&mut self.violet).enumerate() {
+            *q = mix(*q, near[0][o], 0.06 + even);
+            *v = mix(*v, near[1][o], 0.06 + even);
+            // What comes from afar brings both its dyes.
+            if let Some(far) = &far {
+                let more = all + creep * far[0][o] * (1.0 - *q / 7.0).max(0.0);
+                *q += more;
+                *v += more * far[1][o] / far[0][o].max(1e-6);
             }
         }
     }
     /// Lays the dissolved ink over what is seen, and over the light that comes in.
     pub fn add(&self, v: &mut Veil, view: &View) {
-        for (f, wide, k) in [(&mut v.all, view.w, 1.0f32), (&mut v.down, view.w / 2, 2.0)] {
+        for (f, wide, k, ink) in [(&mut v.all, view.w, 1.0f32, &self.water), (&mut v.violet, view.w, 1.0, &self.violet), (&mut v.down, view.w / 2, 2.0, &self.water)] {
             let raw = Raw(f.as_mut_ptr());
             let raw = &raw;
             par(f.len(), |a, b| {
@@ -213,7 +227,7 @@ impl Trail {
                     let p = [(o % wide, view.w, view.mid[0]), (o / wide, view.h, view.mid[1])].map(|(i, n, m)| m + ((i as f32 + 0.5) * k - 0.5 * n as f32) / view.scale());
                     let [x, y] = cell(p[0], p[1]);
                     // The light comes in from a whole sky, so the shade of a mist is half as deep.
-                    unsafe { raw.set(o, raw.get(o) + at(&self.water, x - 0.5, y - 0.5) / k) };
+                    unsafe { raw.set(o, raw.get(o) + at(ink, x - 0.5, y - 0.5) / k) };
                 }
             });
         }

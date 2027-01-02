@@ -5,6 +5,9 @@ use crate::tools::*;
 pub const DEEP: f32 = 0.1875;
 pub const SUN: [f32; 2] = [0.42, 0.50]; // how far light goes aside for each step down
 pub const INK: V3 = [2.05, 1.38, 0.80]; // what ink takes of red, green and blue: thin it is blue, thick it is black
+// It is a mixture of two dyes. Where it is thin and they have drifted apart, each shows its own colour.
+const TURQUOISE: V3 = [2.10, 0.66, 0.60];
+const VIOLET: V3 = [0.85, 1.75, 0.50];
 
 pub struct View {
     pub mid: [f32; 2],
@@ -88,6 +91,7 @@ pub fn shine(n: V3) -> f32 {
 /// Ink between the eye and the floor, and ink between the light and the floor.
 pub struct Veil {
     pub all: Vec<f32>,
+    pub violet: Vec<f32>, // how much of it is the violet dye
     pub down: Vec<f32>,
 }
 pub fn veil(ink: &Ink, view: &View) -> Veil {
@@ -95,12 +99,12 @@ pub fn veil(ink: &Ink, view: &View) -> Veil {
     let s = view.scale();
     let (dw, dh) = (w / 2, h / 2);
     let chunk = ink.at.len().div_ceil(THREADS).max(1);
-    let parts: Vec<[Vec<f32>; 2]> = std::thread::scope(|t| {
+    let parts: Vec<[Vec<f32>; 3]> = std::thread::scope(|t| {
         ink.at.chunks(chunk)
             .enumerate()
             .map(|(part, c)| {
                 t.spawn(move || {
-                    let (mut all, mut down) = (vec![0.0f32; w * h], vec![0.0f32; dw * dh]);
+                    let (mut all, mut violet, mut down) = (vec![0.0f32; w * h], vec![0.0f32; w * h], vec![0.0f32; dw * dh]);
                     let drop = |f: &mut [f32], w: usize, h: usize, p: [f32; 2], m: f32| {
                         let (x, y) = (p[0] - 0.5, p[1] - 0.5);
                         if x < 0.0 || y < 0.0 || x >= w as f32 - 1.0 || y >= h as f32 - 1.0 {
@@ -118,10 +122,13 @@ pub fn veil(ink: &Ink, view: &View) -> Veil {
                         let m = ink.mass[part * chunk + i];
                         let q = view.to(p[0], p[1]);
                         drop(&mut all, w, h, q, m);
+                        if ink.violet[part * chunk + i] > 0.0 {
+                            drop(&mut violet, w, h, q, m);
+                        }
                         let g = view.to(p[0] + SUN[0] * p[2], p[1] + SUN[1] * p[2]);
                         drop(&mut down, dw, dh, [g[0] * 0.5, g[1] * 0.5], m);
                     }
-                    [all, down]
+                    [all, violet, down]
                 })
             })
             .collect::<Vec<_>>()
@@ -141,7 +148,7 @@ pub fn veil(ink: &Ink, view: &View) -> Veil {
         out
     };
     let c = ink.each * s * s;
-    Veil { all: sum(0, w * h, c), down: sum(1, dw * dh, c * 0.25) }
+    Veil { all: sum(0, w * h, c), violet: sum(1, w * h, c), down: sum(2, dw * dh, c * 0.25) }
 }
 /// The whole picture, in linear light.
 pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> {
@@ -149,6 +156,7 @@ pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> 
     let s = view.scale();
     let px = w as f32 / 540.0;
     blur(&mut v.all, w, h, 0.55 * px);
+    blur(&mut v.violet, w, h, 0.55 * px);
     let (dw, dh) = (w / 2, h / 2);
     blur(&mut v.down, dw, dh, 0.5 * px);
     for q in v.down.iter_mut() {
@@ -218,14 +226,17 @@ pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> 
                 let fall = 1.0 - 0.10 * smooth(0.2, 1.5, ((wx - 0.25).powi(2) + (wy - 0.45).powi(2)).sqrt());
                 let (d, soft) = (low(&v.down, x, y), low(&wideshade, x, y));
                 let all = full(&v.all, x, y);
+                let share = full(&v.violet, x, y) / all.max(1e-3);
+                let (apart, whole) = ([smooth(0.42, 0.12, share), smooth(0.45, 0.85, share)], smooth(0.1, 2.0, all));
                 let mut c = [0.0f32; 3];
                 for e in 0..3 {
-                    let t = |q: f32| (-INK[e] * q).exp();
+                    let dye = mix(mix(INK[e], TURQUOISE[e], apart[0]), VIOLET[e], apart[1]);
+                    let t = (-mix(dye, INK[e], whole) * all).exp();
                     let sun = 0.62 * gather * d.max(1e-9).powf(INK[e]);
                     let sky = 0.38 * soft.max(1e-9).powf(INK[e]);
                     let floor = [0.930, 0.925, 0.905][e] * (sun + sky) * fall;
                     let own = [0.0022, 0.0062, 0.0200][e];
-                    c[e] = floor * t(all) + own * (1.0 - t(all));
+                    c[e] = floor * t + own * (1.0 - t);
                 }
                 let n = unit([-g[0], -g[1], 1.0]);
                 let m = shine(n) - shine([0.0, 0.0, 1.0]);

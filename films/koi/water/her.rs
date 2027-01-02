@@ -131,9 +131,9 @@ impl Her {
     pub fn call(&mut self, ink: &mut Ink, share: f32, k: &Koi, t: f32, clock: f32) {
         let many = (ink.at.len() as f32 * share) as usize;
         let far = |i: usize, p: &V3| (p[0] - k.at[0]).hypot(p[1] - k.at[1]) * (0.7 + 0.6 * chance(i, 7));
-        let mut all: Vec<(f32, V3)> = ink.at.iter().enumerate().map(|(i, p)| (far(i, p), *p)).collect();
+        let mut all: Vec<(f32, V3, f32)> = ink.at.iter().zip(&ink.violet).enumerate().map(|(i, (p, v))| (far(i, p), *p, *v)).collect();
         all.select_nth_unstable_by(many, |a, b| a.0.total_cmp(&b.0));
-        ink.at.iter_mut().zip(&all).for_each(|(p, q)| *p = q.1);
+        ink.at.iter_mut().zip(&mut ink.violet).zip(&all).for_each(|((p, v), q)| (*p, *v) = (q.1, q.2));
         ink.hers[..many].fill(true);
         let ghost = Ghost::new(k, clock);
         let mut mine: Vec<(u32, V3)> = (0..many).map(|i| (i as u32, ink.at[i])).collect();
