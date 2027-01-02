@@ -1,9 +1,10 @@
 #!/bin/bash
-# film.sh <name> [wide]: renders films/<name>/<name>.mjs into films/out/ at 30 pictures a second (bloei in six parts at once at its own rate), puts music/<name>.flac under it when it is there,
+# film.sh <name> [wide]: renders films/<name>/<name>.mjs into films/out/ at 30 pictures a second (bloei in six parts at once at its own rate), or films/<name>/*/<name>.rs, which goes from one moment to the next, in one go; puts music/<name>.flac under it when it is there,
 # and leaves <name>.upload.mp4 (sharp, for the channels) and <name>.small.mp4 (about 23 MB, for looking).
 set -eu
 cd "$(dirname "$0")/.."; n=$1; f=films/$n/$n.mjs; w=${2:-1080}; export FFMPEG=${FFMPEG:-ffmpeg}; mkdir -p films/out; o=films/out/$n
-if grep -q 'lib/draw.mjs' $f; then parts=0; RATE=30 nice -n 8 node $f $o-0.mp4 $w
+if [ ! -f $f ]; then parts=0; ls films/$n/*/$n.rs >/dev/null; rustc --edition 2021 -O -C target-cpu=native films/$n/*/$n.rs -o $o.bin; nice -n 8 $o.bin $o-0.mp4 $w; rm $o.bin
+elif grep -q 'lib/draw.mjs' $f; then parts=0; RATE=30 nice -n 8 node $f $o-0.mp4 $w
 else parts='0 1 2 3 4 5'; t=$(TELL=only node $f x | sed 's/.*frames"://; s/}//'); pids=()
 for k in 0 1 2 3 4 5; do nice -n 8 node $f $o-$k.mp4 $w $((k*t/6)) $(((k+1)*t/6)) & pids+=($!); done
 for p in "${pids[@]}"; do wait $p; done; fi
