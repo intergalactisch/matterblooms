@@ -12,6 +12,7 @@ A film is delivered when all of this is there and the user has seen it. Everythi
 | Hashtags | Three to five, the best three first: YouTube shows three, Instagram takes five. |
 | Bet | One lesson from `docs/guides/shorts.md` this film tests, and the number that would speak for it. Written before the film is placed. |
 | Label for AI | On, for the music, on every channel. The description says the music was made with AI and the pictures were drawn by code. |
+| Made for kids | No, for every film: the user's standing answer (2 January 2027). Hand in `made_for_kids: false` and don't ask again. Only a film that is made for children on purpose is put to the user. |
 
 **Three sets to choose from:** cover, title and description belong together and carry one reading of the film. Make three sets with three different readings, show them side by side in the conversation, and say which one you advise and why. The user picks; the card for the channel is made with that set.
 
