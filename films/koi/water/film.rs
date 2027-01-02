@@ -22,6 +22,7 @@ const START: [f32; 2] = [0.50, 0.86];
 const TRAIL: f32 = 5.6; // she begins to colour the water
 const LAST: [f32; 2] = [43.0, 49.0]; // she lets go, and is one with the water
 const BACK: [f32; 2] = [46.7, 58.6]; // we draw back out of the dark, and it is a drop
+const FADE: f32 = 1.6; // so long one dark takes to become the other
 const DARK: f32 = 760.0; // how much light the ink of a drop takes
 /// How fast time goes: the first drop falls slowly, as we would see it with our breath held.
 fn pace(t: f32) -> f32 {
@@ -93,7 +94,7 @@ fn back(pic: &mut [V3], t: f32, w: usize, h: usize, clock: f32) {
     let mut out = picture(&view, veil(&none, &view), &[], clock);
     let up = hangs(FIRST);
     ball(&mut out, &view, [x, y], size * (1.0 + 0.5 * up), up, 0.02 * ((t - LONG) * 7.0 - 7.0 * FIRST).sin());
-    let on = smooth(BACK[0], BACK[0] + 1.6, t);
+    let on = smooth(BACK[0], BACK[0] + FADE, t);
     for (a, b) in pic.iter_mut().zip(&out) {
         *a = [0, 1, 2].map(|e| mix(a[e], b[e], on));
     }
@@ -212,6 +213,15 @@ pub fn run() {
             }
             springs.push(Spring { at: [*x, *y], size: *size, age: 0.0, from, to: ink.at.len() });
             rings.push(Ring { at: [*x, *y], size: size * 0.8, age: 0.04, tall: size * 0.9 });
+        }
+        if t > BACK[0] + FADE {
+            // From here only the drop is seen: the water may rest.
+            if t >= from && f % every == 0 {
+                let mut pic = vec![[0.0; 3]; w * h];
+                back(&mut pic, t, w, h, clock);
+                out.show(t, &pic);
+            }
+            continue;
         }
         age(t, &mut koi);
         let (power, turn, z) = wish(&mut goal, t, clock, &koi);
