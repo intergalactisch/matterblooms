@@ -2,8 +2,9 @@
 // dissolved, when the water itself has its colour. Nothing of it fades: she makes the water darker and darker.
 use crate::fish::{Koi, N};
 use crate::fluid::{gone, Ink, Water, GONE};
-use crate::her::Ghost;
+use crate::her::{Ghost, FULL};
 use crate::light::{Veil, View};
+use crate::stain::{seep, RATIO};
 use crate::tools::*;
 use std::f32::consts::TAU;
 
@@ -12,13 +13,11 @@ const W: usize = 360;
 const H: usize = 624;
 const CORNER: [f32; 2] = [0.5 - 0.5 * W as f32 * CELL, 0.8889 - 0.5 * H as f32 * CELL];
 const STAY: usize = 200; // pictures in which a grain is surely dissolved
-const RATIO: f32 = 30.0; // how much easier ink flows where ink has been
 
 pub struct Trail {
     ease: Vec<f32>,
     been: Vec<f32>,
     press: Vec<f32>,
-    flow: [Vec<f32>; 2],
     water: Vec<f32>,             // the dissolved ink one looks through
     violet: Vec<f32>,            // and how much of it is violet
     wells: Vec<([f32; 2], f32)>, // where she was, and when
@@ -26,16 +25,8 @@ pub struct Trail {
     from: usize,                 // her trail's grains, a ring of them
     head: usize,
 }
-fn both(a: f32, b: f32) -> f32 {
-    2.0 * a * b / (a + b)
-}
 fn cell(x: f32, y: f32) -> [f32; 2] {
     [(x - CORNER[0]) / CELL, (y - CORNER[1]) / CELL]
-}
-fn at(f: &[f32], x: f32, y: f32) -> f32 {
-    let (x, y) = (x.clamp(0.0, W as f32 - 1.01), y.clamp(0.0, H as f32 - 1.01));
-    let o = x as usize + W * y as usize;
-    mix(mix(f[o], f[o + 1], x.fract()), mix(f[o + W], f[o + W + 1], x.fract()), y.fract())
 }
 impl Trail {
     pub fn new(per: usize) -> Self {
@@ -44,7 +35,7 @@ impl Trail {
             (fbm(x * 42.0 + 3.0, y * 42.0, 4) + 1.6 * fbm(x * 110.0, y * 110.0 + 7.0, 2)).exp()
         }).collect();
         let none = || vec![0.0f32; W * H];
-        Trail { ease, been: none(), press: none(), flow: [none(), none()], water: none(), violet: none(), wells: vec![], per, from: 0, head: 0 }
+        Trail { ease, been: none(), press: none(), water: none(), violet: none(), wells: vec![], per, from: 0, head: 0 }
     }
     pub fn save(&self) -> [Vec<f32>; 6] {
         let wells = self.wells.iter().flat_map(|w| [w.0[0], w.0[1], w.1]).collect();
@@ -93,7 +84,7 @@ impl Trail {
                 id += 1;
                 let (p, m, _) = ghost.grain(id);
                 let behind = (p[0] - k.spine[0][0]).hypot(p[1] - k.spine[0][1]) / k.long();
-                if m > chance(id, 7) * 3.5 && behind > 0.45 + 0.9 * chance(id + (1 << 41), 0) {
+                if m > chance(id, 7) * FULL && behind > 0.45 + 0.9 * chance(id + (1 << 41), 0) {
                     break p;
                 }
             };
@@ -101,7 +92,7 @@ impl Trail {
             ink.at[i] = [p[0] + off(1), p[1] + off(2), (p[2] + off(3)).max(0.012)];
             ink.mass[i] = mass;
             let side = (back[0] * (p[1] - end[1]) - back[1] * (p[0] - end[0])) / back[0].hypot(back[1]) / k.long();
-            ink.violet[i] = (smooth(-0.22, 0.22, side + wander) > chance(id, 9)) as u8 as f32;
+            ink.violet[i] = (smooth(-0.22, 0.22, side + wander) > chance(id + 1, 1)) as u8 as f32;
             self.head = (self.head + 1) % (self.per * STAY);
         }
         for s in [0.5, 0.95] {
@@ -112,7 +103,10 @@ impl Trail {
     /// After some seconds a grain is one with the water. `old` is 1 once the ink of the drops may go that way too.
     pub fn dissolve(&mut self, ink: &mut Ink, dt: f32, old: f32, f: usize) {
         let ring = self.per * STAY;
-        for i in (0..ink.at.len()).filter(|i| !ink.hers[*i]).collect::<Vec<_>>() {
+        for i in 0..ink.at.len() {
+            if ink.hers[i] {
+                continue;
+            }
             let ready = if i < self.from { old } else { smooth(50.0, 125.0, ((self.head + ring - 1 - (i - self.from)) % ring / self.per) as f32) };
             if ready > 0.0 && chance(i * 13 + f, 6) < dt / 3.0 * ready {
                 self.solve(ink, i);
@@ -144,27 +138,8 @@ impl Trail {
                 flow[o] += much;
             }
         }
-        let p = &mut self.press;
-        for round in 0..50 {
-            for j in 1..H - 1 {
-                for i in (1 + (round + j) % 2..W - 1).step_by(2) {
-                    let o = i + W * j;
-                    let (e, w, n, s) = (both(ease[o], ease[o + 1]), both(ease[o], ease[o - 1]), both(ease[o], ease[o + W]), both(ease[o], ease[o - W]));
-                    // The ground takes up some of the push, so that a trail stays a trail.
-                    let v = (e * p[o + 1] + w * p[o - 1] + n * p[o + W] + s * p[o - W] + flow[o]) / (e + w + n + s + 9e-4);
-                    p[o] += 1.7 * (v - p[o]);
-                }
-            }
-        }
-        let [u, v] = &mut self.flow;
-        for j in 1..H - 1 {
-            for i in 1..W - 1 {
-                let o = i + W * j;
-                u[o] = -both(ease[o], ease[o - 1]) * (p[o] - p[o - 1]) / CELL;
-                v[o] = -both(ease[o], ease[o - W]) * (p[o] - p[o - W]) / CELL;
-            }
-        }
-        let (u, v) = (&*u, &*v);
+        // The ground takes up some of the push, so that a trail stays a trail.
+        let [u, v] = seep(&mut self.press, &ease, &flow, W, CELL, 50, 1.7, 9e-4);
         let raw = Raw(ink.at[own.clone()].as_mut_ptr());
         let raw = &raw;
         par(own.len(), |a, b| {
@@ -174,7 +149,7 @@ impl Trail {
                     continue;
                 }
                 let [x, y] = cell(q[0], q[1]);
-                let w = [at(u, x, y - 0.5), at(v, x - 0.5, y)];
+                let w = [between(&u, W, H, x, y - 0.5), between(&v, W, H, x - 0.5, y)];
                 let lag = mix(0.25, 1.0, chance(i, 2).powf(0.6));
                 let far = (1.6 * (0.3 + 2.5 * chance(i, 3).powi(4)) * (2e-5 + 0.0016 * w[0].hypot(w[1])) * dt).sqrt();
                 let r = far * (-(1.0 - chance(i * 7 + f, 4)).max(1e-6).ln()).sqrt();
@@ -191,7 +166,7 @@ impl Trail {
                     let (i, j) = ((o % W) as f32, (o / W) as f32);
                     let m = water.at([CORNER[0] + (i + 0.5) * CELL, CORNER[1] + (j + 0.5) * CELL, 0.06]);
                     let (x, y) = (i - dt * (m[0] + 0.5 * u[o]) / CELL, j - dt * (m[1] + 0.5 * v[o]) / CELL);
-                    unsafe { raw.set(o, at(&old, x, y)) };
+                    unsafe { raw.set(o, between(&old, W, H, x, y)) };
                 }
             });
         }
@@ -227,7 +202,7 @@ impl Trail {
                     let p = [(o % wide, view.w, view.mid[0]), (o / wide, view.h, view.mid[1])].map(|(i, n, m)| m + ((i as f32 + 0.5) * k - 0.5 * n as f32) / view.scale());
                     let [x, y] = cell(p[0], p[1]);
                     // The light comes in from a whole sky, so the shade of a mist is half as deep.
-                    unsafe { raw.set(o, raw.get(o) + at(ink, x - 0.5, y - 0.5) / k) };
+                    unsafe { raw.set(o, raw.get(o) + between(ink, W, H, x - 0.5, y - 0.5) / k) };
                 }
             });
         }

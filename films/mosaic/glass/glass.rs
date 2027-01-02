@@ -62,7 +62,7 @@ fn depth(p: &Piece, u: f32, v: f32) -> (f32, V2) {
         g[1] += w * d[1];
     }
     // Where two sides meet the corner is round.
-    (low - (s.ln() - 0.0) / (soft * 2.4) * 0.55, [g[0] / s, g[1] / s])
+    (low - s.ln() / (soft * 2.4) * 0.55, [g[0] / s, g[1] / s])
 }
 fn piece_light(n: &Now, day: &Day, u: f32, v: f32, e: f32, side: V2) -> V3 {
     let p = n.piece;
@@ -115,9 +115,9 @@ impl Split {
     fn far(&self, p: V2) -> f32 {
         self.line.windows(2).step_by(3).map(|w| (p[0] - w[0].0[0]).hypot(p[1] - w[0].0[1])).fold(f32::MAX, f32::min)
     }
-    /// Where a place lies in the crack (0 the middle, 1 the edge), its half width, the gold there and the way to the edge.
-    fn at(&self, p: V2) -> Option<(f32, f32, f32, V2)> {
-        let mut best: Option<(f32, f32, f32, V2)> = None;
+    /// Where a place lies in the crack (0 the middle, 1 the edge), the gold there and the way to the edge.
+    fn at(&self, p: V2) -> Option<(f32, f32, V2)> {
+        let mut best: Option<(f32, f32, V2)> = None;
         for w in self.line.windows(2) {
             let (a, b) = (w[0].0, w[1].0);
             let (bx, by) = (b[0] - a[0], b[1] - a[1]);
@@ -126,7 +126,7 @@ impl Split {
             let q = d[0].hypot(d[1]);
             let half = mix(w[0].1, w[1].1, t);
             if half > 0.05 && q < half * 1.5 + 1.0 && best.is_none_or(|b| q / half < b.0) {
-                best = Some((q / half, half, mix(w[0].2, w[1].2, t), [d[0] / q.max(1e-3), d[1] / q.max(1e-3)]));
+                best = Some((q / half, mix(w[0].2, w[1].2, t), [d[0] / q.max(1e-3), d[1] / q.max(1e-3)]));
             }
         }
         best
@@ -277,7 +277,7 @@ pub fn picture(view: &View, day: &Day, all: &[Now], dry: f32, split: &Split, fin
                         }
                     }
                 }
-                if let Some((q, half, gold, side)) = gap {
+                if let Some((q, gold, side)) = gap {
                     if gold > 0.0 {
                         // Liquid gold stands a little round in the crack, drawn up at its edges.
                         let on = smooth(1.12, 0.94, q / mix(0.5, 1.4, gold)) * smooth(0.0, 0.3, gold);
@@ -293,7 +293,6 @@ pub fn picture(view: &View, day: &Day, all: &[Now], dry: f32, split: &Split, fin
                             let m = leaf * (day.sky[e] * 0.45 + day.sun[e] * (0.34 + 1.7 * near)) * mix(1.0, 0.62, k * k * k) + hot * [1.1, 0.42, 0.06][e];
                             c[e] = mix(c[e], m, on);
                         }
-                        let _ = half;
                     }
                 }
                 unsafe { rp.set(o, c) };

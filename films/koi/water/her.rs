@@ -6,7 +6,7 @@ use crate::tools::*;
 use std::f32::consts::TAU;
 
 const BODY: f32 = 0.36; // how many of her grains are in her body; the others are in her fins
-const FULL: f32 = 3.5; // the heaviest a place on her can be
+pub const FULL: f32 = 3.5; // the heaviest a place on her can be
 
 /// A soft chance around nought, now and then far out: how ink bleeds.
 fn bleed(a: f32, b: f32) -> f32 {

@@ -199,6 +199,12 @@ impl Out {
         }
     }
 }
+/// What a field of `w` by `h` holds between its points.
+pub fn between(f: &[f32], w: usize, h: usize, x: f32, y: f32) -> f32 {
+    let (x, y) = (x.clamp(0.0, w as f32 - 1.01), y.clamp(0.0, h as f32 - 1.01));
+    let o = x as usize + w * y as usize;
+    mix(mix(f[o], f[o + 1], x.fract()), mix(f[o + w], f[o + w + 1], x.fract()), y.fract())
+}
 /// A chance between 0 and 1 that belongs to number `i`; every question `k`, 0 to 7, has one of its own.
 pub fn chance(i: usize, k: usize) -> f32 {
     let mut x = (i as u64 * 8 + k as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);

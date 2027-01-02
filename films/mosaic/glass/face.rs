@@ -93,14 +93,14 @@ pub struct Face {
     lip_low: Line,
     brow: [Line; 2],
 }
-/// The opening of an eye at x: top, bottom, and how far from its middle, nose to temple.
-pub fn lid(x: f32, e: usize) -> Option<V3> {
+/// The opening of an eye at x: top and bottom.
+pub fn lid(x: f32, e: usize) -> Option<V2> {
     let u = (x - EX[e]) * if e == 1 { 1.0 } else { -1.0 } / EW;
     if u.abs() >= 1.0 {
         return None;
     }
     let k = 1.0 - u.abs().powf(2.2);
-    Some([EY + 4.0 - 7.0 * u - 36.0 * k.powf(0.80) * (1.0 - 0.10 * u), EY + 4.0 - 7.0 * u + 23.0 * (1.0 - u * u).powf(0.9) * (1.0 + 0.16 * u), u])
+    Some([EY + 4.0 - 7.0 * u - 36.0 * k.powf(0.80) * (1.0 - 0.10 * u), EY + 4.0 - 7.0 * u + 23.0 * (1.0 - u * u).powf(0.9) * (1.0 + 0.16 * u)])
 }
 fn bump(x: f32, y: f32, a: f32, b: f32, w: f32, h: f32) -> f32 {
     (-((x - a) / w).powi(2) - ((y - b) / h).powi(2)).exp()
@@ -229,7 +229,7 @@ impl Face {
         let front = inside(&self.front, x, y);
         if front && inside(&self.oval, x, y) {
             for e in 0..2 {
-                if let Some([top, low, _]) = lid(x, e) {
+                if let Some([top, low]) = lid(x, e) {
                     let a = lid((x + 2.0).min(EX[e] + EW * 0.999), e).unwrap();
                     if y > top && y < low {
                         let d = (x - EX[e] - GAZE[0]).hypot(y - EY - GAZE[1]);
@@ -311,7 +311,7 @@ impl Face {
         for e in 0..2 {
             let (u, v) = ((x - EX[e]) / 1.55, y - EY);
             let r = u.hypot(v);
-            add(1.5 / ((r - 34.0).max(0.0) + 12.0).powi(2), (u / 1.55).atan2(-v * 1.0) + 0.0);
+            add(1.5 / ((r - 34.0).max(0.0) + 12.0).powi(2), (u / 1.55).atan2(-v));
         }
         for l in [&self.lip_top, &self.lip_low, &self.brow[0], &self.brow[1]] {
             let (d, a) = near(l, x, y);

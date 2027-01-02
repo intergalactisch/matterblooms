@@ -86,13 +86,11 @@ fn dark(t: f32) -> f32 {
 }
 /// The last of the film: out of the dark, which was the inside of a drop, to the very first picture.
 fn back(pic: &mut [V3], t: f32, w: usize, h: usize, clock: f32) {
-    let q = ((t - BACK[0]) / (BACK[1] - BACK[0])).clamp(0.0, 1.0);
-    let q = q * q * (3.0 - 2.0 * q);
+    let q = smooth(BACK[0], BACK[1], t);
     let [_, size, x, y] = DROPS[0];
     let aside = 0.15 * size * (1.0 - q);
     let view = View { mid: [x + aside, y + aside], wide: 0.010 * (0.066f32 / 0.010).powf(q), w, h };
-    let none = Ink { at: vec![], mass: vec![], violet: vec![], hers: vec![], each: 1.0 };
-    let mut out = picture(&view, veil(&none, &view), &[], clock);
+    let mut out = picture(&view, Veil::clear(w, h), &[], clock);
     let up = hangs(FIRST);
     ball(&mut out, &view, [x, y], size * (1.0 + 0.5 * up), up, 0.02 * ((t - LONG) * 7.0 - 7.0 * FIRST).sin());
     let on = smooth(BACK[0], BACK[0] + FADE, t);

@@ -1,5 +1,5 @@
 // Her Eyes Were the First: one dark piece of glass in wet lime becomes an eye, a child, a girl, a woman.
-// rustc -O -C target-cpu=native mosaic.rs && ./mosaic out.mp4|out%.ppm [wide] [from] [to] [only every nth] [fine]
+// rustc --edition 2021 -O -C target-cpu=native mosaic.rs && ./mosaic out.mp4|out%.ppm [wide] [from] [to] [only every nth] [fine]
 #[path = "../../../lib/rust/tools.rs"]
 mod tools;
 mod face;

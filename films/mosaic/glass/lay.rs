@@ -208,7 +208,7 @@ fn cut(m: &Map, s: &mut [Seed]) {
     }
 }
 fn eye_pieces(face: &Face, e: usize, out: &mut Vec<Piece>) {
-    use std::f32::consts::{PI, TAU};
+    use std::f32::consts::TAU;
     let c = [EX[e] + GAZE[0], EY + GAZE[1]];
     let mut r = {
         let mut i = e as i32 * 1000;
@@ -225,7 +225,7 @@ fn eye_pieces(face: &Face, e: usize, out: &mut Vec<Piece>) {
                 for j in 0..=8 {
                     let (a, q) = (mix(a0, a1, i as f32 / 8.0), mix(r0, r1, j as f32 / 8.0));
                     let p = [c[0] + q * a.cos(), c[1] + q * a.sin()];
-                    if let Some([t, l, _]) = lid(p[0], e) {
+                    if let Some([t, l]) = lid(p[0], e) {
                         if p[1] > t && p[1] < l {
                             pts.push(p);
                         }
@@ -267,7 +267,6 @@ fn eye_pieces(face: &Face, e: usize, out: &mut Vec<Piece>) {
         let ch = r();
         out.push(piece(q.part, q.size, q.p, q.turn, q.cut.unwrap(), false, face.glass(q.part, q.home[0], q.home[1], ch), ch));
     }
-    let _ = PI;
 }
 fn scatter(m: &Map) -> Vec<Seed> {
     let a = m.res * m.res;

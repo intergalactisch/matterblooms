@@ -3,7 +3,7 @@
 use crate::tools::*;
 use std::f32::consts::TAU;
 
-const RATIO: f32 = 30.0; // how much easier ink flows where ink has been
+pub const RATIO: f32 = 30.0; // how much easier ink flows where ink has been
 const FEED: f32 = 1.1; // seconds in which a drop gives most of its ink away
 /// A drop that feeds the stain: where, how large, and how long ago it fell.
 pub struct Spring {
@@ -25,6 +25,31 @@ const N: usize = 420;
 const WIDE: f32 = 0.63;
 fn both(a: f32, b: f32) -> f32 {
     2.0 * a * b / (a + b)
+}
+/// Which way ink runs over wet ground `w` wide, and how fast: away from where it is fed, by the easiest way. `press` is
+/// how hard it is pushed, and begins as it was a moment ago; `sink` is how much of the push the ground takes up.
+#[allow(clippy::too_many_arguments)]
+pub fn seep(press: &mut [f32], ease: &[f32], flow: &[f32], w: usize, cell: f32, rounds: usize, over: f32, sink: f32) -> [Vec<f32>; 2] {
+    let (p, h) = (press, flow.len() / w);
+    for round in 0..rounds {
+        for j in 1..h - 1 {
+            for i in (1 + (round + j) % 2..w - 1).step_by(2) {
+                let o = i + w * j;
+                let [e, f, n, s] = [o + 1, o - 1, o + w, o - w].map(|q| both(ease[o], ease[q]));
+                let v = (e * p[o + 1] + f * p[o - 1] + n * p[o + w] + s * p[o - w] + flow[o]) / (e + f + n + s + sink);
+                p[o] += over * (v - p[o]);
+            }
+        }
+    }
+    let [mut u, mut v] = [vec![0.0f32; w * h], vec![0.0f32; w * h]];
+    for j in 1..h - 1 {
+        for i in 1..w - 1 {
+            let o = i + w * j;
+            u[o] = -both(ease[o], ease[o - 1]) * (p[o] - p[o - 1]) / cell;
+            v[o] = -both(ease[o], ease[o - w]) * (p[o] - p[o - w]) / cell;
+        }
+    }
+    [u, v]
 }
 impl Ground {
     pub fn new(mid: [f32; 2]) -> Self {
@@ -63,30 +88,7 @@ impl Ground {
                 .map(|(a, b)| (x + a) as usize + N * (y + b) as usize).collect();
             spot.iter().for_each(|o| flow[*o] += much / spot.len() as f32);
         }
-        let p = &mut self.press;
-        for round in 0..140 {
-            for j in 1..N - 1 {
-                for i in (1 + (round + j) % 2..N - 1).step_by(2) {
-                    let o = i + N * j;
-                    let (e, w, n, s) = (both(ease[o], ease[o + 1]), both(ease[o], ease[o - 1]), both(ease[o], ease[o + N]), both(ease[o], ease[o - N]));
-                    let v = (e * p[o + 1] + w * p[o - 1] + n * p[o + N] + s * p[o - N] + flow[o]) / (e + w + n + s);
-                    p[o] += 1.85 * (v - p[o]);
-                }
-            }
-        }
-        let (mut u, mut v) = (vec![0.0f32; N * N], vec![0.0f32; N * N]);
-        for j in 1..N - 1 {
-            for i in 1..N - 1 {
-                let o = i + N * j;
-                u[o] = -both(ease[o], ease[o - 1]) * (p[o] - p[o - 1]) / c;
-                v[o] = -both(ease[o], ease[o - N]) * (p[o] - p[o - N]) / c;
-            }
-        }
-        let at = |f: &[f32], x: f32, y: f32| {
-            let (x, y) = (x.clamp(0.0, N as f32 - 1.01), y.clamp(0.0, N as f32 - 1.01));
-            let o = x as usize + N * y as usize;
-            mix(mix(f[o], f[o + 1], x.fract()), mix(f[o + N], f[o + N + 1], x.fract()), y.fract())
-        };
+        let [u, v] = seep(&mut self.press, &ease, &flow, N, c, 140, 1.85, 0.0);
         for s in springs {
             let raw = Raw(ink[s.from..s.to].as_mut_ptr());
             let raw = &raw;
@@ -106,7 +108,7 @@ impl Ground {
                         continue;
                     }
                     let (x, y) = ((q[0] - corner[0]) / c, (q[1] - corner[1]) / c);
-                    let w = [at(&u, x, y - 0.5), at(&v, x - 0.5, y)];
+                    let w = [between(&u, N, N, x, y - 0.5), between(&v, N, N, x - 0.5, y)];
                     // Heavy grains lag behind, and the finest run ahead of the others: a dark heart, a pale edge.
                     let lag = mix(0.25, 1.0, chance(id, 2).powf(0.6));
                     let far = (1.2 * (0.3 + 2.5 * chance(id, 3).powi(4)) * (1e-5 + 0.0016 * w[0].hypot(w[1])) * dt).sqrt();

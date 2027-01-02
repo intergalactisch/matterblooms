@@ -62,8 +62,8 @@ impl Ring {
             })
             .collect();
         let reach = (self.age * 0.9 + 0.1).min(FAR);
-        let out: Vec<f32> = vec![0.0; STEPS];
-        let raw = Raw(out.as_ptr() as *mut f32);
+        let mut out = vec![0.0f32; STEPS];
+        let raw = Raw(out.as_mut_ptr());
         let raw = &raw;
         par(STEPS, |a, b| {
             for i in a..b {
@@ -93,6 +93,12 @@ pub struct Veil {
     pub all: Vec<f32>,
     pub violet: Vec<f32>, // how much of it is the violet dye
     pub down: Vec<f32>,
+}
+impl Veil {
+    /// Clear water.
+    pub fn clear(w: usize, h: usize) -> Self {
+        Veil { all: vec![0.0; w * h], violet: vec![0.0; w * h], down: vec![0.0; (w / 2) * (h / 2)] }
+    }
 }
 pub fn veil(ink: &Ink, view: &View) -> Veil {
     let (w, h) = (view.w, view.h);
@@ -197,22 +203,10 @@ pub fn picture(view: &View, mut v: Veil, rings: &[Ring], swell: f32) -> Vec<V3> 
         g[1] += 0.006 * noise(a + 31.0, b + 7.0);
         (g, lap)
     };
-    let low = |f: &[f32], x: f32, y: f32| {
-        let (x, y) = ((x * 0.5 - 0.5).clamp(0.0, dw as f32 - 1.01), (y * 0.5 - 0.5).clamp(0.0, dh as f32 - 1.01));
-        let (i, j) = (x as usize, y as usize);
-        let (u, v) = (x - i as f32, y - j as f32);
-        let o = j * dw + i;
-        mix(mix(f[o], f[o + 1], u), mix(f[o + dw], f[o + dw + 1], u), v)
-    };
-    let full = |f: &[f32], x: f32, y: f32| {
-        let (x, y) = ((x - 0.5).clamp(0.0, w as f32 - 1.01), (y - 0.5).clamp(0.0, h as f32 - 1.01));
-        let (i, j) = (x as usize, y as usize);
-        let (u, v) = (x - i as f32, y - j as f32);
-        let o = j * w + i;
-        mix(mix(f[o], f[o + 1], u), mix(f[o + w], f[o + w + 1], u), v)
-    };
-    let out = vec![[0.0f32; 3]; w * h];
-    let raw = Raw(out.as_ptr() as *mut V3);
+    let low = |f: &[f32], x: f32, y: f32| between(f, dw, dh, x * 0.5 - 0.5, y * 0.5 - 0.5);
+    let full = |f: &[f32], x: f32, y: f32| between(f, w, h, x - 0.5, y - 0.5);
+    let mut out = vec![[0.0f32; 3]; w * h];
+    let raw = Raw(out.as_mut_ptr());
     let raw = &raw;
     par(h, |ja, jb| {
         for j in ja..jb {

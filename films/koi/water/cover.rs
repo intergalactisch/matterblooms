@@ -28,8 +28,7 @@ pub fn draw(kind: &str, ink: &mut Ink, trail: &Trail, koi: &Koi, clock: f32, w: 
         "drop" => {
             let view = View { mid: [0.0, 0.0], wide: 2.7, w, h };
             let at = [0.0, -0.36];
-            let bare = Veil { all: vec![0.0; w * h], violet: vec![0.0; w * h], down: vec![0.0; (w / 2) * (h / 2)] };
-            let mut pic = picture(&view, bare, &[], clock);
+            let mut pic = picture(&view, Veil::clear(w, h), &[], clock);
             ball(&mut pic, &view, at, 1.0, 0.9, 0.0);
             let side = (view.scale() * 2.0) as usize / 2 * 2;
             let inner = View { mid: [mid[0] + 0.03, mid[1] + 0.05], wide: 1.0, w: side, h: side };
