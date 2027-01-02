@@ -22,14 +22,14 @@ fn eddy(x: f32, y: f32, clock: f32) -> [f32; 2] {
     })
 }
 /// Her shape at this moment, as places for grains of ink.
-struct Ghost<'a> {
+pub struct Ghost<'a> {
     k: &'a Koi,
     clock: f32,
     sum: Vec<f32>,
     fins: Vec<Vec<V3>>,
 }
 impl<'a> Ghost<'a> {
-    fn new(k: &'a Koi, clock: f32) -> Self {
+    pub fn new(k: &'a Koi, clock: f32) -> Self {
         // Where along her the ink lies: as much as she is thick there.
         let mut sum = vec![0.0f32; N + 1];
         for i in 0..N {
@@ -54,7 +54,7 @@ impl<'a> Ghost<'a> {
         Ghost { k, clock, sum, fins }
     }
     /// Where it belongs, how likely there is ink there, and when it comes: her head first, the tips of her fins last.
-    fn grain(&self, id: usize) -> (V3, f32, f32) {
+    pub fn grain(&self, id: usize) -> (V3, f32, f32) {
         let (k, clock, b) = (self.k, self.clock, self.k.long());
         let r = |q: usize| chance(id, q);
         let stir = |p: V3, much: f32| {
@@ -100,46 +100,44 @@ impl<'a> Ghost<'a> {
 }
 /// The grains that are her: which of the ink, and where each belongs.
 pub struct Her {
-    of: Vec<(u32, u32, f32)>, // and when it was called
-    next: usize,
+    of: Vec<(u32, u32)>,
+    from: f32,
 }
 impl Her {
     pub fn nobody() -> Self {
-        Her { of: vec![], next: 0 }
+        Her { of: vec![], from: 0.0 }
     }
     /// Which grains are hers, and back.
-    pub fn save(&self) -> Vec<u8> {
-        let all = self.of.iter().flat_map(|q| [q.0, q.1, q.2.to_bits()]);
-        [self.next as u32].into_iter().chain(all).flat_map(u32::to_le_bytes).collect()
+    pub fn save(&self) -> Vec<f32> {
+        [self.from.to_bits()].into_iter().chain(self.of.iter().flat_map(|q| [q.0, q.1])).map(f32::from_bits).collect()
     }
-    pub fn load(f: &mut std::fs::File) -> Self {
-        let mut b = vec![];
-        std::io::Read::read_to_end(f, &mut b).unwrap();
-        let q: Vec<u32> = b.chunks_exact(4).map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect();
-        Her { next: q[0] as usize, of: q[1..].chunks_exact(3).map(|c| (c[0], c[1], f32::from_bits(c[2]))).collect() }
+    pub fn load(v: &[f32]) -> Self {
+        Her { from: v[0], of: v[1..].chunks_exact(2).map(|c| (c[0].to_bits(), c[1].to_bits())).collect() }
     }
     pub fn mark(&self, many: usize) -> Vec<bool> {
         let mut m = vec![false; many];
         self.of.iter().for_each(|q| m[q.0 as usize] = true);
         m
     }
+    /// How much ink she holds changes: she takes the colour of the water she lives in.
+    pub fn deepen(&self, ink: &mut Ink, by: f32) {
+        self.of.iter().for_each(|q| ink.mass[q.0 as usize] *= by);
+    }
     pub fn is_there(&self) -> bool {
         !self.of.is_empty()
     }
-    /// Calls the ink of one stain that is nearest to her; its thin edge stays where it is. Each grain gets the place
+    /// Calls a share of the stain together, what is nearest; its thin edge stays where it is. Each grain gets the place
     /// that lies most as it lies itself, so the stain draws in like a cloth and no grain has to cross another.
-    #[allow(clippy::too_many_arguments)]
-    pub fn drink(&mut self, ink: &mut Ink, from: usize, many: usize, to: usize, k: &Koi, t: f32, clock: f32) {
-        let stain = &mut ink.at[from..to];
+    pub fn call(&mut self, ink: &mut Ink, share: f32, k: &Koi, t: f32, clock: f32) {
+        let many = (ink.at.len() as f32 * share) as usize;
         let far = |i: usize, p: &V3| (p[0] - k.at[0]).hypot(p[1] - k.at[1]) * (0.7 + 0.6 * chance(i, 7));
-        let mut all: Vec<(f32, V3)> = stain.iter().enumerate().map(|(i, p)| (far(i, p), *p)).collect();
+        let mut all: Vec<(f32, V3)> = ink.at.iter().enumerate().map(|(i, p)| (far(i, p), *p)).collect();
         all.select_nth_unstable_by(many, |a, b| a.0.total_cmp(&b.0));
-        stain.iter_mut().zip(&all).for_each(|(p, q)| *p = q.1);
-        ink.hers[from..from + many].fill(true);
+        ink.at.iter_mut().zip(&all).for_each(|(p, q)| *p = q.1);
+        ink.hers[..many].fill(true);
         let ghost = Ghost::new(k, clock);
-        let mut mine: Vec<(u32, V3)> = (from..from + many).map(|i| (i as u32, ink.at[i])).collect();
-        let mut place: Vec<(u32, V3)> = (self.next..).filter_map(|id| { let (p, m, _) = ghost.grain(id); (m > chance(id + (1 << 40), 0) * FULL).then_some((id as u32, p)) }).take(many).collect();
-        self.next = place[many - 1].0 as usize + 1;
+        let mut mine: Vec<(u32, V3)> = (0..many).map(|i| (i as u32, ink.at[i])).collect();
+        let mut place: Vec<(u32, V3)> = (0..).filter_map(|id| { let (p, m, _) = ghost.grain(id); (m > chance(id + (1 << 40), 0) * FULL).then_some((id as u32, p)) }).take(many).collect();
         let (c, s) = (k.way.cos(), k.way.sin());
         let along = |p: &V3| p[0] * c + p[1] * s;
         let across = |p: &V3| p[1] * c - p[0] * s;
@@ -148,7 +146,8 @@ impl Her {
             list.sort_unstable_by(|a, b| along(&a.1).total_cmp(&along(&b.1)));
             list.chunks_mut(strip).for_each(|q| q.sort_unstable_by(|a, b| across(&a.1).total_cmp(&across(&b.1))));
         }
-        self.of.extend(mine.iter().zip(&place).map(|(a, b)| (a.0, b.0, t)));
+        self.from = t;
+        self.of.extend(mine.iter().zip(&place).map(|(a, b)| (a.0, b.0)));
     }
     /// Draws them on: hardly at first, while the water still does with them what it likes, and then they are hers.
     pub fn pull(&self, ink: &mut [V3], k: &Koi, t: f32, clock: f32, dt: f32) {
@@ -156,9 +155,9 @@ impl Her {
         let raw = Raw(ink.as_mut_ptr());
         let raw = &raw;
         par(self.of.len(), |a, b| {
-            for &(i, id, from) in &self.of[a..b] {
+            for &(i, id) in &self.of[a..b] {
                 let (to, _, late) = ghost.grain(id as usize);
-                let q = ((t - from - late) / 2.0).clamp(0.0, 1.0);
+                let q = ((t - self.from - late) / 2.0).clamp(0.0, 1.0);
                 let go = 1.0 - (-dt * (1.5 * q + 60.0 * q.powi(5))).exp();
                 unsafe {
                     let p = raw.get(i as usize);

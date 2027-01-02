@@ -1,5 +1,5 @@
 // How it is seen: daylight from a window falls through water and ink on a white floor, and comes back up.
-use crate::fluid::Ink;
+use crate::fluid::{gone, Ink};
 use crate::tools::*;
 
 pub const DEEP: f32 = 0.1875;
@@ -114,8 +114,8 @@ pub fn veil(ink: &Ink, view: &View) -> Veil {
                         f[o + w] += m * (1.0 - u) * v;
                         f[o + w + 1] += m * u * v;
                     };
-                    for (i, p) in c.iter().enumerate() {
-                        let m = ink.weight(part * chunk + i);
+                    for (i, p) in c.iter().enumerate().filter(|(_, p)| !gone(**p)) {
+                        let m = ink.mass[part * chunk + i];
                         let q = view.to(p[0], p[1]);
                         drop(&mut all, w, h, q, m);
                         let g = view.to(p[0] + SUN[0] * p[2], p[1] + SUN[1] * p[2]);
@@ -263,7 +263,7 @@ pub fn ball(pic: &mut [V3], view: &View, at: [f32; 2], r: f32, up: f32, wobble: 
                 let n = [a / d.max(1e-4) * q, b / d.max(1e-4) * q, (1.0 - q * q).sqrt()];
                 let m = shine(n);
                 for e in 0..3 {
-                    pic[o][e] = mix(pic[o][e], [0.0022, 0.0035, 0.0085][e] + m, on);
+                    pic[o][e] = mix(pic[o][e], [0.0022, 0.0055, 0.0170][e] + m, on);
                 }
             }
         }

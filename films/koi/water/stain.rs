@@ -20,7 +20,6 @@ pub struct Ground {
     ease: Vec<f32>, // how easily ink runs here: no ground is even
     been: Vec<f32>, // 1 where ink has been
     press: Vec<f32>,
-    soak: f32, // how much of the push the ground takes: then a stain stays near its drop
 }
 const N: usize = 420;
 const WIDE: f32 = 0.63;
@@ -28,14 +27,14 @@ fn both(a: f32, b: f32) -> f32 {
     2.0 * a * b / (a + b)
 }
 impl Ground {
-    pub fn new(mid: [f32; 2], soak: f32) -> Self {
+    pub fn new(mid: [f32; 2]) -> Self {
         let cell = WIDE / N as f32;
         let corner = mid.map(|m| m - 0.5 * WIDE);
         let ease = (0..N * N).map(|o| {
             let (x, y) = (corner[0] + (o % N) as f32 * cell, corner[1] + (o / N) as f32 * cell);
             (0.95 * fbm(x * 60.0 + 3.0, y * 60.0, 4) + 1.9 * fbm(x * 170.0, y * 170.0 + 7.0, 3)).exp()
         }).collect();
-        Ground { corner, cell, ease, been: vec![0.0; N * N], press: vec![0.0; N * N], soak }
+        Ground { corner, cell, ease, been: vec![0.0; N * N], press: vec![0.0; N * N] }
     }
     /// Lets the ink run for a moment. `full` is how many grains lie in a cell right under the largest drop.
     pub fn run(&mut self, ink: &mut [V3], hers: &[bool], springs: &[Spring], full: f32, dt: f32, seed: usize) {
@@ -64,13 +63,13 @@ impl Ground {
                 .map(|(a, b)| (x + a) as usize + N * (y + b) as usize).collect();
             spot.iter().for_each(|o| flow[*o] += much / spot.len() as f32);
         }
-        let (p, soak) = (&mut self.press, self.soak);
+        let p = &mut self.press;
         for round in 0..140 {
             for j in 1..N - 1 {
                 for i in (1 + (round + j) % 2..N - 1).step_by(2) {
                     let o = i + N * j;
                     let (e, w, n, s) = (both(ease[o], ease[o + 1]), both(ease[o], ease[o - 1]), both(ease[o], ease[o + N]), both(ease[o], ease[o - N]));
-                    let v = (e * p[o + 1] + w * p[o - 1] + n * p[o + N] + s * p[o - N] + flow[o]) / (e + w + n + s + soak);
+                    let v = (e * p[o + 1] + w * p[o - 1] + n * p[o + N] + s * p[o - N] + flow[o]) / (e + w + n + s);
                     p[o] += 1.85 * (v - p[o]);
                 }
             }

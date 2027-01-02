@@ -8,19 +8,26 @@ fn some(big: bool, n: usize, f: impl Fn(usize, usize) + Sync) {
         f(0, n)
     }
 }
-/// Grains of ink. The first drops are of fine grains, the later ones of heavier ones.
+/// Grains of ink. The water carries them; they are too thin to push it.
 pub struct Ink {
     pub at: Vec<V3>,
-    pub each: f32,
-    pub fine: usize,
-    pub hers: Vec<bool>, // these the water only carries: they pull it down no longer
+    pub mass: Vec<f32>, // how much ink each holds, in grains of the first drops
+    pub hers: Vec<bool>, // these are bound in her
+    pub each: f32, // the ink of a grain of mass 1
 }
-pub const HEAVY: f32 = 4.0;
 impl Ink {
-    #[inline(always)]
-    pub fn weight(&self, i: usize) -> f32 {
-        if i < self.fine { 1.0 } else { HEAVY }
+    /// Room for more grains, which are nowhere yet.
+    pub fn grow(&mut self, many: usize) {
+        let n = self.at.len() + many;
+        self.at.resize(n, GONE);
+        self.mass.resize(n, 0.0);
+        self.hers.resize(n, false);
     }
+}
+/// Where a grain is that is nowhere.
+pub const GONE: V3 = [-9.0, -9.0, 0.01];
+pub fn gone(p: V3) -> bool {
+    p[0] < -1.0
 }
 struct Level {
     n: [usize; 3],
@@ -36,7 +43,6 @@ pub struct Water {
     old: [Vec<f32>; 3],
     tmp: [Vec<f32>; 3],
     levels: Vec<Level>,
-    pub thick: Vec<f32>, // how much ink a cell holds
 }
 
 #[inline(always)]
@@ -71,7 +77,7 @@ impl Water {
             }
             q = [q[0] / 2, q[1] / 2, q[2] / 2];
         }
-        Water { n, cell, origin, vel: z(), old: z(), tmp: z(), levels, thick: vec![0.0; m] }
+        Water { n, cell, origin, vel: z(), old: z(), tmp: z(), levels }
     }
     #[inline(always)]
     fn flow(f: &[Vec<f32>; 3], n: [usize; 3], g: V3) -> V3 {
@@ -321,89 +327,10 @@ impl Water {
         }
         Self::relax(&mut self.levels[at], 2);
     }
-    /// How much ink lies in every cell; it is a little heavier than water.
-    fn weigh(&mut self, ink: &Ink, pull: f32) {
-        self.thick.fill(0.0);
-        if pull == 0.0 {
-            return;
-        }
-        let n = self.n;
-        let m = self.thick.len();
-        let (cell, origin) = (self.cell, self.origin);
-        let volume = cell * cell * cell;
-        let count: Vec<std::sync::atomic::AtomicU32> = Vec::from_iter((0..m).map(|_| Default::default()));
-        let each = ink.each;
-        par(ink.at.len() / 2, |a, b| {
-            for i in (a..b).filter(|i| !ink.hers[i * 2]) {
-                let p = ink.at[i * 2];
-                let g = [0, 1, 2].map(|a| ((p[a] - origin[a]) / cell) as isize);
-                if (0..3).all(|a| g[a] >= 0 && g[a] < n[a] as isize) {
-                    count[g[0] as usize + n[0] * (g[1] as usize + n[1] * g[2] as usize)].fetch_add(2 * ink.weight(i * 2) as u32, std::sync::atomic::Ordering::Relaxed);
-                }
-            }
-        });
-        // Grains are a few where real ink has millions: spread over the cells around, so they don't stir by chance.
-        let scale = each / volume;
-        let mut f: Vec<f32> = vec![0.0; m];
-        let d = [1, n[0], n[0] * n[1]];
-        for a in 0..3 {
-            let src = &f;
-            let out = Raw(self.thick.as_mut_ptr());
-            let out = &out;
-            let count = &count;
-            par(n[2], |k0, k1| {
-                for k in k0..k1 {
-                    for j in 0..n[1] {
-                        for i in 0..n[0] {
-                            let o = i + d[1] * j + d[2] * k;
-                            let g = |o: usize| if a == 0 { count[o].load(std::sync::atomic::Ordering::Relaxed) as f32 * scale } else { src[o] };
-                            let at = [i, j, k][a];
-                            let low = if at > 0 { g(o - d[a]) } else { g(o) };
-                            let high = if at + 1 < n[a] { g(o + d[a]) } else { g(o) };
-                            unsafe { out.set(o, 0.25 * low + 0.5 * g(o) + 0.25 * high) };
-                        }
-                    }
-                }
-            });
-            if a < 2 {
-                std::mem::swap(&mut f, &mut self.thick);
-            }
-        }
-    }
     /// One step of the water.
-    pub fn step(&mut self, dt: f32, nu: f32, ink: &Ink, pull: f32, skin: f32, full: f32, push: impl Fn(&mut Water)) {
+    pub fn step(&mut self, dt: f32, nu: f32, push: impl Fn(&mut Water)) {
         self.carry(dt);
         self.stick(dt, nu);
-        self.weigh(ink, pull);
-        let dz = self.n[0] * self.n[1];
-        for o in dz..self.thick.len() {
-            let t = 0.5 * (self.thick[o] + self.thick[o - dz]);
-            self.vel[2][o] -= dt * pull * (t / full).min(1.0);
-        }
-        // Ink lowers the tension of the surface: the clean water around it pulls it outward.
-        let [nx, ny, nz] = self.n;
-        for deep in 0..2 {
-            let top = dz * (nz - 1 - deep);
-            let soft = |i: usize, j: usize| {
-                let mut s = 0.0;
-                for b in j.saturating_sub(1)..(j + 2).min(ny) {
-                    for a in i.saturating_sub(1)..(i + 2).min(nx) {
-                        s += self.thick[top + a + nx * b];
-                    }
-                }
-                let c = s / 9.0 / full;
-                c / (c + 0.08)
-            };
-            let all: Vec<f32> = (0..dz).map(|o| soft(o % nx, o / nx)).collect();
-            let g = skin * dt / self.cell * if deep == 0 { 1.0 } else { 0.5 };
-            for j in 1..ny {
-                for i in 1..nx {
-                    let o = i + nx * j;
-                    self.vel[0][top + o] -= g * (all[o] - all[o - 1]);
-                    self.vel[1][top + o] -= g * (all[o] - all[o - nx]);
-                }
-            }
-        }
         push(self);
         self.press(2);
     }
