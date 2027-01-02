@@ -10,7 +10,7 @@ Watch them on YouTube: [@matterblooms](https://www.youtube.com/@matterblooms)
 
 | | Film | |
 |---|---|---|
-| <a href="films/koi"><img src="films/koi/cover.jpg" width="200" alt="A koi made of dark ink rises through pale water; below her hang the clouds of turquoise and violet she left"></a> | **[She Leaves Her Colour in the Water](films/koi)**<br>A drop of ink becomes a koi, and she gives herself to the water. | [How it works](films/koi)<br>[The code](films/koi/water/film.rs) |
+| <a href="films/koi"><img src="films/koi/cover.jpg" width="200" alt="A koi made of dark ink rises through pale water; below her hang the clouds of turquoise and violet she left"></a> | **[She Leaves Her Colour in the Water](films/koi)**<br>A drop of ink becomes a koi, and she gives herself to the water. | [Watch](https://www.youtube.com/watch?v=HxECUR-WnJY)<br>[How it works](films/koi)<br>[The code](films/koi/water/film.rs) |
 | <a href="films/whale"><img src="films/whale/cover.jpg" width="200" alt="A bare tree on the shore of a lake at dusk; in the water below it swims a whale made of birds"></a> | **[A Bare Tree Dreams of the Sea](films/whale)**<br>A bare tree gives its birds to the evening, and together they become something larger. | [Watch](https://www.youtube.com/watch?v=xT0TY7R0nBk)<br>[How it works](films/whale)<br>[The code](films/whale/whale.mjs) |
 
 Every film has a folder of its own, with its code, its cover and how it works.

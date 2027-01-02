@@ -4,7 +4,7 @@
 
 Nobody crosses clear water without changing it. She is made of ink, so you can see it happen.
 
-**[Read the code](water/film.rs)** (60 seconds of film)
+**[Watch the film](https://www.youtube.com/watch?v=HxECUR-WnJY)** (60 seconds) · **[Read the code](water/film.rs)**
 
 *This page tells how the film ends. Watch it first.*
 

@@ -3,7 +3,7 @@
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
 ## koi, "She Leaves Her Colour in the Water", January 2027
-**State:** finished on 2 January 2027, 60 s, with its music and its cover; its story, its whole film, its colour, its cover and its music each have the user's yes. `films/koi/`, moments in `docs/koi-moments.md`.
+**State:** finished on 2 January 2027, 60 s, with its music and its cover; its story, its whole film, its colour, its cover and its music each have the user's yes. Public on YouTube since that day. `films/koi/`, moments in `docs/koi-moments.md`.
 
 **What it is:** one drop falls in a white basin and runs out as a stain. Three quarters of its grains draw together into a koi. Wherever she swims she leaves ink, one trail without a break, and the water takes her colour until nothing tells her from it. We draw back out of the dark, and it is the drop of the first picture. Her ink is a mixture of turquoise and violet, which come apart where it thins.
 
@@ -12,7 +12,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 **What the next one does with it:** follow the one law of its matter from the first second to the last, and add no events; show each piece before the next; try the subject alone before it stands in a full picture; look at a piece at its real size before the whole is drawn. The lessons stand one by one in the entry below.
 
 ## koi and mosaic, second version, January 2027
-**State:** both made again from nothing, and shown on 1 January 2027 as four pictures and ten seconds each. The koi went on from here and is finished, see above. The mosaic (`films/mosaic/glass/mosaic.rs`, 62 s) is unfinished: the user has given no verdict on this version, and it waits until the koi is delivered.
+**State:** both made again from nothing, and shown on 1 January 2027 as four pictures and ten seconds each. The koi went on from here and is finished, see above. The mosaic (`films/mosaic/glass/mosaic.rs`, 62 s) is unfinished: the user has given no verdict on this version, and it is next, now that the koi is delivered.
 
 **What the user said of the first version** (`25e9ddb`): the mosaic must be "veel mooier, veel meer coming of age", its eye was odd "met die lijn", and it should feel like visual ASMR. Then of the koi: "de inkt druppel is nu echt heel lelijk", the fish moved strangely, and the rule for every film: everything as natural as it can be, from its material and with laws of nature that hold.
 
