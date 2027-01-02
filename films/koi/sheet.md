@@ -12,7 +12,7 @@ The code: https://github.com/intergalactisch/matterblooms/tree/main/films/koi
 
 **Hashtags:** #generativeart #inkinwater #koi #satisfying
 
-**Cover:** a picture of its own: she rises, and all below her is what she gave. `COVER=rise ./koi cover-%.ppm 2160 6000000 0 22.2`
+**Cover:** a picture of its own: she rises, and all below her is what she gave. `COVER=1 ./koi cover-%.ppm 2160 6000000 0 22.2`
 
 **Code:** https://github.com/intergalactisch/matterblooms/tree/main/films/koi
 

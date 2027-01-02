@@ -164,10 +164,10 @@ pub fn run() {
     let mut trail = Trail::new((grains * 0.011) as usize);
     let mut rings: Vec<Ring> = vec![];
     // STATE: a folder where the water is kept at some moments; GO: go on from one of them.
-    // COVER: drop, light or rise, the cover instead of the film, of the moment `to`.
-    let cover = env("COVER");
+    // COVER: the cover instead of the film, of the moment `to`.
+    let cover = env("COVER").is_some();
     let (state, go) = (env("STATE"), env("GO").map(|v| v.parse::<usize>().unwrap()));
-    let name = |f: usize| format!("{}/{deep}-{f}.water", state.as_deref().unwrap_or("."));
+    let name = |f: usize| format!("{}/{deep}-{grains}-{f}.water", state.as_deref().unwrap_or("."));
     let keeps = [9.6, 20.0, 30.0, 40.0, 49.0].map(|t| (t * RATE) as usize);
     if let Some(f) = go {
         let mut next = kept(&name(f));
@@ -254,9 +254,9 @@ pub fn run() {
         if f % 50 == 1 {
             eprintln!("{t:.1} after {:.0} s, speed {:.2} at {:.2} {:.2}", started.elapsed().as_secs_f32(), koi.speed, koi.at[0], koi.at[1]);
         }
-        if let Some(kind) = &cover {
+        if cover {
             if f + 1 == (to * RATE).round() as usize {
-                out.show(t, &draw(kind, &mut ink, &trail, &koi, clock, w, h));
+                out.show(t, &draw(&ink, &trail, &koi, clock, w, h));
             }
             continue;
         }

@@ -2,14 +2,23 @@
 
 One entry a film or round of proposals, newest first: what was tried, what the user said, what it cost, what the next one does with it.
 
+## koi, "She Leaves Her Colour in the Water", January 2027
+**State:** finished on 2 January 2027, 60 s, with its music and its cover; its story, its whole film, its colour, its cover and its music each have the user's yes. `films/koi/`, moments in `docs/koi-moments.md`.
+
+**What it is:** one drop falls in a white basin and runs out as a stain. Three quarters of its grains draw together into a koi. Wherever she swims she leaves ink, one trail without a break, and the water takes her colour until nothing tells her from it. We draw back out of the dark, and it is the drop of the first picture. Her ink is a mixture of turquoise and violet, which come apart where it thins.
+
+**Cost:** two days, and several courses of the story that were turned down; at 1080 wide with six million grains one hour on a busy server.
+
+**What the next one does with it:** follow the one law of its matter from the first second to the last, and add no events; show each piece before the next; try the subject alone before it stands in a full picture; look at a piece at its real size before the whole is drawn. The lessons stand one by one in the entry below.
+
 ## koi and mosaic, second version, January 2027
-**State:** both made again from nothing. Shown on 1 January 2027: four pictures and the first ten seconds of each; the first thirty and the whole film follow piece by piece, each after the user's yes. `films/koi/water/koi.rs` and `films/mosaic/glass/mosaic.rs`, 62 s each.
+**State:** both made again from nothing, and shown on 1 January 2027 as four pictures and ten seconds each. The koi went on from here and is finished, see above. The mosaic (`films/mosaic/glass/mosaic.rs`, 62 s) is unfinished: the user has given no verdict on this version, and it waits until the koi is delivered.
 
 **What the user said of the first version** (`25e9ddb`): the mosaic must be "veel mooier, veel meer coming of age", its eye was odd "met die lijn", and it should feel like visual ASMR. Then of the koi: "de inkt druppel is nu echt heel lelijk", the fish moved strangely, and the rule for every film: everything as natural as it can be, from its material and with laws of nature that hold.
 
 **What was wrong underneath:** both were drawn to *look like* ink and glass. An eye that blinks can't be made of stone; ink that creeps back into a drop doesn't exist; a fish that slides along a line doesn't swim.
 
-**koi:** the basin is real water, calculated in three dimensions, with four to nine million grains of ink in it. Nobody draws the flowers of ink: a drop sinks, becomes a ring, and the ring breaks up into smaller ones. The koi bends in a wave, and only what her tail pushes away moves her; her fins are limp rays carried by the water. Her trail in the ink is the water she moved. New end, without ink running backward: more drops fall, she stirs them until the pond is nearly black, and the pond turns out to be the first drop, with her in it.
+**koi, as it was then** (its flowers of ink and its end were both turned down, see above)**:** the basin is real water, calculated in three dimensions, with four to nine million grains of ink in it. Nobody draws the flowers of ink: a drop sinks, becomes a ring, and the ring breaks up into smaller ones. The koi bends in a wave, and only what her tail pushes away moves her; her fins are limp rays carried by the water. Her trail in the ink is the water she moved. New end, without ink running backward: more drops fall, she stirs them until the pond is nearly black, and the pond turns out to be the first drop, with her in it.
 
 **mosaic:** glass that is hard, in lime that gives. She grows because the pieces move apart and new ones go into the gaps; her eyes keep their size, as eyes do, and her face grows round them. Day and night are only light. The lime dries and cracks; gold runs into the crack and from there through every joint.
 
@@ -25,7 +34,7 @@ One entry a film or round of proposals, newest first: what was tried, what the u
 - Darkness that comes evenly is a dimmed picture; darkness that creeps from the ink to the edges is ink. She has to grow darker with the water, or she is the palest thing in it by second thirty.
 - From dark to a drop: begin wholly inside it, where both pictures are dark, and only then let the edge come in. Fading while the edge was in view showed a grey corner through the dark.
 - **The whole film, third proof** (2 January 2027): 60 s at 540 wide with three million grains, some twenty minutes in six parts, each begun from the kept water of the one before; second 30 to 60 twice, since she swam out of the picture there. `tools/check.mjs`: still at 46-49 s, the dark, and 58-60 s, the drop before it falls; the strongest change is the first second, as the drop lands, the next strongest 53 s, as we draw back out of the drop. The user: "Ja heel gaaf! Hoe zouden we iets meer kleur kunnen toevoegen?"
-- **The fourth proof, with the two dyes** (2 January 2027): still only at 46-47 s and 58-60 s by `tools/check.mjs`; no seam shows, and the last picture leads into the first. Waits for the user's verdict.
+- **The fourth proof, with the two dyes** (2 January 2027): still only at 46-47 s and 58-60 s by `tools/check.mjs`; no seam shows, and the last picture leads into the first. The user: "ja, mooi".
 - **Music** (2 January 2027): Codex Sound, three generations (the piece, the drops, one glassy note), from `docs/koi-moments.md`. Every onset within 0.005 s of the picture, the loudest second 40, the quietest 46, and the end runs into the beginning with less than 1 dB of difference. The user: "muziek is goed".
 - **Cost:** the film at 1080 wide, six million grains: an hour on a busy server, in six parts from kept water.
 - **Look at a piece of the full-size picture at its real size before the whole film is drawn.** At 540 wide the koi was smooth; at 1080 fine stripes ran across her, one for every joint of her spine, since her width turned in steps and her ink was laid along her in steps. Forty minutes of drawing went to waste. A curve that is calculated in points is read between its points, in everything that hangs on it.

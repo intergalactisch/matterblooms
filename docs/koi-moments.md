@@ -1,5 +1,5 @@
-# koi: built piece by piece, vertical, silent
-What the music follows. Seconds in the film; `films/koi/water/film.rs` leads. The first ten seconds have the user's yes; the whole course is shown as a moving proof.
+# koi: 60.0 s, vertical
+What the music follows. Seconds in the film; `films/koi/water/film.rs` leads. The picture is fixed, and the music of 2 January 2027 was made on these moments.
 
 | Second | What happens |
 |---|---|

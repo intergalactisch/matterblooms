@@ -151,7 +151,7 @@ pub fn blur(f: &mut [f32], w: usize, h: usize, r: f32) {
         }
     }
 }
-/// Where the pictures go: a film (.mp4), or a picture each (a % in the name becomes the moment).
+/// Where the pictures go: a film (.mp4), or a picture each (a % in the name becomes the moment, in hundredths of a second).
 pub struct Out {
     name: String,
     size: [usize; 2],
@@ -187,7 +187,7 @@ impl Out {
         if let Some(p) = self.pipe.as_mut() {
             p.stdin.as_mut().unwrap().write_all(&rgb).unwrap();
         } else {
-            let mut o = std::fs::File::create(self.name.replace('%', &format!("{:04.0}", t * 10.0))).unwrap();
+            let mut o = std::fs::File::create(self.name.replace('%', &format!("{:04.0}", t * 100.0))).unwrap();
             write!(o, "P6 {} {} 255\n", self.size[0], self.size[1]).unwrap();
             o.write_all(&rgb).unwrap();
         }

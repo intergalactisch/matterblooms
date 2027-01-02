@@ -38,7 +38,7 @@ You need [Rust](https://www.rust-lang.org/tools/install), and nothing else for p
 ```
 rustc --edition 2021 -O -C target-cpu=native films/koi/water/koi.rs -o koi
 ```
-Pictures of the first five seconds, one a second (the % becomes the moment, in tenths of a second):
+Pictures of the first five seconds, one a second (the % becomes the moment, in hundredths of a second):
 ```
 GRID=24 ./koi koi-%.ppm 360 600000 0 5 25
 ```
@@ -48,7 +48,7 @@ GRID=24 ./koi koi.mp4 360 600000
 ```
 The cover, small:
 ```
-GRID=24 COVER=rise ./koi cover-%.ppm 540 1200000 0 22.2
+GRID=24 COVER=1 ./koi cover-%.ppm 540 1200000 0 22.2
 ```
 
 After the file come the width in pixels, the number of grains, the first and last second, and how many pictures to go on for each one that is kept. Every moment follows from the one before, so a picture of second 22 takes all 22 seconds before it. `GRID=24` calculates the water coarser than the film does, which is a lot quicker. `FFMPEG=/path/to/ffmpeg` points to ffmpeg if it can't be found.

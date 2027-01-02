@@ -160,11 +160,11 @@ pub fn picture(view: &View, day: &Day, all: &[Now], dry: f32, split: &Split, fin
         .collect();
     let mut full = vec![0.0f32; w * h];
     let mut shade = vec![0.0f32; w * h];
-    let pic = vec![[-1.0f32; 3]; w * h];
+    let mut pic = vec![[-1.0f32; 3]; w * h];
     // In bands, so that threads never draw in the same row.
     let bands = THREADS * 3;
     let high = h.div_ceil(bands);
-    let (rf, rs, rp) = (Raw(full.as_mut_ptr()), Raw(shade.as_mut_ptr()), Raw(pic.as_ptr() as *mut V3));
+    let (rf, rs, rp) = (Raw(full.as_mut_ptr()), Raw(shade.as_mut_ptr()), Raw(pic.as_mut_ptr()));
     let (rf, rs, rp) = (&rf, &rs, &rp);
     let l = day.from[0].hypot(day.from[1]).max(0.01);
     let draw = |(i, p, k): &(usize, V2, f32), y0: usize, y1: usize, mode: u8| {
